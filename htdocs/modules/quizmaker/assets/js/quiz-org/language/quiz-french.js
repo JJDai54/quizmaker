@@ -31,8 +31,7 @@ message02 : "Cliquez sur les images ci-dessous et déplacez les sur les images m
 message03 : "Cliquez sur les images ci-dessous pour les sélectionner.",
 messages : "messages",
 notConnected : "Vous n'êtes pas connecté",
-numSlideToGo : "Numéro du slide à atteindre :",
-numSlideToGo : "Numéro du slide à atteindre :",
+numSlideToGo : "Numéro du slide ou de la question :",
 points : "point(s)",
 popupScore : "Votre score pour cette question est de {points} / {max} points",
 popupScoreCumule : "Vous avez répondu à {nbReponses} / {nbQuestions} questions<br>Votre score total est de {score} / {total} points.",
@@ -52,6 +51,8 @@ goToNextSlideRequired2 : "Vous avez trouvé tous les objets\nVous pouvez passer 
 goToNextSlide1 : "Le délai de réflexion est dépassé !//Vous allez passez automtiquement au slide suivant.",
 goToNextSlide2 : "Il est temps de passer aux questions !//Vous allez passez automtiquement au slide suivant.",
 submitResults : "Le quiz est terminé, vous aller être redirigé sur le site !//Votre score va être automatiquement enregistré.//Vous y trouverez d'autre quiz pour vous amuser !",
+add : "Ajouter",
+delete : "Supprimer",
 version : "{name} Version {version} du {date_release} - contact : <a href='mailto:{email}?subject={name}'>{author}</a>",
 carre:'²'
 

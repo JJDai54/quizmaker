@@ -9,10 +9,10 @@
 
 <{foreach item=Categories from=$categories}>
 <div class='panel panel-body'>
-<{include file='db:quizmaker_categories_list.tpl' Categories=$Categories}>
-<{if $Categories.count is div by $numb_col}>
-<br>
-<{/if}>
+    <{include file='db:quizmaker_categories_list.tpl' Categories=$Categories}>
+    <{if $Categories.count is div by $numb_col}>
+    <br>
+    <{/if}>
 
 </div>
 

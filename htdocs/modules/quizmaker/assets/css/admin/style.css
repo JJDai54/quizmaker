@@ -73,4 +73,35 @@ img {
     font-weight: bold;
 }
 
+/* ****************** */
+[id] {
+  scroll-margin-top: 100px; /* Ajuste selon la hauteur voulue */
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table thead th {
+  position: sticky;
+  top: 0; /* Ou 70px si tu as un menu fixe en haut de la page */
+  background-color: rgb(0,0,0);
+  z-index: 10;
+  /* font-size:0.8em; */
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+/*  Défilement doux optionnel 
+ça fou le bordel, a revoir
+html {
+  scroll-behavior: smooth;
+}
+*/
 

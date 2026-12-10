@@ -1,4 +1,90 @@
 ---------------------------------------------------
+2026-12-09a v 8.1 beta 1 - JJDai - jjdelalandre@orange.fr
+---------------------------------------------------   
+dans l'admin du module : 
+    - ajout d'un bouton "Haut de page" sur la plus part des onglets le nécéssitant.
+      (Rond bleu en bas à droite de la page dans l'administration
+    - ajout de droits sur des onglets pas forcément utile en production, cela permet d'alléger la barre d'onglet.
+      ces onglets ne sont pas supprimés parce qu'ils sont utile au developpement.
+    
+onglet "Questions"
+    - ajout de raccourcis sur les questions pour limiter les manipulation de souris
+      ex : "B | I | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | I | 13 | 14 | G | Q | Q | Q | 15 | 16 | E"
+        -  nombres :  indique le numéro de question
+        - B : la pad d'introduction
+        - E : la age de fin
+        - Q : indique les question qui ont été désactivées et qui ne seront pas générées
+        - G : Pages de groupes
+        - I : les pages d'information
+    - Chronos : 
+        l'idee de permettre une valeur 2 dans l'admin de la liste des question n'est pas très judicieuse semble-t-il
+        elle etait destinée à empécher le chrono si le chrono global au niveau du quiz etait activé.
+        mais finalement cette option n'a pas trop d'intéret il suffit de remettre le chrono de la question à zéo
+        le code est quand même gardé au cas ou,
+        mais il faut savoir que dans le js la valeur est est testée mais ne sera jamais validé du coup
+                $inpStartTimer = new \XoopsFormNumber('', "quest_list[{$Questions['quest_id']}][startTimer]", 1, 1, $Questions['quest_start_timer']);
+                $inpStartTimer->setMinMax(0, 2);
+                $bg = ['#CCFF00','#CCFFFF','#FFCCFF'][$Questions['quest_start_timer']];
+
+Editer les questions :
+    - ajout des parametres de gestion de la consigne:
+      Afficher le bouton d'aide "Oui / Non" 
+      Affichage automatique de la consigne "Oui / Non" 
+      Durée d'affichage de l'aide "XX" Secondes. dans le cas d'un popup le chrono est arreté le temps de son affichage
+      et un bare de progression indique le temps restant d'affichage du popup su durée > 0.
+    
+    - redimentionnement des images : suppression dans la liste des images à redessiner des Gif sinon ils sont figés.
+    - plugin "pageAnswer" : si l'image est supprimée ou n'existe pas, celle de la question de référence est reprise afin de minimiser le poid des quiz.
+        
+onglet "plugins" :
+    - ajout de deux boutons qui permettent d'éditer l'aide du plugin et la consigne.
+      La consigne apparait notamment sur le gros point d'interrogation bleu du quiz, si ce dernier est activé.
+      Les fichies modifiés sont enregistré dans le dossier "uploads/quizmaker/plugins
+      
+xoopsVersion :       
+    - ajout de l'option "folder_to_save_html" qui détermine le dosier d'enregistrement des fichiers d'aides et de consigne
+      	'uploads/quizmaker/plugins' => 0 - valeur par defaut afin de ne pas affecter les fichiers du module en cas de mise à jour
+        'modules/quizmaker/plugins/???' => 1
+
+Execution des quiz : 
+    - modification du comportement du bouton d'aide qui peux soit afficher un popup ou un tooltype (voir les parametres de la question" :
+      Afficher le bouton d'aide "Oui Non" 
+      Affichage automatique de la consigne "Oui Non" 
+      Durée d'affichage de l'aide "X" Secondes 
+
+remise en place de la case à cocher
+    
+Important : le framework "Janus" doit être mis à jour
+          
+---------------------------------------------------
+2026-09-19a v 8.0 beta 2 - JJDai - jjdelalandre@orange.fr
+---------------------------------------------------   
+- ajout du plugin "Tangram"
+- ajout du plugin anneRouge
+- ajout de la classe clsPage et heritage des plugin pageBegin, pageEnd, pageGroup, pageInfo et pageAnswer
+- Amélioration du compage des questions ans l'admin (mise en rouge du numéro notamment)
+- Fonction pour le dev "goToSlide" ameliorée avec 'entrée du n° de page ou de slide dans le dialogue
+
+table quiz : 
+    - ajout de champs : 
+        quiz_consignePosition : position du bouton de consigne (point d'interrogation)
+        quiz_consigneBackground : couleur de fond de la consigne
+    - renommage de champs :
+        quiz_showConsigne en quiz_consigneMode : defini le mode d'affichage de a consigne dans un tootltip ou un dialogue
+    
+table question :
+    ajout de champs :     
+        quest_showConsigne : affiche ou non du bouton de consigne (point d'interrogation)
+        quest_consigneAutoOpen : ouvezrtur automatique de la consigne en mode dialog
+        quest_previewConsigne : durree d'affichage de la consigne en mode dialogue
+        quest_plugin_alias : en cours de dev : prévision d'utilisation pour lié un slide à un autre pour afficher la consigne
+        
+- divers corrections mineures
+
+modification du type du champ answer_buffer en de utf8mb4 en utf8mb4_unicode_ci et 4096 octets. 
+objectif stocker des caractere UTF de plus de 4 caractères, cas des emoji utilisés dans le plugin "aneRouge". 
+
+---------------------------------------------------
 2026-08-17a v 8.0 beta 2 - JJDai - jjdelalandre@orange.fr
 ---------------------------------------------------   
 - plugins utilisant des images pour lesquelles javascript devaient récupérer la taille :

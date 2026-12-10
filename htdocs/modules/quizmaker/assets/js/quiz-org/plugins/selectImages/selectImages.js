@@ -61,7 +61,7 @@ getInnerHTML(bShuffle = true){
 //     }else{
 //         var intervalVertical =  `margin-top:${options.intervalVertical}em;`;   
 //     }
-    var intervalVertical =  getMarginStyle(currentQuestion.answers.length,0,'',options.intervalVertical,options.intervalVertical, 'px');   
+    var intervalVertical =  getMarginStyle(currentQuestion.answers.length, 0,' ', options.intervalVertical,options.intervalVertical, 'px');   
     //var divIntervalVertical = '';
 // alert(ansArr.length);           
     for(var k in ansArr){

@@ -15,7 +15,7 @@ let startOffsetX, startOffsetY;
  * en comparant leurs propriétés x, y et rotation.
  */
 
-function sontEquivalents2(tab1, tab2) {
+function sontEquivalents(tab1, tab2) {
 
     // On filtre une seule fois
 /*
@@ -42,8 +42,8 @@ const actifs2 = tab2
 
 
   if (actifs1.length !== actifs2.length) {
-    console.log(`les deux tableaux n'ont pas la même taille : \n ${actifs1.length} <===> ${actifs2.length}`);
-    //alert(`les deux tableaux n'ont pas la même taille : \n ${tab1.length} <===> ${tab2.length}`)
+    //console.log(`les deux tableaux n'ont pas la même taille : \n ${actifs1.length} <===> ${actifs2.length}`);
+    //alert(`les deux tableaux n'ont pas la même taille : \n ${actifs1.length} <===> ${actifs2.length}`)
     return false;
   }
    objToString(actifs1, '', 0, false); 

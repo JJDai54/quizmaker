@@ -131,12 +131,131 @@ export class ChronosComponent extends HTMLElement {
     }, 1000);
   }
 
+  /**
+   * Lance le chronomètre après un délai
+   * @param {number} delai - Temps d'attente avant le lancement (en ms)
+   * @param {number} [chrono] - Durée optionnelle du chronomètre
+   * @param {boolean} [forcerArret=true] - Force l'arrêt d'un timer/délai en cours si true
+   */
+  startDiffere(delai, chrono, forcerArret = true) {
+    if (this.isRunning || this.timeoutId ) {
+      if (forcerArret) {
+        this.stop(); // Stoppe le chrono en cours et nettoie les timeouts existants[cite: 1]
+      } else {
+        return; // Ignore si on ne force pas l'arrêt[cite: 1]
+      }
+    }
+
+    this.timeoutId = setTimeout(() => {
+      this.timeoutId = null;
+      this.start(chrono);
+    }, delai*1000);
+  }
+
+/**
+   * Suspend le chronomètre en cours pour une durée déterminée, puis le relance
+   * @param {number} dureeSec - Durée de la suspension (en secondes)
+   * @param {string} [bgChrono=null] - Couleur de fond optionnelle pendant la pause (ex: 'red')
+   */
+  suspendreChrono(dureeSec, bgChrono = null) {
+    if (!this.isRunning) return;
+
+    // 1. On stoppe l'intervalle en cours
+    this.sleepChrono(dureeSec, bgChrono);
+    
+    //si duree == 0 on ne relance pas le chrono
+    if(dureeSec == 0) return;
+    
+    // 2. On attend la durée demandée avant de relancer
+    setTimeout(() => {
+            this.restartChrono()
+        }, dureeSec * 1000);
+  }
+
+/**
+   * Suspend le chronomètre en cours pour une durée déterminée 
+   * @param {number} dureeSec - Durée de la suspension (en secondes)
+   * @param {string} [bgChrono=null] - Couleur de fond optionnelle pendant la pause (ex: 'red')
+   */
+   sleepChrono(dureeSec, bgChrono = null) {
+    
+    // 1. On stoppe l'intervalle en cours
+    clearInterval(this.timerInterval);
+    this.isRunning = false;
+
+    // Gestion visuelle de la pause si une couleur est demandée
+    const timerElement = this.shadowRoot.querySelector('.base-timer');
+    const labelElement = this.shadowRoot.getElementById("base-timer-label");
+    
+//     let originalBg = '';
+//     let originalColor = '';
+
+    if (bgChrono && timerElement && labelElement) {
+      this.originalBg = timerElement.style.backgroundColor;
+      this.originalColor = labelElement.style.color;
+      
+      // Application de la couleur de pause et chiffres en blanc
+      timerElement.style.backgroundColor = bgChrono;
+      labelElement.style.color = '#FFFFFF';
+      labelElement.innerHTML = "PAUSE"; // Optionnel : affiche "PAUSE" ou garde le temps (ici on met PAUSE ou l'heure)
+    }
+
+    this.dispatchEvent(new CustomEvent('timer-pause', { 
+      bubbles: true, 
+      composed: true,
+      detail: { timeLeft: this.timeLeft }
+    }));
+  }
+  
+    /**
+   * redémare le chrno apres un sleepChrono 
+   */
+   restartChrono() {
+    // 2. On attend la durée demandée avant de relancer
+      if (this.isRunning) return; 
+
+      this.isRunning = true;
+    const timerElement = this.shadowRoot.querySelector('.base-timer');
+    const labelElement = this.shadowRoot.getElementById("base-timer-label");
+
+      // Restauration des styles d'origine si modifiés
+      if (timerElement && labelElement) {
+        timerElement.style.backgroundColor = this.originalBg;
+        labelElement.style.color = this.originalColor;
+      }
+
+      this.dispatchEvent(new CustomEvent('timer-resume', { 
+        bubbles: true, 
+        composed: true,
+        detail: { timeLeft: this.timeLeft }
+      }));
+
+      // 3. On redémarre l'intervalle
+      this.timerInterval = setInterval(() => {
+        this.timePassed += 1;
+        this.timeLeft = this.timeLimit - this.timePassed;
+        
+        const label = this.shadowRoot.getElementById("base-timer-label");
+        if (label) {
+          label.innerHTML = this.formatTime(this.timeLeft);
+        }
+        
+        this.setCircleDasharray();
+        this.setRemainingPathColor(this.timeLeft);
+
+        if (this.timeLeft <= 0) {
+          this.onTimesUp();
+        }
+      }, 1000);
+
+  }
+    
   stop() {
     clearInterval(this.timerInterval);
     this.isRunning = false;
   }
   
-  restart(duree) {
+  stopAndGo(duree) {
     this.stop();
     this.timePassed = 0; 
     this.start(duree);

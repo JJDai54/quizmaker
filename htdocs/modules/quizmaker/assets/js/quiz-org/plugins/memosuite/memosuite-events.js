@@ -27,7 +27,7 @@ function memosuite_onclick(ev, slideNumber){
     //aucune sequence n'a encore été généré, envoi message et sortie
     if(!options.newSuite){
         //show_message(options.msg_getSeqence); 
-        quiz_show_avertissement (options.msg_getSeqence, options.msg_duree, options.msg_background, false);
+        quiz_show_avertissement (options.msg_getSeqence, options.msg_duree, {'background':options.background}, false);
         return true;
     }    
     //alert(`options.nbAttempts = ${options.nbAttempts} / ${options.maxAttempts}`);
@@ -42,7 +42,7 @@ function memosuite_onclick(ev, slideNumber){
     
     //le nombre d'images est ok, et en plus la séquence est exacte
     if(options.numCarte >= options.nbImages && obSlide.isScoreOk()){
-        quiz_show_avertissement (options.msg_bingo, options.msg_duree, options.msg_background, options.msg_nextslide_duree> 0 );
+        quiz_show_avertissement (options.msg_bingo, options.msg_duree, {'background':options.background}, options.msg_nextslide_duree> 0 );
         return true;
     }
     
@@ -54,10 +54,10 @@ function memosuite_onclick(ev, slideNumber){
         // si le nombre d'essais est dépassé affiche le message pour aller à la suitemessage
         if(options.nbAttempts >= options.maxAttempts && options.maxAttempts > 0){
             setTimeout(memosuite_replay, 500, obSlide, false);
-            quiz_show_avertissement (options.msg_attemptsOut, options.msg_duree, options.msg_background, options.msg_nextslide_duree > 0);
+            quiz_show_avertissement (options.msg_attemptsOut, options.msg_duree, {'background':options.background}, options.msg_nextslide_duree > 0);
             return;
         }
-        quiz_show_avertissement (options.msg_lost, options.msg_duree, options.msg_background, false);
+        quiz_show_avertissement (options.msg_lost, options.msg_duree, {'background':options.background}, false);
         setTimeout(memosuite_replay, 800, obSlide);
         return true;
     }
@@ -168,7 +168,7 @@ var options = obSlide.question.options;
         }else{
             var msgAttempts = ` [${options.msgattemptsNum} ${options.nbAttempts+1}`;
         }
-        quiz_show_avertissement (options.msg_atYou + msgAttempts, options.msg_duree, options.msg_background, false);
+        quiz_show_avertissement (options.msg_atYou + msgAttempts, options.msg_duree, {'background':options.background}, false);
         quiz_show_mask(false);
     }
 

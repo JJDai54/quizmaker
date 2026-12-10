@@ -96,9 +96,9 @@ $toQuizId = Request::getInt('to_quiz_id', 0);
   	    $form->insertBreak(sprintf($styleBreakLine, _AM_QUIZMAKER_IMPORT_SELECT_PLUGINS));
         //-------------------------------------------------------        
 
-        //Liste des types de question
+        //Liste des plugins
         $inpCheckbox = new \XoopsFormCheckboxAll(_CO_QUIZMAKER_PLUGIN, 'plugins_selected', 1, '<br>');
-        $inpCheckbox->addOptionChecboxkAll('all_plugins_selected', 'Tous les types de question', -1);
+        $inpCheckbox->addOptionChecboxkAll('all_plugins_selected', _AM_QUIZMAKER_ALL_PLUGINS, -1);
         $inpCheckbox->setColorCheckAll('red');
         $inpCheckbox->addOptionArray($pluginsHandler->getListKeyName(null, true));    
         $form->addElement($inpCheckbox);

@@ -2,10 +2,11 @@
 <div style="text-align: center; background-color: black;"><span style="color: yellow;">Template : <{$smarty.template}></span></div>
 <{/if}>
 <{* =================================================================== *}>
+<{$topButton}>
 
 <{if $results_list}>
 <{$smarty.const._AM_QUIZMAKER_COUNT_PARTICIPATIONS}> = <{$countEnr}>
-	<table id='quiz_result_list' class='table table-bordered'>
+	<table id='quiz_result_list' class='table table-bordered data-table'>
 		<thead>
 			<tr class='head'>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_ID}></th>

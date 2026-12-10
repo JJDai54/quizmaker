@@ -2,6 +2,7 @@
 use XoopsModules\Quizmaker AS FQUIZMAKER;
 $forcerDefaultMsg = false;
 $myts = MyTextSanitizer::getInstance();
+$inpWidth = 650;            
 
       //----------------------------------------------------------
       // --- messages dtandard à tous les plugins qui utilise les messages
@@ -28,7 +29,7 @@ $myts = MyTextSanitizer::getInstance();
 
       //affichage du message winner
       $name = 'msg_nextslide_winner'; 
-      $inpNextSlideMsgWinnner = new \XoopsEditList('', "{$optionName}[{$name}]", $tValues[$name], 120) ; 
+      $inpNextSlideMsgWinnner = new \XoopsEditList('', "{$optionName}[{$name}]", $tValues[$name], $inpWidth) ; 
       $inpNextSlideMsgWinnner->setHelp(_AP_QUIZMAKER_MSG_NEXTSLIDE_WINNER_DESC);
       $inpNextSlideMsgWinnner->setBackground($background);
       $inpNextSlideMsgWinnner->setWidth(500);
@@ -50,7 +51,7 @@ $myts = MyTextSanitizer::getInstance();
 
       //affichage du message looser - c'est soit "looser" soit "max_attempts"
       $name = 'msg_nextslide_looser'; 
-      $inpNextSlideMsgLooser = new \XoopsEditList('', "{$optionName}[{$name}]", $tValues[$name], 120) ; 
+      $inpNextSlideMsgLooser = new \XoopsEditList('', "{$optionName}[{$name}]", $tValues[$name], $inpWidth) ; 
       $inpNextSlideMsgLooser->setHelp(_AP_QUIZMAKER_MSG_NEXTSLIDE_LOOSER_DESC);
       $inpNextSlideMsgLooser->setBackground($background);
       $inpNextSlideMsgLooser->setWidth(500);
@@ -85,7 +86,6 @@ $myts = MyTextSanitizer::getInstance();
             
             
 $forcerDefaultMsg = false;           // pour le dev, laisser false 
-            
             $plugin = $this->pluginName;
             $h = 0;
             foreach($this->messagesArr as $key=>$values){
@@ -99,7 +99,7 @@ $forcerDefaultMsg = false;           // pour le dev, laisser false
                     
                     $fullName = "{$optionName}[{$name}]";
                     if(!$tValues[$name] || $forcerDefaultMsg) $tValues[$name] = $default;
-                    $inpMsg = new \XoopsEditList($label, $fullName, $myts->htmlSpecialChars($tValues[$name]), 80) ;                    
+                    $inpMsg = new \XoopsEditList($label, $fullName, $myts->htmlSpecialChars($tValues[$name]), $inpWidth) ;                    
 
 
                     $inpMsg->setHelp($desc);

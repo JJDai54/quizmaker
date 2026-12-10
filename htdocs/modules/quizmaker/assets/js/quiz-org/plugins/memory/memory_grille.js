@@ -121,6 +121,8 @@ onFinalyse (){
         this.obGauje = new QuizMaker.Gauge(divJauge, 'horizontal', 1, 400);
         this.obGauje.setColor('green','silver');
     }
+    
+    quizDivChronos.suspendreChrono(options.preview, 'red');    
     this.obGauje.start(options.preview,{'opacity':0});
 
     

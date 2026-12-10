@@ -507,7 +507,9 @@ public function setBinOptions($quizId, $optId)
     {
         switch ($config){
         case 1:
-        $tField = array('quiz_showConsigne'         => '1',
+        $tField = array('quiz_consigneMode'         => '1',
+                        'quiz_consignePosition'     => '1',
+                        //'quiz_consigneVisible'      => '0',
                         'quiz_showTimer'            => '0',
                         'quiz_tmerSize'             => '48',
                         'quiz_optionsIhm'           => '0',
@@ -516,7 +518,9 @@ public function setBinOptions($quizId, $optId)
             break;
             
         default :
-        $tField = array('quiz_showConsigne'         => '1',
+        $tField = array('quiz_consigneMode'         => '1',
+                        'quiz_consignePosition'     => '2',
+                        //'quiz_consigneVisible'      => '1',
                         'quiz_showTimer'            => '0',
                         'quiz_tmerSize'             => '48',
                         'quiz_optionsIhm'           => '0',
@@ -646,7 +650,10 @@ public function setBinOptions($quizId, $optId)
      */
 public function getStatistics($QuizId = 0){
 global $questionsHandler, $resultsHandler;
-    
+    //echo "function getStatistics " . $this->getVal('quiz_name') . " : quiz_publishResults = " . $this->getVal('quiz_publishResults') . "<br>";
+    //if($this->getVal('quiz_publishResults') != 0) return null;
+    //exit;
+    //--------------------------------------------------------
     //nombre de questions par quiz
     $statQuestions = $questionsHandler->getStatistics();
     //Stat des resultat par quiz

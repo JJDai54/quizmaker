@@ -129,10 +129,10 @@ initMinMaxQQ (modeDeCalcul = 0){
         default: break;
     }
     
-
     //si c'est le score de la question qui prime
-    if(currentQuestion.points > 0){
-          this.scoreMaxiQQ = currentQuestion.points;
+    if(currentQuestion.points*1 > 0){
+//alert(`currentQuestion.points = ${currentQuestion.points}`)
+          this.scoreMaxiQQ = currentQuestion.points*1;
           this.scoreMiniQQ = 0;
     }else{
           this.scoreMaxiQQ = this.scoreMaxiBP;
@@ -280,55 +280,64 @@ computeScoresMinMaxByProposition(){return 0;}
 /* ***************************************
 *
 * *** */
-getImage(){
+getImageUrl(){
+    var currentQuestion = this.question;
+    if(currentQuestion.image){
+        return `${quiz_config.urlQuizImg}/${currentQuestion.image}`;
+    }else{
+        return '';
+    }
+}
+
+/* ***************************************
+*
+* *** */
+getImage(isLettrine = null){
     var name = this.getName();
     var currentQuestion = this.question;
     if (!currentQuestion.image) {return '';}
-    
-    if (currentQuestion.image_style) {
-        //alert(currentQuestion.image_style);
-        //var obStyle = Object.create(currentQuestion.image_style);
-        //var obStyle = JSON.parse(JSON.stringify(currentQuestion.image_style));
-        var obStyle = JSON.parse(currentQuestion.image_style);
-        
-        
-        
-        //affectation de valeu par defaut pour palier au quiz qui qui n'aurait pas été regéné après maj des questions
-        this.isLettrine = (obStyle.lettrine)       ? obStyle.lettrine.value*1 : 0;
-        var imgHeight   = (obStyle.height)         ? obStyle.height.value : 120;
-        var borderRound = (obStyle.borderRound)    ? obStyle.borderRound.value   : 8;
-        var shadowColor = (obStyle.shadowColor)    ? obStyle.shadowColor.value.toUpperCase() : '#000000';
-        var shadowOffset = (obStyle.shadow_offset) ? obStyle.shadow_offset.value : 8;
-        
-        
-        
-        //alert(obStyle.join("\n"));
-        //alert(obStyle.height.value + "=" + obStyle.shadow.value);
-        
-        //alert(`lettrine = ${obStyle.lettrine.value}`);
-        //if(obStyle.lettrine) (this.isLettrine = (obStyle.lettrine.value*1 == 1));
-//this.isLettrine=false;       
-        var imgStyle = `height:${obStyle.height.value}px;max-width:800px;`;   
-        if(this.isLettrine) {
-            imgStyle += 'float:left;margin:0px 16px 12px 0px;';
-        }
 
-        
-        if(shadowColor != '#FFFFFF' && shadowOffset != 0){
-            imgStyle += `box-shadow: ${shadowOffset}px ${shadowOffset}px 5px ${obStyle.shadow.value};`;
-        }
-        
-        imgStyle += `border-radius:${borderRound}px;`;
-        
-        //---------------------------------------------
-        if(this.isLettrine){
-            return `<img src="${quiz_config.urlQuizImg}/${currentQuestion.image}" class='' alt="" title="" style="${imgStyle}">`;
-        }else{
-            return `<center><img src="${quiz_config.urlQuizImg}/${currentQuestion.image}" class='' alt="" title="" style="${imgStyle}"></center>`;
-        }
-        
+    //alert(currentQuestion.image_style);
+    //var obStyle = Object.create(currentQuestion.image_style);
+    //var obStyle = JSON.parse(JSON.stringify(currentQuestion.image_style));
+    var obStyle = JSON.parse(currentQuestion.image_style);
+    
+    
+    if(isLettrine) {this.isLettrine = true;}  
+    //affectation de valeur par defaut pour palier au quiz qui qui n'aurait pas été regéné après maj des questions
+    //this.isLettrine = (obStyle.lettrine)       ? obStyle.lettrine.value*1 : 0;
+    this.imgHeight   = (obStyle.height)         ? obStyle.height.value*1 : 120;
+    //alert(`this.imgHeight = ${this.imgHeight}`)
+    //var imgHeight   = (obStyle.height)         ? obStyle.height.value : 120;
+    var borderRound = (obStyle.borderRound)    ? obStyle.borderRound.value   : 8;
+    var shadowColor = (obStyle.shadowColor)    ? obStyle.shadowColor.value.toUpperCase() : '#000000';
+    var shadowOffset = (obStyle.shadow_offset) ? obStyle.shadow_offset.value : 8;
+    
+    
+    
+    //alert(obStyle.join("\n"));
+    //alert(obStyle.height.value + "=" + obStyle.shadow.value);
+    
+    //alert(`lettrine = ${obStyle.lettrine.value}`);
+    //if(obStyle.lettrine) (this.isLettrine = (obStyle.lettrine.value*1 == 1));
+//this.isLettrine=false;       
+    var imgStyle = `height:${obStyle.height.value}px;max-width:800px;`;   
+    if(this.isLettrine) {
+        imgStyle += 'float:left;margin:0px 16px 12px 0px;';
+    }
+
+    
+    if(shadowColor != '#FFFFFF' && shadowOffset != 0){
+        imgStyle += `box-shadow: ${shadowOffset}px ${shadowOffset}px 5px ${obStyle.shadow.value};`;
+    }
+    
+    imgStyle += `border-radius:${borderRound}px;`;
+    
+    //---------------------------------------------
+    if(this.isLettrine){
+        return `<img src="${quiz_config.urlQuizImg}/${currentQuestion.image}" class='' alt="" title="" style="${imgStyle}">`;
     }else{
-        return this.getImage_old();
+        return `<center><img src="${quiz_config.urlQuizImg}/${currentQuestion.image}" class='' alt="" title="" style="${imgStyle}"></center>`;
     }
         
 }
@@ -363,6 +372,35 @@ getBackground(){
 }
 
 /* ***************************************
+*
+* *** */
+showConsigne(){
+    //let currentQuestion = this.question;
+    //let options = this.question.options;
+    let styleArr = {'alignment':'left','fontSize':'1.1em','showGauge':true, 'top': '0px', 'background' : quiz.consigneBackground};
+    let duree = this.question.previewConsigne;        
+              
+    //if(options.consigneMode*1 > 0){
+        this.showDialogConsigne = false;
+        //quizDivChronos.startDiffere(dureensigne, currentQuestion.timer, true);
+        quizDivChronos.suspendreChrono(duree, 'red');
+        //quizDivChronos.sleepChrono(duree, 'red');
+        QuizMaker.MessageManager.show(quiz_consignes[this.name], duree, '', styleArr, this.isZoomed);
+
+
+        document.body.addEventListener("messageManagerEvents", (e) => {
+            if(e.detail.action == "closeDialog"){
+            //if(e.detail.action == "manualClose" || e.detail.action == 'gaugeFinished'){
+            quizDivChronos.restartChrono();
+            }
+        });
+
+    //}
+//displayBtnConsigne(false);                
+
+}
+
+/* ***************************************
 *show_avertissement_WL : affiche le messaage winer ou looser selon
 *                       permmet juste de faciliter la lecture dans les plugin aux vues de lalongueur des parametres
 * *** */
@@ -392,11 +430,10 @@ show_avertissement_WL(isWiner = true){
 reStartChronos(){
     let currentQuestion = this.question;
 //alert(`currentQuestion.timer  = ${currentQuestion.timer}\n this.slideNumber = ${this.slideNumber} \n quiz.useTimer = ${quiz.useTimer}\n $currentQuestion.startTimer = ${currentQuestion.startTimer}`)    
-    if (currentQuestion.timer > 0 && this.slideNumber > 0 && (quiz.useTimer || currentQuestion.startTimer) && currentQuestion.startTimer == 2){
+    if (currentQuestion.timer > 0 && this.slideNumber > 0 && (quiz.useTimer || currentQuestion.startTimer) && currentQuestion.startTimer == quiz_config.statTimerOff){
         statsTotal.slideTimer = currentQuestion.timer;
-        quizDivChronos.restart(currentQuestion.timer);
+        quizDivChronos.stopAndGo(currentQuestion.timer);
     }
-
 
 
 }
@@ -590,6 +627,9 @@ onFinalyse() {
         zoom_plus_event(event, this.slideNumber);  
     }  
     
+    if(currentQuestion.consigneAutoOpen == 1) {
+       this.showConsigne();
+    }  
 }
 
 //---------------------------------------------------

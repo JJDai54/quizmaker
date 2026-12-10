@@ -251,3 +251,53 @@ function getRandomArray(arrLength, maxi, mini = 0){
     //alert(`===>getRandomArray : ` + arr.join('-'));
     return arr;
 }
+
+function objToString(obj, cleOuIndex = '', level = 0, showAlert = false){
+
+    levelMax = level;
+    resultatTableau = [];
+
+    levelStructure = 0;    
+    parcourirStructure(obj, ajouterAuTableau, cleOuIndex = 'racine');
+    resultatTableau.push('='.repeat(separateLineLength));
+    
+    //parcourirStructure(developpeurs, ajouterAuTableau);
+
+    // Affichage du tableau final sous forme de table textuelle
+    //console.table(resultatTableau);    
+
+
+    //alert(resultatTableau.join("\n"));
+    if(showAlert){alert(resultatTableau.join("\n"));}
+}
+
+function decodeHtmlEntities(text) {
+    const textArea = document.createElement('textarea');
+    textArea.innerHTML = text;
+
+    cleanJsonString = textArea.value;
+    
+
+    // Si le texte ne commence pas par des accolades englobantes, il faut parfois rajouter { } 
+    // (Ici votre texte commence par &quot;titre&quot;, il manque les accolades autour)
+    if (!cleanJsonString.startsWith('{')) {
+        cleanJsonString = '{' + cleanJsonString + '}';
+    }
+
+    try {
+        const monObjet = JSON.parse(cleanJsonString);
+        //console.log(monObjet);
+        //console.log(monObjet.titre); // "L'Âne Rouge zzzzzzzzzz"
+        return monObjet;
+    } catch (e) {
+        return null;
+        console.error("Erreur de parsing :", e);
+    }
+}
+
+
+
+
+
+
+

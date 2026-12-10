@@ -23,5 +23,7 @@
         $trayOptions->addElementOption(new \XoopsFormHidden("{$optionName}[{$name}]", $tValues[$name]));
         $isSelectOk = true;                                    
     }
+    
+    $variant = $tValues[$name];
 
 ?>

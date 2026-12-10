@@ -386,7 +386,7 @@ const actifs2 = tab2
 
 
   if (actifs1.length !== actifs2.length) {
-    console.log(`les deux tableaux n'ont pas la même taille : \n ${actifs1.length} <===> ${actifs2.length}`);
+    //console.log(`les deux tableaux n'ont pas la même taille : \n ${actifs1.length} <===> ${actifs2.length}`);
     //alert(`les deux tableaux n'ont pas la même taille : \n ${tab1.length} <===> ${tab2.length}`)
     return false;
   }
@@ -574,7 +574,7 @@ function objToString(obj, cleOuIndex = '', level = 0, showAlert = false){
     //parcourirStructure(developpeurs, ajouterAuTableau);
 
     // Affichage du tableau final sous forme de table textuelle
-    console.table(resultatTableau);    
+    //console.table(resultatTableau);    
 
 
     //alert(resultatTableau.join("\n"));

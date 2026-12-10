@@ -29,6 +29,7 @@ use XoopsModules\Quizmaker\Utility;
 //use JANUS;
 
 
+
 //recheche des categories autorisées
 //echoArray($catArr,'',true);
 //echoarray($catArr);
@@ -40,7 +41,6 @@ use XoopsModules\Quizmaker\Utility;
             $quizId = array_key_first($catArr);    
         }
         $clPerms->checkAndRedirect('view_cats',$catId,'$catId',"categories.php?op=list&cat_id={$catId}", QUIZMAKER_ADMIN_PERM);
-
         
 		// Define Stylesheet
 		$GLOBALS['xoTheme']->addStylesheet( $style, null );
@@ -119,6 +119,7 @@ use XoopsModules\Quizmaker\Utility;
        
         // Table view quiz
 		if ($quizCount > 0) {
+            if(!$playerId ) $playerId  = 0;
 			foreach(array_keys($allQuiz) as $i) {
 				$quizValues = $allQuiz[$i]->getValuesQuiz();
                 
@@ -137,6 +138,11 @@ use XoopsModules\Quizmaker\Utility;
                                                  . '?' . FQUIZMAKER\getParamsForQuiz(1)
                                                  . "&op=run&quiz_id={$quizValues['id']}&cat_id={$quizValues['cat_id']}&player_id={$playerId}";
                 
+                $inpAttempts = new \XoopsFormNumber('', "quiz_list[{$quizValues['quiz_id']}][quiz_max_attempts]", 4, 4, $quizValues['quiz_max_attempts']);
+                $inpAttempts->setMinMax(0, 20);
+                $quizValues['attempts'] = $inpAttempts->render();
+
+                
    //echoArray($quizValues);
 				$GLOBALS['xoopsTpl']->append('quiz_list', $quizValues);
                 
@@ -148,6 +154,7 @@ use XoopsModules\Quizmaker\Utility;
 				$pagenav = new \XoopsPageNav($quizCount, $limit, $start, 'start', 'op=list&limit=' . $limit);
 				$GLOBALS['xoopsTpl']->assign('pagenav', $pagenav->renderNav(4));
 			}
+            $GLOBALS['xoopsTpl']->assign('topButton', $topButton);
 		} else {
 			$GLOBALS['xoopsTpl']->assign('error', _AM_QUIZMAKER_THEREARENT_QUIZ);
 		}

@@ -69,8 +69,10 @@ define('_AM_QUIZMAKER_ROTATION_DESC', "Angle de rotation des allumettes");
  define ('_LG_PLUGIN_ALLUMETTES_SOLUTION', "Solution");     
  define ('_LG_PLUGIN_ALLUMETTES_SOLUTIONS', "Solutions");     
  define ('_LG_PLUGIN_ALLUMETTES_TEST_SOLUTIONS', "Tester les solutions");     
+ define ('_AP_QUIZMAKER_ALLOW_MOVEMENT', "Autoriser le déplacement");     
+ define ('_AP_QUIZMAKER_ALLOW_MOVEMENT_DESC', "Autorise ou non le joueur à déplacer les allumettes.<br>Cette option est utile si les allumettes sont uniquement à retirer.");     
  define ('_AP_QUIZMAKER_ALLOW_ROTATION', "Autoriser la rotation");     
- define ('_AP_QUIZMAKER_ALLOW_ROTATION_DESC', "Autorise ou non le joueur à appliquer une rotation sur les allumettes.<br>Cette option est utile si les alumettes sont dans la même position dans le défi et les solutions.");     
+ define ('_AP_QUIZMAKER_ALLOW_ROTATION_DESC', "Autorise ou non le joueur à appliquer une rotation sur les allumettes.<br>Cette option est utile si les allumettes sont déjà dans la bonne position.");     
  
  define ('_LG_PLUGIN_ALLUMETTES_MAX_ALTO_MOVE', "Maximum d'allumette a déplacer");     
  define ('_LG_PLUGIN_ALLUMETTES_MAX_ALTO_MOVE_DESC', "0 = les déplacement sont illimité (pour le dev)<br> > 0 : nombre limité de déplacement. Si il est déplacé, revient à la position d'origine.");     
@@ -82,7 +84,9 @@ define('_LG_PLUGIN_ALLUMETTES_HIDDE_FIXE', "Cacher les allumettes fixes");
 
 define('_LG_PLUGIN_ALLUMETTES_ALLUMETTES_TO_ADD', "Allumettes à ajouter");   
 define('_LG_PLUGIN_ALLUMETTES_ALLUMETTES_TO_ADD_DESC', "Nombre d'allumettes manquantes que Le joueur peut ajouter sur le plateau");   
-define('_LG_PLUGIN_ALLUMETTES_ADD_ALLUMETTES', "Allumettes à ajouter");   
+define('_LG_PLUGIN_ALLUMETTES_ALLUMETTES_TO_DEL', "Allumettes à supprimer");   
+define('_LG_PLUGIN_ALLUMETTES_ALLUMETTES_TO_DEL_DESC', "Nombre d'allumettes que le joueur peut supprimer");   
+   
 
 define('_LG_PLUGIN_ALLUMETTES_GOOD', "Bingo la solution {idSolution} correspond");   
 define('_LG_PLUGIN_ALLUMETTES_BAD', "PAs de chance aucune solution ne correspond");   
@@ -90,6 +94,8 @@ define('_LG_PLUGIN_ALLUMETTES_RECALAGE_OK', "{nbAllumettes} allumettes vérifié
 define('_LG_PLUGIN_ALLUMETTES_RECALAGE_DONE', "{nbAllumettes} allumettes vérifiées, {nbCorrections} correction(s)."); 
 define('_LG_PLUGIN_ALLUMETTES_CONFIRM_DELETE', "Êtes vous sur de vouloir supprimer cet élément ?"); 
 
+define('_AP_QUIZMAKER_LAST_ALLUMETTE_COLOR', "Couleur de la dernière allumette cliquée ou déplacée"); 
+define('_AP_QUIZMAKER_LAST_ALLUMETTE_COLOR_DESC', "Permet d'identifier l'allumette en cas de suppression"); 
 
 define('_LG_PLUGIN_ALLUMETTES_TITLE_PLATEAU_WIDTH', "Largeur du plateau"); 
 define('_LG_PLUGIN_ALLUMETTES_TITLE_PLATEAU_HEIGHT', "Hauteur du plateau"); 
@@ -99,9 +105,11 @@ define('_LG_PLUGIN_ALLUMETTES_TITLE_ALLUMETTES_HEIGHT', "Hauteur des allumettes"
 define('_LG_PLUGIN_ALLUMETTES_TITLE_ALLUMETTES_ROT', "Angle de rotation des allumettes"); 
  
 define('_LG_PLUGIN_ALLUMETTES_MAXPROPOSITIONS', "Nombre maximum de solutions");
-define('_LG_PLUGIN_ALLUMETTES_MAXPROPOSITIONS_DESC', "Si le nombre de solutions possibles n'est pas sufisant il est possible de l'augmeter.<br>Il faudra dans ce cas soummettre et recharger le slide pour prendre en compte cette nouvelle valeur.");
+define('_LG_PLUGIN_ALLUMETTES_MAXPROPOSITIONS_DESC', "Si le nombre de solutions possibles n'est pas sufisant il est possible de l'augmenter.<br>Il faudra dans ce cas soummettre et recharger le slide pour prendre en compte cette nouvelle valeur.");
    
-
+define('_LG_PLUGIN_ALLUMETTES_COLOR_MOBILE', "Allumettes mobiles : ");
+define('_LG_PLUGIN_ALLUMETTES_COLOR_FIXE', "Allumettes fixes : ");
+define('_LG_PLUGIN_ALLUMETTES_COLOR_SELECTED', "Allumettes sélectionnée : ");
 //-----------------------------------------------------
 define('_LG_PLUGIN_ALLUMETTES_MSG_REPLAY', "Nombre de mouvement atteind");   
 define('_LG_PLUGIN_ALLUMETTES_MSG_REPLAY_DESC', "Le nombre de mouvemants autorisés est atteind, mais le joueur peut recommencer.");   
@@ -115,9 +123,9 @@ define('_LG_PLUGIN_ALLUMETTES_MSG_ADDALLUMETTES', "Ajouter des allumettes");
 define('_LG_PLUGIN_ALLUMETTES_MSG_ADDALLUMETTES_DESC', "Libellé du bouton qui permet d'ajouter des allumettes.");   
 define('_LG_PLUGIN_ALLUMETTES_MSG_ADDALLUMETTES_0', "Ajouter des allumettes");   
 
-define('_LG_PLUGIN_ALLUMETTES_MSG_DELALLUMETTES', "Supprimer des allumettes");   
-define('_LG_PLUGIN_ALLUMETTES_MSG_DELALLUMETTES_DESC', "Libelle du bouton de suppression de la dernière allumette.");   
-define('_LG_PLUGIN_ALLUMETTES_MSG_DELALLUMETTES_0', "Supprimez des allumettes !");   
+define('_LG_PLUGIN_ALLUMETTES_MSG_DELALLUMETTES', "Supprimer l'allumette séléctionée allumettes");   
+define('_LG_PLUGIN_ALLUMETTES_MSG_DELALLUMETTES_DESC', "Libelle du bouton de suppression de la dernière allumette sélectionnée.");   
+define('_LG_PLUGIN_ALLUMETTES_MSG_DELALLUMETTES_0', "Supprimez l'allumette sélectionnée !");   
 
   
 ?>

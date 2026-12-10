@@ -77,6 +77,8 @@ switch($op) {
              }else{$pluginAll[$key]['quiz_id'] = 0;}
         }        
 		$GLOBALS['xoopsTpl']->assign('plugin_list', $pluginAll);
+        $GLOBALS['xoopsTpl']->assign('topButton', $topButton);
+        
         //echoArray($pluginAll);
                         
 \JANUS\include_highslide();
@@ -138,13 +140,32 @@ http://127.0.0.16/modules/quizmaker/plugins/alphaSimple/language/french/help.htm
       
       break;
 
-	case 'edit':
-      $plugin = Request::getString('plugin', '');
-      //$criteria = new CriteriaCompo(new Criteria('quiz_name', '', "="))
-      $quizId = Request::getInt('quiz_id', '');
-      $url = "suestions.php?quiz_id={$quizId}";
-      redirect_header($url, 0, '');
-    break;
-
+	case 'edit_file':
+        $htmlFile = Request::getCmd('html_file', 'consigne');    
+ 		$GLOBALS['xoopsTpl']->assign('categories_list', '');
+		$templateMain = 'quizmaker_admin_plugins.tpl';
+        
+		$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('plugins.php'));
+        $folderToSave = $quizmakerHelper->getConfig('folder_to_save_html');
+          
+        $plugin = Request::getString('plugin', '');        
+        $clsPlugin = $pluginsHandler->getPlugin($plugin);   
+        $form = $clsPlugin->getFormHtmlFile($htmlFile, true);   
+        $GLOBALS['xoopsTpl']->assign('form', $form->render());
+        break;
+    
+	case 'save_file':
+        $folderToSave = $quizmakerHelper->getConfig('folder_to_save_html');
+        $htmlFile = Request::getCmd('html_file', 'consigne');    
+        $plugin = Request::getString('plugin', '');   
+        $content = Request::getText('html_content', '');        
+        $clsPlugin = $pluginsHandler->getPlugin($plugin);   
+        $sFile = $clsPlugin->saveHtmlLanguage($htmlFile, $content, $folderToSave);
+        //-----------------------------------------
+        $url = "plugins.php?op=list&catPlugins={$catPlugins}";
+        $msg = sprintf(_AM_QUIZMAKER_FILE_SAVED, $htmlFile, $sFile);
+        redirect_header($url, 5, $msg);
+        break;
+   
 }
 require __DIR__ . '/footer.php';

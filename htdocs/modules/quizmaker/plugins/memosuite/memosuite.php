@@ -106,7 +106,9 @@ var $messagegArr = array();
                       'liste'   => _AM_QUIZMAKER_IMG_LIST];
       include (QUIZMAKER_PATH_PLUGINS_INCLUDE . "/options_variant.php");
       if(!$isSelectOk) return $trayOptions;
-
+      
+    $variant = $tValues['variant'];
+    echo "<hr>variant = {$variant}<hr>";
       // =======================================================
       if ($variant == 'grille'){
            //--------------------------------------------------------------

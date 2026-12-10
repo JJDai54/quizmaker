@@ -1,0 +1,75 @@
+/* style.css */
+
+/* 1. Assombrit et floute légèrement l'arrière-plan de la page */
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px); /* Optionnel : effet de flou moderne */
+}
+
+/* 2. Style de la boîte de dialogue principale */
+dialog {
+    padding: 25px;
+    background-color: #D0D0D0; /* Couleur de fond (ex: blanc) */
+    color: #2c3e50; /* Couleur du texte */
+    border: none;
+    border-radius: 12px; /* Coins arrondis */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Belle ombre portée */
+    width: 320px; /* Largeur fixe ou max-width */
+    max-width: 90%;
+    font-family: sans-serif;
+}
+
+/* 3. Style du texte du message */
+dialog p {
+    margin-top: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* 4. Style du champ de saisie (input) */
+dialog input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box; /* Évite que le padding dépasse */
+}
+
+dialog input[type="text"]:focus {
+    outline: none;
+    border-color: #4f46e5; /* Couleur de la bordure quand on clique dedans */
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* 5. Style des boutons (Valider / Annuler) */
+dialog button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Bouton Annuler */
+dialog button[value="cancel"] {
+    background-color: #e5e7eb;
+    color: #4b5563;
+    margin-right: 8px;
+}
+
+dialog button[value="cancel"]:hover {
+    background-color: #d1d5db;
+}
+
+/* Bouton Valider */
+dialog button[value="confirm"] {
+    background-color: #4f46e5; /* Joli violet/bleu moderne */
+    color: white;
+}
+
+dialog button[value="confirm"]:hover {
+    background-color: #4338ca;
+}

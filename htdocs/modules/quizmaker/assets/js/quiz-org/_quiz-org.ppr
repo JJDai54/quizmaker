@@ -6,7 +6,7 @@ Compilator.ProgSaveAll=0
 Compilator.ProgRunSelection=0
 Compilator.LogType=0
 Compilator.LogEncoding=0
-DefaultDir=D:\_JJD-WorkSpace-D\Wamp-Serveur\Sites\xoops-2511b-fr\htdocs\modules\quizmaker\assets\js\quiz-org
+DefaultDir=D:\_JJD-WorkSpace-D\Wamp-Serveur\Sites\xoops-2511c-fr\htdocs\modules\quizmaker\assets\js\quiz-org
 DefaultCP=0
 LogtoEnd=1
 DontOpen=0
@@ -410,6 +410,7 @@ _quiz-org
 				css\progressbarr\shaded-magenta.png
 				css\progressbarr\shaded-red.png
 				css\progressbarr\shaded-yellow.png
+			css\dialog.css
 			css\index.html
 			css\quiz.css
 			css\style-item-color.css
@@ -724,7 +725,7 @@ _quiz-org
 			images\zoom_next_01.png
 			images\zoom_plus_01.png
 		+js
-			+composantsJS
+			-composantsJS
 				js\composantsJS\BaseGameGrid.js
 				js\composantsJS\Chronos.js
 				js\composantsJS\Disc.js
@@ -742,6 +743,7 @@ _quiz-org
 			js\clsGridImg.js
 			js\clsGroup.js
 			js\clsListImg.js
+			js\clsPage.js
 			js\fnc_array.js
 			js\fnc_htmlObjects.js
 			js\fnc_interface.js
@@ -754,7 +756,7 @@ _quiz-org
 			js\quiz_events.js
 			js\quiz_functions.js
 			js\quiz_main.js
-		+language
+		-language
 			language\index.html
 			language\quiz-english.js
 			language\quiz-french.js
@@ -780,7 +782,18 @@ _quiz-org
 				plugins\alphaSimple\alphaSimple.css
 				plugins\alphaSimple\alphaSimple.js
 				plugins\alphaSimple\index.html
-			-equation
+			+aneRouge
+				-images
+					plugins\aneRouge\images\index.html
+					plugins\aneRouge\images\singe.png
+				plugins\aneRouge\_aneRouge.ppr
+				plugins\aneRouge\aneRouge.css
+				plugins\aneRouge\aneRouge.js
+				plugins\aneRouge\aneRouge-class.js
+				plugins\aneRouge\AneRouge-game.lnk
+				plugins\aneRouge\AneRouge-pieces.js
+				plugins\aneRouge\index.html
+			+equation
 				-img
 					-skins
 						-bois-01
@@ -872,7 +885,7 @@ _quiz-org
 				plugins\equation\equation-events.js
 				plugins\equation\equation-fnc.js
 				plugins\equation\index.html
-			-findObjects
+			+findObjects
 				-images
 					plugins\findObjects\images\index.html
 					plugins\findObjects\images\Rhinoceros-Pierre_Yves_Gallard-[03772-021].jpg
@@ -919,7 +932,7 @@ _quiz-org
 				plugins\matchItems\index.html
 				plugins\matchItems\matchItems.css
 				plugins\matchItems\matchItems.js
-			+memory
+			-memory
 				-img
 					-buttons
 						plugins\memory\img\buttons\Button_Icon_Black.png
@@ -959,7 +972,7 @@ _quiz-org
 				plugins\memory\memory_grille.js
 				plugins\memory\memory_liste.js
 				plugins\memory\MemoryComponent.js
-			+memosuite
+			-memosuite
 				-img
 					-buttons
 						plugins\memosuite\img\buttons\Button_Icon_Black.png
@@ -1030,19 +1043,19 @@ _quiz-org
 				plugins\pageAnswer\index.html
 				plugins\pageAnswer\pageAnswer.css
 				plugins\pageAnswer\pageAnswer.js
-			-pageBegin
+			+pageBegin
 				plugins\pageBegin\index.html
 				plugins\pageBegin\pageBegin.css
 				plugins\pageBegin\pageBegin.js
-			-pageEnd
+			+pageEnd
 				plugins\pageEnd\index.html
 				plugins\pageEnd\pageEnd.css
 				plugins\pageEnd\pageEnd.js
-			-pageGroup
+			+pageGroup
 				plugins\pageGroup\index.html
 				plugins\pageGroup\pageGroup.css
 				plugins\pageGroup\pageGroup.js
-			-pageInfo
+			+pageInfo
 				plugins\pageInfo\index.html
 				plugins\pageInfo\pageInfo.css
 				plugins\pageInfo\pageInfo.js
@@ -1208,16 +1221,12 @@ _quiz-org
 						plugins\selectImages\img\buttons\pingouin-violet.png
 					plugins\selectImages\img\index.html
 				plugins\selectImages\index.html
+				plugins\selectImages\selectClassic.js
 				plugins\selectImages\selectCoches.css
 				plugins\selectImages\selectCoches.js
 				plugins\selectImages\selectImages.css
 				plugins\selectImages\selectImages.js
-			-selectInputs
-				-img
-					plugins\selectInputs\img\index.html
-				plugins\selectInputs\index.html
-				plugins\selectInputs\selectInputs.css
-				plugins\selectInputs\selectInputs.js
+				plugins\selectImages\selectInputs.css
 			-sortItems
 				-img
 					-buttons
@@ -1326,6 +1335,1562 @@ _quiz-org
 				plugins\sortItems\sortItems_combobox.js
 				plugins\sortItems\sortItems_listbox.js
 				plugins\sortItems\sortItems_ulDaDList.js
+			-tangram
+				-defis
+					-cercle
+						-defis
+							plugins\tangram\defis\cercle\defis\defi-001-script.js
+							plugins\tangram\defis\cercle\defis\defi-001-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-001-solution.png
+							plugins\tangram\defis\cercle\defis\defi-002-script.js
+							plugins\tangram\defis\cercle\defis\defi-002-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-002-solution.png
+							plugins\tangram\defis\cercle\defis\defi-003-script.js
+							plugins\tangram\defis\cercle\defis\defi-003-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-003-solution.png
+							plugins\tangram\defis\cercle\defis\defi-004-script.js
+							plugins\tangram\defis\cercle\defis\defi-004-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-004-solution.png
+							plugins\tangram\defis\cercle\defis\defi-005-script.js
+							plugins\tangram\defis\cercle\defis\defi-005-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-005-solution.png
+							plugins\tangram\defis\cercle\defis\defi-006-script.js
+							plugins\tangram\defis\cercle\defis\defi-006-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-006-solution.png
+							plugins\tangram\defis\cercle\defis\defi-007-script.js
+							plugins\tangram\defis\cercle\defis\defi-007-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-007-solution.png
+							plugins\tangram\defis\cercle\defis\defi-008-script.js
+							plugins\tangram\defis\cercle\defis\defi-008-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-008-solution.png
+							plugins\tangram\defis\cercle\defis\defi-009-script.js
+							plugins\tangram\defis\cercle\defis\defi-009-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-009-solution.png
+							plugins\tangram\defis\cercle\defis\defi-010-script.js
+							plugins\tangram\defis\cercle\defis\defi-010-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-010-solution.png
+							plugins\tangram\defis\cercle\defis\defi-011-script.js
+							plugins\tangram\defis\cercle\defis\defi-011-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-011-solution.png
+							plugins\tangram\defis\cercle\defis\defi-012-script.js
+							plugins\tangram\defis\cercle\defis\defi-012-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-012-solution.png
+							plugins\tangram\defis\cercle\defis\defi-013-script.js
+							plugins\tangram\defis\cercle\defis\defi-013-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-013-solution.png
+							plugins\tangram\defis\cercle\defis\defi-014-script.js
+							plugins\tangram\defis\cercle\defis\defi-014-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-014-solution.png
+							plugins\tangram\defis\cercle\defis\defi-015-script.js
+							plugins\tangram\defis\cercle\defis\defi-015-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-015-solution.png
+							plugins\tangram\defis\cercle\defis\defi-016-script.js
+							plugins\tangram\defis\cercle\defis\defi-016-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-016-solution.png
+							plugins\tangram\defis\cercle\defis\defi-017-script.js
+							plugins\tangram\defis\cercle\defis\defi-017-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-017-solution.png
+							plugins\tangram\defis\cercle\defis\defi-018-script.js
+							plugins\tangram\defis\cercle\defis\defi-018-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-018-solution.png
+							plugins\tangram\defis\cercle\defis\defi-019-script.js
+							plugins\tangram\defis\cercle\defis\defi-019-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-019-solution.png
+							plugins\tangram\defis\cercle\defis\defi-020-script.js
+							plugins\tangram\defis\cercle\defis\defi-020-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-020-solution.png
+							plugins\tangram\defis\cercle\defis\defi-021-script.js
+							plugins\tangram\defis\cercle\defis\defi-021-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-021-solution.png
+							plugins\tangram\defis\cercle\defis\defi-022-script.js
+							plugins\tangram\defis\cercle\defis\defi-022-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-022-solution.png
+							plugins\tangram\defis\cercle\defis\defi-023-script.js
+							plugins\tangram\defis\cercle\defis\defi-023-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-023-solution.png
+							plugins\tangram\defis\cercle\defis\defi-024-script.js
+							plugins\tangram\defis\cercle\defis\defi-024-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-024-solution.png
+							plugins\tangram\defis\cercle\defis\defi-025-script.js
+							plugins\tangram\defis\cercle\defis\defi-025-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-025-solution.png
+							plugins\tangram\defis\cercle\defis\defi-026-script.js
+							plugins\tangram\defis\cercle\defis\defi-026-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-026-solution.png
+							plugins\tangram\defis\cercle\defis\defi-027-script.js
+							plugins\tangram\defis\cercle\defis\defi-027-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-027-solution.png
+							plugins\tangram\defis\cercle\defis\defi-028-script.js
+							plugins\tangram\defis\cercle\defis\defi-028-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-028-solution.png
+							plugins\tangram\defis\cercle\defis\defi-029-script.js
+							plugins\tangram\defis\cercle\defis\defi-029-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-029-solution.png
+							plugins\tangram\defis\cercle\defis\defi-030-script.js
+							plugins\tangram\defis\cercle\defis\defi-030-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-030-solution.png
+							plugins\tangram\defis\cercle\defis\defi-031-script.js
+							plugins\tangram\defis\cercle\defis\defi-031-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-031-solution.png
+							plugins\tangram\defis\cercle\defis\defi-032-script.js
+							plugins\tangram\defis\cercle\defis\defi-032-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-032-solution.png
+							plugins\tangram\defis\cercle\defis\defi-033-script.js
+							plugins\tangram\defis\cercle\defis\defi-033-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-033-solution.png
+							plugins\tangram\defis\cercle\defis\defi-034-script.js
+							plugins\tangram\defis\cercle\defis\defi-034-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-034-solution.png
+							plugins\tangram\defis\cercle\defis\defi-035-script.js
+							plugins\tangram\defis\cercle\defis\defi-035-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-035-solution.png
+							plugins\tangram\defis\cercle\defis\defi-036-script.js
+							plugins\tangram\defis\cercle\defis\defi-036-silhouette.png
+							plugins\tangram\defis\cercle\defis\defi-036-solution.png
+						-defis-outstanding
+						plugins\tangram\defis\cercle\shapes.js
+					-classic
+						-defis
+							plugins\tangram\defis\classic\defis\defi-001-script.js
+							plugins\tangram\defis\classic\defis\defi-001-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-001-solution.png
+							plugins\tangram\defis\classic\defis\defi-002-script.js
+							plugins\tangram\defis\classic\defis\defi-002-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-002-solution.png
+							plugins\tangram\defis\classic\defis\defi-003-script.js
+							plugins\tangram\defis\classic\defis\defi-003-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-003-solution.png
+							plugins\tangram\defis\classic\defis\defi-004-script.js
+							plugins\tangram\defis\classic\defis\defi-004-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-004-solution.png
+							plugins\tangram\defis\classic\defis\defi-005-script.js
+							plugins\tangram\defis\classic\defis\defi-005-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-005-solution.png
+							plugins\tangram\defis\classic\defis\defi-006-script.js
+							plugins\tangram\defis\classic\defis\defi-006-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-006-solution.png
+							plugins\tangram\defis\classic\defis\defi-007-script.js
+							plugins\tangram\defis\classic\defis\defi-007-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-007-solution.png
+							plugins\tangram\defis\classic\defis\defi-008-script.js
+							plugins\tangram\defis\classic\defis\defi-008-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-008-solution.png
+							plugins\tangram\defis\classic\defis\defi-009-script.js
+							plugins\tangram\defis\classic\defis\defi-009-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-009-solution.png
+							plugins\tangram\defis\classic\defis\defi-010-script.js
+							plugins\tangram\defis\classic\defis\defi-010-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-010-solution.png
+							plugins\tangram\defis\classic\defis\defi-011-script.js
+							plugins\tangram\defis\classic\defis\defi-011-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-011-solution.png
+							plugins\tangram\defis\classic\defis\defi-012-script.js
+							plugins\tangram\defis\classic\defis\defi-012-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-012-solution.png
+							plugins\tangram\defis\classic\defis\defi-013-script.js
+							plugins\tangram\defis\classic\defis\defi-013-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-013-solution.png
+							plugins\tangram\defis\classic\defis\defi-014-script.js
+							plugins\tangram\defis\classic\defis\defi-014-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-014-solution.png
+							plugins\tangram\defis\classic\defis\defi-015-script.js
+							plugins\tangram\defis\classic\defis\defi-015-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-015-solution.png
+							plugins\tangram\defis\classic\defis\defi-016-script.js
+							plugins\tangram\defis\classic\defis\defi-016-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-016-solution.png
+							plugins\tangram\defis\classic\defis\defi-017-script.js
+							plugins\tangram\defis\classic\defis\defi-017-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-017-solution.png
+							plugins\tangram\defis\classic\defis\defi-018-script.js
+							plugins\tangram\defis\classic\defis\defi-018-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-018-solution.png
+							plugins\tangram\defis\classic\defis\defi-019-script.js
+							plugins\tangram\defis\classic\defis\defi-019-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-019-solution.png
+							plugins\tangram\defis\classic\defis\defi-020-script.js
+							plugins\tangram\defis\classic\defis\defi-020-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-020-solution.png
+							plugins\tangram\defis\classic\defis\defi-021-script.js
+							plugins\tangram\defis\classic\defis\defi-021-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-021-solution.png
+							plugins\tangram\defis\classic\defis\defi-022-script.js
+							plugins\tangram\defis\classic\defis\defi-022-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-022-solution.png
+							plugins\tangram\defis\classic\defis\defi-023-script.js
+							plugins\tangram\defis\classic\defis\defi-023-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-023-solution.png
+							plugins\tangram\defis\classic\defis\defi-024-script.js
+							plugins\tangram\defis\classic\defis\defi-024-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-024-solution.png
+							plugins\tangram\defis\classic\defis\defi-025-script.js
+							plugins\tangram\defis\classic\defis\defi-025-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-025-solution.png
+							plugins\tangram\defis\classic\defis\defi-026-script.js
+							plugins\tangram\defis\classic\defis\defi-026-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-026-solution.png
+							plugins\tangram\defis\classic\defis\defi-027-script.js
+							plugins\tangram\defis\classic\defis\defi-027-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-027-solution.png
+							plugins\tangram\defis\classic\defis\defi-028-script.js
+							plugins\tangram\defis\classic\defis\defi-028-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-028-solution.png
+							plugins\tangram\defis\classic\defis\defi-029-script.js
+							plugins\tangram\defis\classic\defis\defi-029-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-029-solution.png
+							plugins\tangram\defis\classic\defis\defi-030-script.js
+							plugins\tangram\defis\classic\defis\defi-030-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-030-solution.png
+							plugins\tangram\defis\classic\defis\defi-031-script.js
+							plugins\tangram\defis\classic\defis\defi-031-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-031-solution.png
+							plugins\tangram\defis\classic\defis\defi-032-script.js
+							plugins\tangram\defis\classic\defis\defi-032-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-032-solution.png
+							plugins\tangram\defis\classic\defis\defi-033-script.js
+							plugins\tangram\defis\classic\defis\defi-033-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-033-solution.png
+							plugins\tangram\defis\classic\defis\defi-034-script.js
+							plugins\tangram\defis\classic\defis\defi-034-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-034-solution.png
+							plugins\tangram\defis\classic\defis\defi-035-script.js
+							plugins\tangram\defis\classic\defis\defi-035-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-035-solution.png
+							plugins\tangram\defis\classic\defis\defi-036-script.js
+							plugins\tangram\defis\classic\defis\defi-036-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-036-solution.png
+							plugins\tangram\defis\classic\defis\defi-037-script.js
+							plugins\tangram\defis\classic\defis\defi-037-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-037-solution.png
+							plugins\tangram\defis\classic\defis\defi-038-script.js
+							plugins\tangram\defis\classic\defis\defi-038-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-038-solution.png
+							plugins\tangram\defis\classic\defis\defi-039-script.js
+							plugins\tangram\defis\classic\defis\defi-039-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-039-solution.png
+							plugins\tangram\defis\classic\defis\defi-040-script.js
+							plugins\tangram\defis\classic\defis\defi-040-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-040-solution.png
+							plugins\tangram\defis\classic\defis\defi-041-script.js
+							plugins\tangram\defis\classic\defis\defi-041-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-041-solution.png
+							plugins\tangram\defis\classic\defis\defi-042-script.js
+							plugins\tangram\defis\classic\defis\defi-042-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-042-solution.png
+							plugins\tangram\defis\classic\defis\defi-043-script.js
+							plugins\tangram\defis\classic\defis\defi-043-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-043-solution.png
+							plugins\tangram\defis\classic\defis\defi-044-script.js
+							plugins\tangram\defis\classic\defis\defi-044-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-044-solution.png
+							plugins\tangram\defis\classic\defis\defi-045-script.js
+							plugins\tangram\defis\classic\defis\defi-045-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-045-solution.png
+							plugins\tangram\defis\classic\defis\defi-046-script.js
+							plugins\tangram\defis\classic\defis\defi-046-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-046-solution.png
+							plugins\tangram\defis\classic\defis\defi-047-script.js
+							plugins\tangram\defis\classic\defis\defi-047-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-047-solution.png
+							plugins\tangram\defis\classic\defis\defi-048-script.js
+							plugins\tangram\defis\classic\defis\defi-048-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-048-solution.png
+							plugins\tangram\defis\classic\defis\defi-049-script.js
+							plugins\tangram\defis\classic\defis\defi-049-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-049-solution.png
+							plugins\tangram\defis\classic\defis\defi-050-script.js
+							plugins\tangram\defis\classic\defis\defi-050-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-050-solution.png
+							plugins\tangram\defis\classic\defis\defi-051-script.js
+							plugins\tangram\defis\classic\defis\defi-051-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-051-solution.png
+							plugins\tangram\defis\classic\defis\defi-052-script.js
+							plugins\tangram\defis\classic\defis\defi-052-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-052-solution.png
+							plugins\tangram\defis\classic\defis\defi-053-script.js
+							plugins\tangram\defis\classic\defis\defi-053-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-053-solution.png
+							plugins\tangram\defis\classic\defis\defi-054-script.js
+							plugins\tangram\defis\classic\defis\defi-054-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-054-solution.png
+							plugins\tangram\defis\classic\defis\defi-055-script.js
+							plugins\tangram\defis\classic\defis\defi-055-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-055-solution.png
+							plugins\tangram\defis\classic\defis\defi-056-script.js
+							plugins\tangram\defis\classic\defis\defi-056-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-056-solution.png
+							plugins\tangram\defis\classic\defis\defi-057-script.js
+							plugins\tangram\defis\classic\defis\defi-057-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-057-solution.png
+							plugins\tangram\defis\classic\defis\defi-058-script.js
+							plugins\tangram\defis\classic\defis\defi-058-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-058-solution.png
+							plugins\tangram\defis\classic\defis\defi-059-script.js
+							plugins\tangram\defis\classic\defis\defi-059-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-059-solution.png
+							plugins\tangram\defis\classic\defis\defi-060-script.js
+							plugins\tangram\defis\classic\defis\defi-060-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-060-solution.png
+							plugins\tangram\defis\classic\defis\defi-061-script.js
+							plugins\tangram\defis\classic\defis\defi-061-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-061-solution.png
+							plugins\tangram\defis\classic\defis\defi-062-script.js
+							plugins\tangram\defis\classic\defis\defi-062-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-062-solution.png
+							plugins\tangram\defis\classic\defis\defi-063-script.js
+							plugins\tangram\defis\classic\defis\defi-063-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-063-solution.png
+							plugins\tangram\defis\classic\defis\defi-064-script.js
+							plugins\tangram\defis\classic\defis\defi-064-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-064-solution.png
+							plugins\tangram\defis\classic\defis\defi-065-script.js
+							plugins\tangram\defis\classic\defis\defi-065-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-065-solution.png
+							plugins\tangram\defis\classic\defis\defi-066-script.js
+							plugins\tangram\defis\classic\defis\defi-066-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-066-solution.png
+							plugins\tangram\defis\classic\defis\defi-067-script.js
+							plugins\tangram\defis\classic\defis\defi-067-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-067-solution.png
+							plugins\tangram\defis\classic\defis\defi-068-script.js
+							plugins\tangram\defis\classic\defis\defi-068-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-068-solution.png
+							plugins\tangram\defis\classic\defis\defi-069-script.js
+							plugins\tangram\defis\classic\defis\defi-069-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-069-solution.png
+							plugins\tangram\defis\classic\defis\defi-070-script.js
+							plugins\tangram\defis\classic\defis\defi-070-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-070-solution.png
+							plugins\tangram\defis\classic\defis\defi-071-script.js
+							plugins\tangram\defis\classic\defis\defi-071-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-071-solution.png
+							plugins\tangram\defis\classic\defis\defi-072-script.js
+							plugins\tangram\defis\classic\defis\defi-072-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-072-solution.png
+							plugins\tangram\defis\classic\defis\defi-073-script.js
+							plugins\tangram\defis\classic\defis\defi-073-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-073-solution.png
+							plugins\tangram\defis\classic\defis\defi-074-script.js
+							plugins\tangram\defis\classic\defis\defi-074-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-074-solution.png
+							plugins\tangram\defis\classic\defis\defi-075-script.js
+							plugins\tangram\defis\classic\defis\defi-075-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-075-solution.png
+							plugins\tangram\defis\classic\defis\defi-076-script.js
+							plugins\tangram\defis\classic\defis\defi-076-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-076-solution.png
+							plugins\tangram\defis\classic\defis\defi-077-script.js
+							plugins\tangram\defis\classic\defis\defi-077-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-077-solution.png
+							plugins\tangram\defis\classic\defis\defi-078-script.js
+							plugins\tangram\defis\classic\defis\defi-078-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-078-solution.png
+							plugins\tangram\defis\classic\defis\defi-079-script.js
+							plugins\tangram\defis\classic\defis\defi-079-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-079-solution.png
+							plugins\tangram\defis\classic\defis\defi-080-script.js
+							plugins\tangram\defis\classic\defis\defi-080-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-080-solution.png
+							plugins\tangram\defis\classic\defis\defi-081-script.js
+							plugins\tangram\defis\classic\defis\defi-081-silhouette.png
+							plugins\tangram\defis\classic\defis\defi-081-solution.png
+						-defis-outstanding
+						plugins\tangram\defis\classic\shapes.js
+					-coeur
+						-defis
+							plugins\tangram\defis\coeur\defis\defi-001-script.js
+							plugins\tangram\defis\coeur\defis\defi-001-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-001-solution.png
+							plugins\tangram\defis\coeur\defis\defi-002-script.js
+							plugins\tangram\defis\coeur\defis\defi-002-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-002-solution.png
+							plugins\tangram\defis\coeur\defis\defi-003-script.js
+							plugins\tangram\defis\coeur\defis\defi-003-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-003-solution.png
+							plugins\tangram\defis\coeur\defis\defi-004-script.js
+							plugins\tangram\defis\coeur\defis\defi-004-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-004-solution.png
+							plugins\tangram\defis\coeur\defis\defi-005-script.js
+							plugins\tangram\defis\coeur\defis\defi-005-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-005-solution.png
+							plugins\tangram\defis\coeur\defis\defi-006-script.js
+							plugins\tangram\defis\coeur\defis\defi-006-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-006-solution.png
+							plugins\tangram\defis\coeur\defis\defi-007-script.js
+							plugins\tangram\defis\coeur\defis\defi-007-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-007-solution.png
+							plugins\tangram\defis\coeur\defis\defi-008-script.js
+							plugins\tangram\defis\coeur\defis\defi-008-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-008-solution.png
+							plugins\tangram\defis\coeur\defis\defi-009-script.js
+							plugins\tangram\defis\coeur\defis\defi-009-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-009-solution.png
+							plugins\tangram\defis\coeur\defis\defi-010-script.js
+							plugins\tangram\defis\coeur\defis\defi-010-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-010-solution.png
+							plugins\tangram\defis\coeur\defis\defi-011-script.js
+							plugins\tangram\defis\coeur\defis\defi-011-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-011-solution.png
+							plugins\tangram\defis\coeur\defis\defi-012-script.js
+							plugins\tangram\defis\coeur\defis\defi-012-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-012-solution.png
+							plugins\tangram\defis\coeur\defis\defi-013-script.js
+							plugins\tangram\defis\coeur\defis\defi-013-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-013-solution.png
+							plugins\tangram\defis\coeur\defis\defi-014-script.js
+							plugins\tangram\defis\coeur\defis\defi-014-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-014-solution.png
+							plugins\tangram\defis\coeur\defis\defi-015-script.js
+							plugins\tangram\defis\coeur\defis\defi-015-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-015-solution.png
+							plugins\tangram\defis\coeur\defis\defi-016-script.js
+							plugins\tangram\defis\coeur\defis\defi-016-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-016-solution.png
+							plugins\tangram\defis\coeur\defis\defi-017-script.js
+							plugins\tangram\defis\coeur\defis\defi-017-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-017-solution.png
+							plugins\tangram\defis\coeur\defis\defi-018-script.js
+							plugins\tangram\defis\coeur\defis\defi-018-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-018-solution.png
+							plugins\tangram\defis\coeur\defis\defi-019-script.js
+							plugins\tangram\defis\coeur\defis\defi-019-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-019-solution.png
+							plugins\tangram\defis\coeur\defis\defi-020-script.js
+							plugins\tangram\defis\coeur\defis\defi-020-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-020-solution.png
+							plugins\tangram\defis\coeur\defis\defi-021-script.js
+							plugins\tangram\defis\coeur\defis\defi-021-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-021-solution.png
+							plugins\tangram\defis\coeur\defis\defi-022-script.js
+							plugins\tangram\defis\coeur\defis\defi-022-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-022-solution.png
+							plugins\tangram\defis\coeur\defis\defi-023-script.js
+							plugins\tangram\defis\coeur\defis\defi-023-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-023-solution.png
+							plugins\tangram\defis\coeur\defis\defi-024-script.js
+							plugins\tangram\defis\coeur\defis\defi-024-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-024-solution.png
+							plugins\tangram\defis\coeur\defis\defi-025-script.js
+							plugins\tangram\defis\coeur\defis\defi-025-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-025-solution.png
+							plugins\tangram\defis\coeur\defis\defi-026-script.js
+							plugins\tangram\defis\coeur\defis\defi-026-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-026-solution.png
+							plugins\tangram\defis\coeur\defis\defi-027-script.js
+							plugins\tangram\defis\coeur\defis\defi-027-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-027-solution.png
+							plugins\tangram\defis\coeur\defis\defi-028-script.js
+							plugins\tangram\defis\coeur\defis\defi-028-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-028-solution.png
+							plugins\tangram\defis\coeur\defis\defi-029-script.js
+							plugins\tangram\defis\coeur\defis\defi-029-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-029-solution.png
+							plugins\tangram\defis\coeur\defis\defi-030-script.js
+							plugins\tangram\defis\coeur\defis\defi-030-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-030-solution.png
+							plugins\tangram\defis\coeur\defis\defi-031-script.js
+							plugins\tangram\defis\coeur\defis\defi-031-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-031-solution.png
+							plugins\tangram\defis\coeur\defis\defi-032-script.js
+							plugins\tangram\defis\coeur\defis\defi-032-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-032-solution.png
+							plugins\tangram\defis\coeur\defis\defi-033-script.js
+							plugins\tangram\defis\coeur\defis\defi-033-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-033-solution.png
+							plugins\tangram\defis\coeur\defis\defi-034-script.js
+							plugins\tangram\defis\coeur\defis\defi-034-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-034-solution.png
+							plugins\tangram\defis\coeur\defis\defi-035-script.js
+							plugins\tangram\defis\coeur\defis\defi-035-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-035-solution.png
+							plugins\tangram\defis\coeur\defis\defi-036-script.js
+							plugins\tangram\defis\coeur\defis\defi-036-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-036-solution.png
+							plugins\tangram\defis\coeur\defis\defi-037-script.js
+							plugins\tangram\defis\coeur\defis\defi-037-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-037-solution.png
+							plugins\tangram\defis\coeur\defis\defi-038-script.js
+							plugins\tangram\defis\coeur\defis\defi-038-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-038-solution.png
+							plugins\tangram\defis\coeur\defis\defi-039-script.js
+							plugins\tangram\defis\coeur\defis\defi-039-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-039-solution.png
+							plugins\tangram\defis\coeur\defis\defi-040-script.js
+							plugins\tangram\defis\coeur\defis\defi-040-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-040-solution.png
+							plugins\tangram\defis\coeur\defis\defi-041-script.js
+							plugins\tangram\defis\coeur\defis\defi-041-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-041-solution.png
+							plugins\tangram\defis\coeur\defis\defi-042-script.js
+							plugins\tangram\defis\coeur\defis\defi-042-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-042-solution.png
+							plugins\tangram\defis\coeur\defis\defi-043-script.js
+							plugins\tangram\defis\coeur\defis\defi-043-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-043-solution.png
+							plugins\tangram\defis\coeur\defis\defi-044-script.js
+							plugins\tangram\defis\coeur\defis\defi-044-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-044-solution.png
+							plugins\tangram\defis\coeur\defis\defi-045-script.js
+							plugins\tangram\defis\coeur\defis\defi-045-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-045-solution.png
+							plugins\tangram\defis\coeur\defis\defi-046-script.js
+							plugins\tangram\defis\coeur\defis\defi-046-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-046-solution.png
+							plugins\tangram\defis\coeur\defis\defi-047-script.js
+							plugins\tangram\defis\coeur\defis\defi-047-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-047-solution.png
+							plugins\tangram\defis\coeur\defis\defi-048-script.js
+							plugins\tangram\defis\coeur\defis\defi-048-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-048-solution.png
+							plugins\tangram\defis\coeur\defis\defi-049-script.js
+							plugins\tangram\defis\coeur\defis\defi-049-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-049-solution.png
+							plugins\tangram\defis\coeur\defis\defi-050-script.js
+							plugins\tangram\defis\coeur\defis\defi-050-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-050-solution.png
+							plugins\tangram\defis\coeur\defis\defi-051-script.js
+							plugins\tangram\defis\coeur\defis\defi-051-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-051-solution.png
+							plugins\tangram\defis\coeur\defis\defi-052-script.js
+							plugins\tangram\defis\coeur\defis\defi-052-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-052-solution.png
+							plugins\tangram\defis\coeur\defis\defi-053-script.js
+							plugins\tangram\defis\coeur\defis\defi-053-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-053-solution.png
+							plugins\tangram\defis\coeur\defis\defi-054-script.js
+							plugins\tangram\defis\coeur\defis\defi-054-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-054-solution.png
+							plugins\tangram\defis\coeur\defis\defi-055-script.js
+							plugins\tangram\defis\coeur\defis\defi-055-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-055-solution.png
+							plugins\tangram\defis\coeur\defis\defi-056-script.js
+							plugins\tangram\defis\coeur\defis\defi-056-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-056-solution.png
+							plugins\tangram\defis\coeur\defis\defi-057-script.js
+							plugins\tangram\defis\coeur\defis\defi-057-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-057-solution.png
+							plugins\tangram\defis\coeur\defis\defi-058-script.js
+							plugins\tangram\defis\coeur\defis\defi-058-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-058-solution.png
+							plugins\tangram\defis\coeur\defis\defi-059-script.js
+							plugins\tangram\defis\coeur\defis\defi-059-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-059-solution.png
+							plugins\tangram\defis\coeur\defis\defi-060-script.js
+							plugins\tangram\defis\coeur\defis\defi-060-silhouette.png
+							plugins\tangram\defis\coeur\defis\defi-060-solution.png
+						-defis-outstanding
+						plugins\tangram\defis\coeur\shapes.js
+					-hexagone7p1
+						-defis
+							plugins\tangram\defis\hexagone7p1\defis\defi-001-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-001-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-001-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-002-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-002-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-002-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-003-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-003-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-003-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-004-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-004-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-004-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-005-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-005-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-005-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-006-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-006-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-006-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-007-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-007-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-007-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-008-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-008-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-008-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-009-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-009-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-009-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-010-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-010-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-010-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-011-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-011-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-011-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-012-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-012-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-012-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-013-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-013-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-013-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-014-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-014-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-014-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-015-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-015-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-015-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-016-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-016-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-016-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-017-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-017-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-017-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-018-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-018-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-018-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-019-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-019-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-019-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-020-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-020-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-020-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-021-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-021-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-021-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-022-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-022-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-022-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-023-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-023-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-023-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-024-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-024-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-024-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-025-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-025-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-025-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-026-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-026-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-026-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-027-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-027-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-027-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-028-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-028-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-028-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-029-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-029-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-029-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-030-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-030-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-030-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-031-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-031-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-031-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-032-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-032-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-032-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-033-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-033-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-033-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-034-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-034-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-034-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-035-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-035-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-035-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-036-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-036-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-036-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-037-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-037-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-037-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-038-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-038-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-038-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-039-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-039-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-039-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-040-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-040-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-040-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-041-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-041-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-041-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-042-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-042-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-042-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-043-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-043-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-043-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-044-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-044-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-044-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-045-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-045-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-045-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-046-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-046-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-046-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-047-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-047-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-047-solution.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-048-script.js
+							plugins\tangram\defis\hexagone7p1\defis\defi-048-silhouette.png
+							plugins\tangram\defis\hexagone7p1\defis\defi-048-solution.png
+						-defis-outstanding
+						plugins\tangram\defis\hexagone7p1\shapes.js
+					-hexagone9p1
+						-defis
+							plugins\tangram\defis\hexagone9p1\defis\defi-001-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-001-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-001-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-002-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-002-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-002-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-003-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-003-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-003-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-004-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-004-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-004-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-005-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-005-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-005-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-006-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-006-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-006-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-007-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-007-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-007-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-008-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-008-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-008-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-009-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-009-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-009-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-010-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-010-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-010-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-011-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-011-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-011-solution.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-012-script.js
+							plugins\tangram\defis\hexagone9p1\defis\defi-012-silhouette.png
+							plugins\tangram\defis\hexagone9p1\defis\defi-012-solution.png
+						-defis-outstanding
+						plugins\tangram\defis\hexagone9p1\shapes.js
+					-lunettes
+						-defis
+							plugins\tangram\defis\lunettes\defis\defi-001-script.js
+							plugins\tangram\defis\lunettes\defis\defi-001-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-001-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-002-script.js
+							plugins\tangram\defis\lunettes\defis\defi-002-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-002-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-003-script.js
+							plugins\tangram\defis\lunettes\defis\defi-003-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-003-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-004-script.js
+							plugins\tangram\defis\lunettes\defis\defi-004-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-004-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-005-script.js
+							plugins\tangram\defis\lunettes\defis\defi-005-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-005-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-006-script.js
+							plugins\tangram\defis\lunettes\defis\defi-006-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-006-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-007-script.js
+							plugins\tangram\defis\lunettes\defis\defi-007-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-007-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-008-script.js
+							plugins\tangram\defis\lunettes\defis\defi-008-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-008-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-009-script.js
+							plugins\tangram\defis\lunettes\defis\defi-009-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-009-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-010-script.js
+							plugins\tangram\defis\lunettes\defis\defi-010-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-010-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-011-script.js
+							plugins\tangram\defis\lunettes\defis\defi-011-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-011-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-012-script.js
+							plugins\tangram\defis\lunettes\defis\defi-012-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-012-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-013-script.js
+							plugins\tangram\defis\lunettes\defis\defi-013-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-013-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-014-script.js
+							plugins\tangram\defis\lunettes\defis\defi-014-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-014-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-015-script.js
+							plugins\tangram\defis\lunettes\defis\defi-015-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-015-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-016-script.js
+							plugins\tangram\defis\lunettes\defis\defi-016-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-016-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-017-script.js
+							plugins\tangram\defis\lunettes\defis\defi-017-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-017-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-018-script.js
+							plugins\tangram\defis\lunettes\defis\defi-018-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-018-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-019-script.js
+							plugins\tangram\defis\lunettes\defis\defi-019-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-019-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-020-script.js
+							plugins\tangram\defis\lunettes\defis\defi-020-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-020-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-021-script.js
+							plugins\tangram\defis\lunettes\defis\defi-021-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-021-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-022-script.js
+							plugins\tangram\defis\lunettes\defis\defi-022-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-022-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-023-script.js
+							plugins\tangram\defis\lunettes\defis\defi-023-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-023-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-024-script.js
+							plugins\tangram\defis\lunettes\defis\defi-024-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-024-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-025-script.js
+							plugins\tangram\defis\lunettes\defis\defi-025-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-025-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-026-script.js
+							plugins\tangram\defis\lunettes\defis\defi-026-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-026-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-027-script.js
+							plugins\tangram\defis\lunettes\defis\defi-027-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-027-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-028-script.js
+							plugins\tangram\defis\lunettes\defis\defi-028-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-028-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-029-script.js
+							plugins\tangram\defis\lunettes\defis\defi-029-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-029-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-030-script.js
+							plugins\tangram\defis\lunettes\defis\defi-030-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-030-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-031-script.js
+							plugins\tangram\defis\lunettes\defis\defi-031-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-031-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-032-script.js
+							plugins\tangram\defis\lunettes\defis\defi-032-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-032-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-033-script.js
+							plugins\tangram\defis\lunettes\defis\defi-033-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-033-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-034-script.js
+							plugins\tangram\defis\lunettes\defis\defi-034-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-034-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-035-script.js
+							plugins\tangram\defis\lunettes\defis\defi-035-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-035-solution.png
+							plugins\tangram\defis\lunettes\defis\defi-036-script.js
+							plugins\tangram\defis\lunettes\defis\defi-036-silhouette.png
+							plugins\tangram\defis\lunettes\defis\defi-036-solution.png
+						-defis-outstanding
+						plugins\tangram\defis\lunettes\shapes.js
+					-oeuf
+						-defis
+							plugins\tangram\defis\oeuf\defis\defi-001-script.js
+							plugins\tangram\defis\oeuf\defis\defi-001-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-001-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-002-script.js
+							plugins\tangram\defis\oeuf\defis\defi-002-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-002-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-003-script.js
+							plugins\tangram\defis\oeuf\defis\defi-003-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-003-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-004-script.js
+							plugins\tangram\defis\oeuf\defis\defi-004-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-004-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-005-script.js
+							plugins\tangram\defis\oeuf\defis\defi-005-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-005-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-006-script.js
+							plugins\tangram\defis\oeuf\defis\defi-006-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-006-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-007-script.js
+							plugins\tangram\defis\oeuf\defis\defi-007-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-007-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-008-script.js
+							plugins\tangram\defis\oeuf\defis\defi-008-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-008-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-009-script.js
+							plugins\tangram\defis\oeuf\defis\defi-009-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-009-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-010-script.js
+							plugins\tangram\defis\oeuf\defis\defi-010-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-010-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-011-script.js
+							plugins\tangram\defis\oeuf\defis\defi-011-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-011-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-012-script.js
+							plugins\tangram\defis\oeuf\defis\defi-012-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-012-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-013-script.js
+							plugins\tangram\defis\oeuf\defis\defi-013-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-013-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-014-script.js
+							plugins\tangram\defis\oeuf\defis\defi-014-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-014-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-015-script.js
+							plugins\tangram\defis\oeuf\defis\defi-015-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-015-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-016-script.js
+							plugins\tangram\defis\oeuf\defis\defi-016-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-016-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-017-script.js
+							plugins\tangram\defis\oeuf\defis\defi-017-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-017-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-018-script.js
+							plugins\tangram\defis\oeuf\defis\defi-018-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-018-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-019-script.js
+							plugins\tangram\defis\oeuf\defis\defi-019-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-019-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-020-script.js
+							plugins\tangram\defis\oeuf\defis\defi-020-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-020-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-021-script.js
+							plugins\tangram\defis\oeuf\defis\defi-021-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-021-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-022-script.js
+							plugins\tangram\defis\oeuf\defis\defi-022-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-022-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-023-script.js
+							plugins\tangram\defis\oeuf\defis\defi-023-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-023-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-024-script.js
+							plugins\tangram\defis\oeuf\defis\defi-024-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-024-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-025-script.js
+							plugins\tangram\defis\oeuf\defis\defi-025-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-025-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-026-script.js
+							plugins\tangram\defis\oeuf\defis\defi-026-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-026-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-027-script.js
+							plugins\tangram\defis\oeuf\defis\defi-027-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-027-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-028-script.js
+							plugins\tangram\defis\oeuf\defis\defi-028-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-028-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-029-script.js
+							plugins\tangram\defis\oeuf\defis\defi-029-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-029-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-030-script.js
+							plugins\tangram\defis\oeuf\defis\defi-030-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-030-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-031-script.js
+							plugins\tangram\defis\oeuf\defis\defi-031-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-031-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-032-script.js
+							plugins\tangram\defis\oeuf\defis\defi-032-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-032-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-033-script.js
+							plugins\tangram\defis\oeuf\defis\defi-033-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-033-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-034-script.js
+							plugins\tangram\defis\oeuf\defis\defi-034-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-034-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-035-script.js
+							plugins\tangram\defis\oeuf\defis\defi-035-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-035-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-036-script.js
+							plugins\tangram\defis\oeuf\defis\defi-036-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-036-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-037-script.js
+							plugins\tangram\defis\oeuf\defis\defi-037-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-037-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-038-script.js
+							plugins\tangram\defis\oeuf\defis\defi-038-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-038-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-039-script.js
+							plugins\tangram\defis\oeuf\defis\defi-039-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-039-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-040-script.js
+							plugins\tangram\defis\oeuf\defis\defi-040-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-040-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-041-script.js
+							plugins\tangram\defis\oeuf\defis\defi-041-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-041-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-042-script.js
+							plugins\tangram\defis\oeuf\defis\defi-042-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-042-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-043-script.js
+							plugins\tangram\defis\oeuf\defis\defi-043-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-043-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-044-script.js
+							plugins\tangram\defis\oeuf\defis\defi-044-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-044-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-045-script.js
+							plugins\tangram\defis\oeuf\defis\defi-045-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-045-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-046-script.js
+							plugins\tangram\defis\oeuf\defis\defi-046-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-046-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-047-script.js
+							plugins\tangram\defis\oeuf\defis\defi-047-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-047-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-048-script.js
+							plugins\tangram\defis\oeuf\defis\defi-048-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-048-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-049-script.js
+							plugins\tangram\defis\oeuf\defis\defi-049-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-049-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-050-script.js
+							plugins\tangram\defis\oeuf\defis\defi-050-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-050-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-051-script.js
+							plugins\tangram\defis\oeuf\defis\defi-051-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-051-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-052-script.js
+							plugins\tangram\defis\oeuf\defis\defi-052-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-052-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-053-script.js
+							plugins\tangram\defis\oeuf\defis\defi-053-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-053-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-054-script.js
+							plugins\tangram\defis\oeuf\defis\defi-054-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-054-solution.png
+							plugins\tangram\defis\oeuf\defis\defi-055-script.js
+							plugins\tangram\defis\oeuf\defis\defi-055-silhouette.png
+							plugins\tangram\defis\oeuf\defis\defi-055-solution.png
+						-defis-outstanding
+						plugins\tangram\defis\oeuf\shapes.js
+					-pentomino
+						-defis
+							plugins\tangram\defis\pentomino\defis\defi-001-script.js
+							plugins\tangram\defis\pentomino\defis\defi-001-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-001-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-002-script.js
+							plugins\tangram\defis\pentomino\defis\defi-002-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-002-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-003-script.js
+							plugins\tangram\defis\pentomino\defis\defi-003-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-003-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-004-script.js
+							plugins\tangram\defis\pentomino\defis\defi-004-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-004-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-005-script.js
+							plugins\tangram\defis\pentomino\defis\defi-005-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-005-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-006-script.js
+							plugins\tangram\defis\pentomino\defis\defi-006-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-006-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-007-script.js
+							plugins\tangram\defis\pentomino\defis\defi-007-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-007-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-008-script.js
+							plugins\tangram\defis\pentomino\defis\defi-008-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-008-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-009-script.js
+							plugins\tangram\defis\pentomino\defis\defi-009-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-009-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-010-script.js
+							plugins\tangram\defis\pentomino\defis\defi-010-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-010-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-011-script.js
+							plugins\tangram\defis\pentomino\defis\defi-011-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-011-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-012-script.js
+							plugins\tangram\defis\pentomino\defis\defi-012-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-012-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-013-script.js
+							plugins\tangram\defis\pentomino\defis\defi-013-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-013-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-014-script.js
+							plugins\tangram\defis\pentomino\defis\defi-014-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-014-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-015-script.js
+							plugins\tangram\defis\pentomino\defis\defi-015-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-015-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-016-script.js
+							plugins\tangram\defis\pentomino\defis\defi-016-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-016-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-017-script.js
+							plugins\tangram\defis\pentomino\defis\defi-017-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-017-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-018-script.js
+							plugins\tangram\defis\pentomino\defis\defi-018-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-018-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-019-script.js
+							plugins\tangram\defis\pentomino\defis\defi-019-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-019-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-020-script.js
+							plugins\tangram\defis\pentomino\defis\defi-020-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-020-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-021-script.js
+							plugins\tangram\defis\pentomino\defis\defi-021-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-021-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-022-script.js
+							plugins\tangram\defis\pentomino\defis\defi-022-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-022-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-023-script.js
+							plugins\tangram\defis\pentomino\defis\defi-023-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-023-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-024-script.js
+							plugins\tangram\defis\pentomino\defis\defi-024-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-024-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-025-script.js
+							plugins\tangram\defis\pentomino\defis\defi-025-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-025-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-026-script.js
+							plugins\tangram\defis\pentomino\defis\defi-026-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-026-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-027-script.js
+							plugins\tangram\defis\pentomino\defis\defi-027-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-027-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-028-script.js
+							plugins\tangram\defis\pentomino\defis\defi-028-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-028-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-029-script.js
+							plugins\tangram\defis\pentomino\defis\defi-029-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-029-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-030-script.js
+							plugins\tangram\defis\pentomino\defis\defi-030-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-030-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-031-script.js
+							plugins\tangram\defis\pentomino\defis\defi-031-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-031-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-032-script.js
+							plugins\tangram\defis\pentomino\defis\defi-032-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-032-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-033-script.js
+							plugins\tangram\defis\pentomino\defis\defi-033-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-033-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-034-script.js
+							plugins\tangram\defis\pentomino\defis\defi-034-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-034-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-035-script.js
+							plugins\tangram\defis\pentomino\defis\defi-035-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-035-solution.png
+							plugins\tangram\defis\pentomino\defis\defi-036-script.js
+							plugins\tangram\defis\pentomino\defis\defi-036-silhouette.png
+							plugins\tangram\defis\pentomino\defis\defi-036-solution.png
+						plugins\tangram\defis\pentomino\shapes.js
+					-puzzleDeNeuf
+						-defis-outstanding
+						plugins\tangram\defis\puzzleDeNeuf\shapes.js
+					-pythagore
+						-defis
+							plugins\tangram\defis\pythagore\defis\defi-001-script.js
+							plugins\tangram\defis\pythagore\defis\defi-001-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-001-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-002-script.js
+							plugins\tangram\defis\pythagore\defis\defi-002-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-002-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-003-script.js
+							plugins\tangram\defis\pythagore\defis\defi-003-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-003-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-004-script.js
+							plugins\tangram\defis\pythagore\defis\defi-004-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-004-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-005-script.js
+							plugins\tangram\defis\pythagore\defis\defi-005-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-005-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-006-script.js
+							plugins\tangram\defis\pythagore\defis\defi-006-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-006-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-007-script.js
+							plugins\tangram\defis\pythagore\defis\defi-007-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-007-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-008-script.js
+							plugins\tangram\defis\pythagore\defis\defi-008-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-008-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-009-script.js
+							plugins\tangram\defis\pythagore\defis\defi-009-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-009-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-010-script.js
+							plugins\tangram\defis\pythagore\defis\defi-010-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-010-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-011-script.js
+							plugins\tangram\defis\pythagore\defis\defi-011-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-011-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-012-script.js
+							plugins\tangram\defis\pythagore\defis\defi-012-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-012-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-013-script.js
+							plugins\tangram\defis\pythagore\defis\defi-013-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-013-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-014-script.js
+							plugins\tangram\defis\pythagore\defis\defi-014-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-014-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-015-script.js
+							plugins\tangram\defis\pythagore\defis\defi-015-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-015-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-016-script.js
+							plugins\tangram\defis\pythagore\defis\defi-016-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-016-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-017-script.js
+							plugins\tangram\defis\pythagore\defis\defi-017-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-017-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-018-script.js
+							plugins\tangram\defis\pythagore\defis\defi-018-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-018-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-019-script.js
+							plugins\tangram\defis\pythagore\defis\defi-019-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-019-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-020-script.js
+							plugins\tangram\defis\pythagore\defis\defi-020-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-020-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-021-script.js
+							plugins\tangram\defis\pythagore\defis\defi-021-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-021-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-022-script.js
+							plugins\tangram\defis\pythagore\defis\defi-022-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-022-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-023-script.js
+							plugins\tangram\defis\pythagore\defis\defi-023-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-023-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-024-script.js
+							plugins\tangram\defis\pythagore\defis\defi-024-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-024-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-025-script.js
+							plugins\tangram\defis\pythagore\defis\defi-025-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-025-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-026-script.js
+							plugins\tangram\defis\pythagore\defis\defi-026-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-026-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-027-script.js
+							plugins\tangram\defis\pythagore\defis\defi-027-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-027-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-028-script.js
+							plugins\tangram\defis\pythagore\defis\defi-028-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-028-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-029-script.js
+							plugins\tangram\defis\pythagore\defis\defi-029-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-029-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-030-script.js
+							plugins\tangram\defis\pythagore\defis\defi-030-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-030-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-031-script.js
+							plugins\tangram\defis\pythagore\defis\defi-031-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-031-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-032-script.js
+							plugins\tangram\defis\pythagore\defis\defi-032-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-032-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-033-script.js
+							plugins\tangram\defis\pythagore\defis\defi-033-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-033-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-034-script.js
+							plugins\tangram\defis\pythagore\defis\defi-034-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-034-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-035-script.js
+							plugins\tangram\defis\pythagore\defis\defi-035-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-035-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-036-script.js
+							plugins\tangram\defis\pythagore\defis\defi-036-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-036-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-037-script.js
+							plugins\tangram\defis\pythagore\defis\defi-037-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-037-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-038-script.js
+							plugins\tangram\defis\pythagore\defis\defi-038-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-038-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-039-script.js
+							plugins\tangram\defis\pythagore\defis\defi-039-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-039-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-040-script.js
+							plugins\tangram\defis\pythagore\defis\defi-040-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-040-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-041-script.js
+							plugins\tangram\defis\pythagore\defis\defi-041-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-041-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-042-script.js
+							plugins\tangram\defis\pythagore\defis\defi-042-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-042-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-043-script.js
+							plugins\tangram\defis\pythagore\defis\defi-043-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-043-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-044-script.js
+							plugins\tangram\defis\pythagore\defis\defi-044-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-044-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-045-script.js
+							plugins\tangram\defis\pythagore\defis\defi-045-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-045-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-046-script.js
+							plugins\tangram\defis\pythagore\defis\defi-046-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-046-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-047-script.js
+							plugins\tangram\defis\pythagore\defis\defi-047-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-047-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-048-script.js
+							plugins\tangram\defis\pythagore\defis\defi-048-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-048-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-049-script.js
+							plugins\tangram\defis\pythagore\defis\defi-049-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-049-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-050-script.js
+							plugins\tangram\defis\pythagore\defis\defi-050-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-050-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-051-script.js
+							plugins\tangram\defis\pythagore\defis\defi-051-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-051-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-052-script.js
+							plugins\tangram\defis\pythagore\defis\defi-052-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-052-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-053-script.js
+							plugins\tangram\defis\pythagore\defis\defi-053-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-053-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-054-script.js
+							plugins\tangram\defis\pythagore\defis\defi-054-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-054-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-055-script.js
+							plugins\tangram\defis\pythagore\defis\defi-055-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-055-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-056-script.js
+							plugins\tangram\defis\pythagore\defis\defi-056-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-056-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-057-script.js
+							plugins\tangram\defis\pythagore\defis\defi-057-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-057-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-058-script.js
+							plugins\tangram\defis\pythagore\defis\defi-058-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-058-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-059-script.js
+							plugins\tangram\defis\pythagore\defis\defi-059-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-059-solution.png
+							plugins\tangram\defis\pythagore\defis\defi-060-script.js
+							plugins\tangram\defis\pythagore\defis\defi-060-silhouette.png
+							plugins\tangram\defis\pythagore\defis\defi-060-solution.png
+						-defis-outstanding
+						plugins\tangram\defis\pythagore\shapes.js
+					-rectangle
+						-defis
+							plugins\tangram\defis\rectangle\defis\defi-001-script.js
+							plugins\tangram\defis\rectangle\defis\defi-001-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-001-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-002-script.js
+							plugins\tangram\defis\rectangle\defis\defi-002-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-002-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-003-script.js
+							plugins\tangram\defis\rectangle\defis\defi-003-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-003-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-004-script.js
+							plugins\tangram\defis\rectangle\defis\defi-004-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-004-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-005-script.js
+							plugins\tangram\defis\rectangle\defis\defi-005-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-005-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-006-script.js
+							plugins\tangram\defis\rectangle\defis\defi-006-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-006-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-007-script.js
+							plugins\tangram\defis\rectangle\defis\defi-007-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-007-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-008-script.js
+							plugins\tangram\defis\rectangle\defis\defi-008-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-008-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-009-script.js
+							plugins\tangram\defis\rectangle\defis\defi-009-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-009-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-010-script.js
+							plugins\tangram\defis\rectangle\defis\defi-010-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-010-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-011-script.js
+							plugins\tangram\defis\rectangle\defis\defi-011-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-011-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-012-script.js
+							plugins\tangram\defis\rectangle\defis\defi-012-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-012-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-013-script.js
+							plugins\tangram\defis\rectangle\defis\defi-013-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-013-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-014-script.js
+							plugins\tangram\defis\rectangle\defis\defi-014-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-014-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-015-script.js
+							plugins\tangram\defis\rectangle\defis\defi-015-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-015-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-016-script.js
+							plugins\tangram\defis\rectangle\defis\defi-016-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-016-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-017-script.js
+							plugins\tangram\defis\rectangle\defis\defi-017-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-017-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-018-script.js
+							plugins\tangram\defis\rectangle\defis\defi-018-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-018-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-019-script.js
+							plugins\tangram\defis\rectangle\defis\defi-019-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-019-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-020-script.js
+							plugins\tangram\defis\rectangle\defis\defi-020-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-020-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-021-script.js
+							plugins\tangram\defis\rectangle\defis\defi-021-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-021-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-022-script.js
+							plugins\tangram\defis\rectangle\defis\defi-022-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-022-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-023-script.js
+							plugins\tangram\defis\rectangle\defis\defi-023-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-023-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-024-script.js
+							plugins\tangram\defis\rectangle\defis\defi-024-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-024-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-025-script.js
+							plugins\tangram\defis\rectangle\defis\defi-025-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-025-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-026-script.js
+							plugins\tangram\defis\rectangle\defis\defi-026-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-026-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-027-script.js
+							plugins\tangram\defis\rectangle\defis\defi-027-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-027-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-028-script.js
+							plugins\tangram\defis\rectangle\defis\defi-028-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-028-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-029-script.js
+							plugins\tangram\defis\rectangle\defis\defi-029-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-029-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-030-script.js
+							plugins\tangram\defis\rectangle\defis\defi-030-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-030-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-031-script.js
+							plugins\tangram\defis\rectangle\defis\defi-031-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-031-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-032-script.js
+							plugins\tangram\defis\rectangle\defis\defi-032-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-032-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-033-script.js
+							plugins\tangram\defis\rectangle\defis\defi-033-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-033-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-034-script.js
+							plugins\tangram\defis\rectangle\defis\defi-034-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-034-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-035-script.js
+							plugins\tangram\defis\rectangle\defis\defi-035-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-035-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-036-script.js
+							plugins\tangram\defis\rectangle\defis\defi-036-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-036-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-037-script.js
+							plugins\tangram\defis\rectangle\defis\defi-037-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-037-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-038-script.js
+							plugins\tangram\defis\rectangle\defis\defi-038-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-038-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-039-script.js
+							plugins\tangram\defis\rectangle\defis\defi-039-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-039-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-040-script.js
+							plugins\tangram\defis\rectangle\defis\defi-040-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-040-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-041-script.js
+							plugins\tangram\defis\rectangle\defis\defi-041-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-041-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-042-script.js
+							plugins\tangram\defis\rectangle\defis\defi-042-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-042-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-043-script.js
+							plugins\tangram\defis\rectangle\defis\defi-043-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-043-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-044-script.js
+							plugins\tangram\defis\rectangle\defis\defi-044-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-044-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-045-script.js
+							plugins\tangram\defis\rectangle\defis\defi-045-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-045-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-046-script.js
+							plugins\tangram\defis\rectangle\defis\defi-046-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-046-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-047-script.js
+							plugins\tangram\defis\rectangle\defis\defi-047-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-047-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-048-script.js
+							plugins\tangram\defis\rectangle\defis\defi-048-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-048-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-049-script.js
+							plugins\tangram\defis\rectangle\defis\defi-049-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-049-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-050-script.js
+							plugins\tangram\defis\rectangle\defis\defi-050-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-050-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-051-script.js
+							plugins\tangram\defis\rectangle\defis\defi-051-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-051-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-052-script.js
+							plugins\tangram\defis\rectangle\defis\defi-052-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-052-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-053-script.js
+							plugins\tangram\defis\rectangle\defis\defi-053-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-053-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-054-script.js
+							plugins\tangram\defis\rectangle\defis\defi-054-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-054-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-055-script.js
+							plugins\tangram\defis\rectangle\defis\defi-055-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-055-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-056-script.js
+							plugins\tangram\defis\rectangle\defis\defi-056-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-056-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-057-script.js
+							plugins\tangram\defis\rectangle\defis\defi-057-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-057-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-058-script.js
+							plugins\tangram\defis\rectangle\defis\defi-058-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-058-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-059-script.js
+							plugins\tangram\defis\rectangle\defis\defi-059-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-059-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-060-script.js
+							plugins\tangram\defis\rectangle\defis\defi-060-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-060-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-061-script.js
+							plugins\tangram\defis\rectangle\defis\defi-061-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-061-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-062-script.js
+							plugins\tangram\defis\rectangle\defis\defi-062-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-062-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-063-script.js
+							plugins\tangram\defis\rectangle\defis\defi-063-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-063-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-064-script.js
+							plugins\tangram\defis\rectangle\defis\defi-064-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-064-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-065-script.js
+							plugins\tangram\defis\rectangle\defis\defi-065-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-065-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-066-script.js
+							plugins\tangram\defis\rectangle\defis\defi-066-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-066-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-067-script.js
+							plugins\tangram\defis\rectangle\defis\defi-067-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-067-solution.png
+							plugins\tangram\defis\rectangle\defis\defi-068-script.js
+							plugins\tangram\defis\rectangle\defis\defi-068-silhouette.png
+							plugins\tangram\defis\rectangle\defis\defi-068-solution.png
+						-defis-outstanding
+						plugins\tangram\defis\rectangle\shapes.js
+					plugins\tangram\defis\_defis.ppr
+					plugins\tangram\defis\_Tangram-QuizMaker.lnk
+					plugins\tangram\defis\Tangrams.lnk
+				-images
+					-vignettes
+						plugins\tangram\images\vignettes\cercle.png
+						plugins\tangram\images\vignettes\classic.png
+						plugins\tangram\images\vignettes\coeur.png
+						plugins\tangram\images\vignettes\hexagone7p1.png
+						plugins\tangram\images\vignettes\hexagone9p1.png
+						plugins\tangram\images\vignettes\index.html
+						plugins\tangram\images\vignettes\lunettes.png
+						plugins\tangram\images\vignettes\oeuf.png
+						plugins\tangram\images\vignettes\pentomino.png
+						plugins\tangram\images\vignettes\puzzleDeNeuf.png
+						plugins\tangram\images\vignettes\pythagore.png
+						plugins\tangram\images\vignettes\rectangle.png
+					plugins\tangram\images\_no_defi.png
+					plugins\tangram\images\_no_tangram.png
+					plugins\tangram\images\index.html
+				-js
+					-languages
+						plugins\tangram\js\languages\message-en.js
+						plugins\tangram\js\languages\message-fr.js
+					plugins\tangram\js\tangram-class.js
+					plugins\tangram\js\tangram-config.js
+					plugins\tangram\js\tangram-events.js
+					plugins\tangram\js\tangram-functions.js
+				-ressources
+					plugins\tangram\ressources\tangram-class.js
+				plugins\tangram\_tangram.ppr
+				plugins\tangram\index.html
+				plugins\tangram\Nouveau1.js
+				plugins\tangram\paper-full.min.js
+				plugins\tangram\tangram.css
+				plugins\tangram\tangram.js
 			-taquin
 				-img
 					plugins\taquin\img\index.html
@@ -1352,63 +2917,30 @@ _quiz-org
 				plugins\ulDaDGroups\ulDaDGroups.css
 				plugins\ulDaDGroups\ulDaDGroups.js
 			plugins\index.html
-			plugins\triplette.rar
 		_quiz-org.ppr
 		index.html
 		Nouveau1.js
 [Open project files]
-0=plugins\memory\MemoryComponent.js
-1=plugins\memory\memory.js
-2=plugins\memosuite\memosuite.js
-3=plugins\memory\memory_liste.js
-4=plugins\memory\memory_grille.js
-5=plugins\memosuite\memosuite_grille.js
-6=plugins\memosuite\memosuite_liste.js
-7=plugins\memosuite\MemosuiteComponent.js
-8=Nouveau1.js
-9=js\quiz_main.js
-10=js\composantsJS\Chronos.js
-11=js\fnc_interface.js
-12=js\fnc_timer.js
+0=js\plugin_prototype.js
+1=plugins\aneRouge\aneRouge.css
+2=plugins\aneRouge\aneRouge.js
+3=plugins\aneRouge\aneRouge-class.js
+4=plugins\aneRouge\AneRouge-pieces.js
 [Selected Project Files]
 Main=
-Selected=plugins\memosuite\MemosuiteComponent.js
-[plugins\memory\MemoryComponent.js]
-TopLine=55
-Caret=1,143
-[plugins\memory\memory.js]
+Selected=plugins\aneRouge\aneRouge.js
+[js\plugin_prototype.js]
+TopLine=603
+Caret=28,627
+[plugins\aneRouge\aneRouge.css]
+TopLine=20
+Caret=1,20
+[plugins\aneRouge\aneRouge.js]
+TopLine=61
+Caret=57,88
+[plugins\aneRouge\aneRouge-class.js]
 TopLine=1
-Caret=1,1
-[plugins\memosuite\memosuite.js]
-TopLine=13
-Caret=1,1
-[plugins\memory\memory_liste.js]
-TopLine=43
-Caret=1,78
-[plugins\memory\memory_grille.js]
-TopLine=81
-Caret=5,102
-[plugins\memosuite\memosuite_grille.js]
-TopLine=131
-Caret=1,159
-[plugins\memosuite\memosuite_liste.js]
-TopLine=156
-Caret=1,164
-[plugins\memosuite\MemosuiteComponent.js]
-TopLine=104
-Caret=13,126
-[Nouveau1.js]
-TopLine=305
-Caret=1,347
-[js\quiz_main.js]
-TopLine=155
-Caret=1,165
-[js\composantsJS\Chronos.js]
-TopLine=30
-Caret=62,260
-[js\fnc_interface.js]
-TopLine=113
-Caret=1,139
-[js\fnc_timer.js]
-TopLine=25
-Caret=5,12
+Caret=18,4
+[plugins\aneRouge\AneRouge-pieces.js]
+TopLine=1
+Caret=4,23

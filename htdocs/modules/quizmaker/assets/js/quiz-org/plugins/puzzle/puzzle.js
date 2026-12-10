@@ -118,6 +118,9 @@ onFinalyse (){
     if(options.preview > 0){
        //jeuElement.resetToOriginalOrder();
        jeuElement.preview(options.preview*1000);
+       setTimeout('updateButton',options.preview*1000, 'quiz_btn_nextSlide', 1, null, 'puzzle-onFinalyse');
+       //updateButton('quiz_btn_nextSlide', 1, null, 'puzzle-onFinalyse');
+       
     }else{
         updateButton('quiz_btn_nextSlide', 1, null, tellFrom);        
     }
@@ -128,6 +131,7 @@ onFinalyse (){
         this.obGauje = new QuizMaker.Gauge(divJauge, 'horizontal', 1, 400);
         this.obGauje.setColor('green','silver');
     }
+    quizDivChronos.suspendreChrono(options.preview, 'red');
     this.obGauje.start(options.preview,{'opacity':0});
 
    //let obSlide = document.getElementById(this.getId()).parentNode;
@@ -165,6 +169,7 @@ document.addEventListener('game-init', (e) => {
         //alert("Nombre maximum de déplacements atteint ! Perdu..............");
         this.puzzleIsLoad = true;
         quiz_show_mask(false);
+        updateButton('quiz_btn_nextSlide', 1, null, 'puzzle-onFinalyse');
     }
 });
         
@@ -205,6 +210,7 @@ var score = 0;
 * **** */
 reloadQuestion(bShuffle = true){
     super.reloadQuestion(bShuffle);
+    this.obGauje = null;
     this.onFinalyse();
 }
 

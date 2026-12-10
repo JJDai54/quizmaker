@@ -3,10 +3,9 @@
 
 <{* <{assign var='download' value=0}> *}>
 <{include file='db:quizmaker_admin_download.tpl' }>
-
+<{$topButton}>
 <{assign var="fldImg" value="blue"}>
 <{assign var="styleParent" value=""}>
-
 
 <form name='quizmaker_select_filter' id='quizmaker_select_filter' action='quiz.php?op=list' method='post' onsubmit='return xoopsFormValidate_form();' enctype=''>
     <input type="hidden" name="op" value="list" />
@@ -32,7 +31,11 @@ img{
 <{assign var="showDetailBinOptions" value=false}>
 
 <{if $quiz_list}>
-	<table id='quiz_quiz_list' name='quiz_quiz_list' class='table table-bordered'>
+<form name='quizmaker_list' id='quizmaker_list' action='quiz.php' method='post' enctype=''> 
+<input type="hidden" name="op"       value="update_list" /> 
+<input type="hidden" name="cat_id"   value="<{$update_cat_id}>" /> 
+
+	<table id='quiz_quiz_list' name='quiz_quiz_list' class='table  table-bordered data-table'>
 		<thead>
 			<tr class='head'>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_ID}></th>
@@ -42,6 +45,7 @@ img{
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_WEIGHT}></th>
 				<{* <th class="center"><{$smarty.const._AM_QUIZMAKER_FOLDER_JS}></th> *}>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_QUESTIONS}></th>
+				<th class="center"><{$smarty.const._AM_QUIZMAKER_ATTEMPTS}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_THEME}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_DATE_BEGIN_END}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_PERIODE}></th>
@@ -130,6 +134,10 @@ img{
                     <{$Quiz.countQuestions}>
                 </td>
                
+				<td class='center width5'>
+                    <{$Quiz.attempts}>
+                </td>
+                
 				<td class='left'>
                     <{$Quiz.theme_ok}>
                 </td>
@@ -161,9 +169,11 @@ img{
                     <a href="quiz.php?op=change_etat&cat_id=<{$Quiz.cat_id}>&quiz_id=<{$Quiz.id}>&field=quiz_publishAnswers&modulo=3"  title='<{$smarty.const._AM_QUIZMAKER_PUBLISH_ANSWERS}>' ><b>
                         <{$Quiz.flags.publishAnswers}>
                         </b></a>
+<{*                         
                     <a href="quiz.php?op=change_etat&cat_id=<{$Quiz.cat_id}>&quiz_id=<{$Quiz.id}>&field=quiz_showConsigne" title='<{$smarty.const._AM_QUIZMAKER_QUIZ_SHOW_CONSIGNE}>'  >
                         <{$Quiz.flags.showConsigne}>                     
                         </a>
+*}>
                 </td>
                 <{* ----------------- OPTIONS D'INTERFACE  ------------------------------ *}>
 				<{if $showDetailBinOptions}>
@@ -296,6 +306,9 @@ img{
 		</tbody>
 		<{/if}>
 	</table>
+<center><input type="submit" value="<{$smarty.const._SUBMIT}>" /><br /></center><hr>    
+</form> 
+    
 	<div class="clear">&nbsp;</div>
 	<{if $pagenav}>
 		<div class="xo-pagenav floatright"><{$pagenav}></div>
@@ -314,7 +327,7 @@ img{
 
 <script>
 tth_set_value('last_asc', true);
-tth_trierTableau('quiz_quiz_list', 4, "1,2,3,4,5,6");  
+tth_trierTableau('quiz_quiz_list', 4, "1,2,3,4,5,6,7");  
 </script>
 
 <!-- Footer -->

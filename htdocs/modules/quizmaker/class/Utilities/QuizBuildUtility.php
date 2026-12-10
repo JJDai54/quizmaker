@@ -104,6 +104,7 @@ global $quizHandler, $questionsHandler, $answersHandler;
     $quiz->setVar('quiz_build', $newBuild);
     $quizHandler->insert($quiz);
     
+//exit;    
     return array('name'   => $quiz->getVar('quiz_name'),
                  'id'     => $quiz->getVar('quiz_id'),
                  'quizId' => $quiz->getVar('quiz_id'),
@@ -166,18 +167,19 @@ global $utility, $xoopsConfig, $messagesHandler;
     foreach  ($allFolders as $fld=>$pluginPath){
         $allPlugins[] = $fld;
         $files2include = \JANUS\FSO\getFilePrefixedBy($pluginPath, array('css','js'), '', false, false,false);
-        //echoArray($files2include,$pluginPath . '==>' . $fld);
+        //echoArray($files2include,$pluginPath . '==>' . $fld);exit;
     
         //ajout des fichiers JS de functions event ... propre au plugin à placer en premier
-        $extArr = array('fnc','function','functions','event','events');
+        $extArr = array('fnc','function','functions','event','events','class','full.min');
         foreach($extArr as $ext){
         $fncFile = "{$pluginPath}/{$fld}-{$ext}.js";
             if(file_exists($fncFile)){
                 $allPluginsJS[]  = $fld . '/' . $fld . "-{$ext}.js";
+                //$f = $fld . '/' . $fld . "-{$ext}.js";
+                //echo"===>{$f}<br>";
                 //exit($fncFile);
             }
         }
-    
         //ajout de la classe maitre du plugin   
         //pour permettre l'héritage dans certains plugins en les déclarant avant
         $allPluginsJS[]  = $fld . '/' . $fld . '.js';
@@ -185,20 +187,20 @@ global $utility, $xoopsConfig, $messagesHandler;
         //$allPluginsCSS[] = $fld . '/' . $fld . '.css';
         
         foreach($files2include as $key=>$f){
-            //if($key == "{$fld}.js") continue;
-            $fullName = $fld . '/' . $f;
             
+            $fullName = $fld . '/' . $f;
             if (substr($f,-3) == 'css'){
                 $allPluginsCSS[] = $fullName;
             }else if(substr($f,-2) == 'js'){
                 //la classe principale a déjà été ajoutée
-                if(in_array($fullName, $allPluginsJS)) continue;
+                if(in_array($fullName, $allPluginsJS, true)) {continue;}
+                echo "===> {$fullName}<br>";
                 $allPluginsJS[] = $fullName;
             }
-        }
+        }            
     }
-   // echoArray($allPluginsJS,'allPluginsJS');
-   // exit;
+//   echoArray($allPluginsJS,'allPluginsJS');
+//   exit;
 // echoArray($allFolders,'$allFolders');        
 // echoArray($allPluginsJS,'$allPluginsJS');        
 // echoArray($allPluginsCSS,'$allPluginsCSS');        
@@ -282,7 +284,10 @@ global $categoriesHandler, $quizHandler, $questionsHandler, $answersHandler, $ut
     $optionsArr['libEnd']                   = $quizValues['libEnd'];
     $optionsArr['onClickSimple']            = $quizValues['onClickSimple'];
     $optionsArr['questPosComment1']         = $quizValues['questPosComment1'];
-    $optionsArr['showConsigne']             = $quizValues['showConsigne'];
+    $optionsArr['consigneMode']             = $quizValues['consigneMode'];
+    $optionsArr['consigneBackground']       = $quizValues['consigneBackground'];
+    $optionsArr['consignePosition']         = $quizValues['consignePosition'];
+    //$optionsArr['consigneVisible']          = $quizValues['quiz_consigneVisible'];
     $optionsArr['showTimer']                = $quizValues['quiz_showTimer'];
     $optionsArr['timerSize']                = $quizValues['quiz_timerSize'];
     //$optionsArr['minusOnShowGoodAnswers']   = $quizValues['minusOnShowGoodAnswers'];
@@ -371,32 +376,35 @@ for($h=0; $h<strlen($values['options']); $h++){
         
 }
 */
-        $tQuest['comment1']       = self::sanitise($values['quest_comment1']);
-        $tQuest['pos_comment1']   = self::sanitise($values['quest_posComment1']);
-        $tQuest['explanation']    = self::sanitise($values['quest_explanation']);
-        $tQuest['consigne']       = self::sanitise($values['quest_consigne'],0,'UTF-8');
+        $tQuest['comment1']           = self::sanitise($values['quest_comment1']);
+        $tQuest['pos_comment1']       = self::sanitise($values['quest_posComment1']);
+        $tQuest['explanation']        = self::sanitise($values['quest_explanation']);
+        $tQuest['consigne']           = self::sanitise($values['quest_consigne'],0,'UTF-8');
+        $tQuest['showConsigne']       = $values['quest_showConsigne'];
+        $tQuest['previewConsigne']    = $values['quest_previewConsigne'];
+        $tQuest['consigneAutoOpen'] = $values['quest_consigneAutoOpen'];
         //echo "<hr><pre>{$tQuest['consigne']}</pre><hr>" ;
-        $tQuest['learn_more']     = self::sanitise($values['quest_learn_more']);
-        $tQuest['see_also']       = self::sanitise($values['quest_see_also']);
-        $tQuest['image']          = self::sanitise($values['quest_image']);
-        $tQuest['height']         = self::sanitise($values['quest_height']);
-        $tQuest['shadow']         = self::sanitise($values['quest_shadow']);
-        $tQuest['image_style']    = self::sanitise($values['quest_image_style']);
-        $tQuest['zoom']           = self::sanitise($values['quest_zoom']);
-        $tQuest['background']     = self::sanitise($values['quest_background']);
-        $tQuest['points']         = $values['points'];
-        $tQuest['numbering']      = $values['numbering'];
-        $tQuest['shuffleAnswers'] = $values['shuffleAnswers'];
-        $tQuest['isQuestion']     = $values['isQuestion'];
-        $tQuest['timer']          = $values['timer'];
-        $tQuest['startTimer']     = $values['start_timer'];
-        $tQuest['timestamp']      = date("H:i:s");
-        $tQuest['urlPlugin']      = QUIZMAKER_URL_PLUGINS_JS . '/' . $values['plugin'];
+        $tQuest['learn_more']         = self::sanitise($values['quest_learn_more']);
+        $tQuest['see_also']           = self::sanitise($values['quest_see_also']);
+        $tQuest['image']              = self::sanitise($values['quest_image']);
+        $tQuest['height']             = self::sanitise($values['quest_height']);
+        $tQuest['shadow']             = self::sanitise($values['quest_shadow']);
+        $tQuest['image_style']        = self::sanitise($values['quest_image_style']);
+        $tQuest['zoom']               = self::sanitise($values['quest_zoom']);
+        $tQuest['background']         = self::sanitise($values['quest_background']);
+        $tQuest['points']             = $values['points'];
+        $tQuest['numbering']          = $values['numbering'];
+        $tQuest['shuffleAnswers']     = $values['shuffleAnswers'];
+        $tQuest['isQuestion']         = $values['isQuestion'];
+        $tQuest['timer']              = $values['timer'];
+        $tQuest['startTimer']         = $values['start_timer'];
+        $tQuest['timestamp']          = date("H:i:s");
+        $tQuest['urlPlugin']          = QUIZMAKER_URL_PLUGINS_JS . '/' . $values['plugin'];
     
-        $tQuest['answers']        = self::exportAnswers2Jason($values['id']);
+        $tQuest['answers']            = self::exportAnswers2Jason($values['id']);
         $questionsArr[] = $tQuest;
 
-//echoArray($tQuest,'tQuest');   
+echoArray($tQuest,'tQuest');   
     }
 //echoArray($questionsArr,'tQuest',true);   
 

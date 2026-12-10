@@ -142,6 +142,7 @@ initNewAttempts (){
     this.score = 0;
 
     //quiz_show_mask(true);
+    quizDivChronos.suspendreChrono(options.preview*1 + options.msg_duree*1, 'red');
     this.obGauje.start(options.preview,{'opacity':0});    
     setTimeout(monkey_hiddeGame, options.preview * 1000, this.slideNumber);
 

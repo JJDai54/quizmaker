@@ -155,7 +155,7 @@ onFinalyse (){
 
     const jeuElement = document.getElementById(this.gameId );
     jeuElement.shakeStartBtn()    
-    quiz_show_avertissement (options.msg_ready, options.msg_duree, options.msg_background, false);    
+    quiz_show_avertissement (options.msg_ready, options.msg_duree, {'background':options.background}, false);    
 
 /*
     if(options.preview > 0){
@@ -197,7 +197,7 @@ jeuElement.addEventListener('game-message', (e) => {
             //messageAppli =  "Cliquez sur le bouton pour générer et mémoriser la séquence !";
             //this.show_avertissement_WL(true);
             //messageAppli = options.msg_ready; 
-            //quizDivChronos.restart(currentQuestion.timer);
+            //quizDivChronos.stopAndGo(currentQuestion.timer);
             this.reStartChronos();
             return;
             break;
@@ -236,7 +236,7 @@ jeuElement.addEventListener('game-message', (e) => {
     
     if(!messageAppli) {messageAppli = message;}
     
-    quiz_show_avertissement (messageAppli, options.msg_duree, options.msg_background, false);       
+    quiz_show_avertissement (messageAppli, options.msg_duree, {'background':options.background}, false);       
 
     
 //     if(messageAppli){

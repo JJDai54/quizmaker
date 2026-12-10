@@ -54,12 +54,12 @@
       <table class='quizTbl'>
       
       <{foreach item=Quiz from=$quizArr name=quizItem}>
-          <{if $Quiz.quiz_html <> '' }>
-          
-          <{if !$smarty.foreach.quizItem.first}>
-              <td class='center' width="100%" style='height:10px' colspan='4'><hr class='<{$catTheme}>-hr-style-one' style='margin-top:0px;margin-bottom:0px;'></td>
-          <{/if}>
-          <{include file='db:quizmaker_quiz_item.tpl'}>
+          <{* URL du Quiz - si il n'est pas genere inutile de l'afficher *}>
+          <{if $Quiz.quiz_html <> '' }> 
+              <{if !$smarty.foreach.quizItem.first}>
+                  <td class='center' width="100%" style='height:10px' colspan='4'><hr class='<{$catTheme}>-hr-style-one' style='margin-top:0px;margin-bottom:0px;'></td>
+              <{/if}>
+              <{include file='db:quizmaker_quiz_item.tpl'}>
           <{/if}>
           
       <{/foreach}>

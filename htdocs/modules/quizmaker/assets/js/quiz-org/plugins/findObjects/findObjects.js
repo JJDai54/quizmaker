@@ -102,12 +102,13 @@ initSlide() {
         this.scoreMaxiBP += points;
         
         this.colTouches.addNewFromBufferJS(ans.buffer);
-        points += ans.points;
+        //points += ans.points;
         //console.log (`onEnter : count = ${this.colTouches.nbTouches} - idImage1 = ${divImg1.id}\nbuffer = ${ans.buffer}`)
     
     }
     this.urlSound =  quiz.urlMain + '/plugins/findObjects/sounds/';
-    this.initMinMaxQQ(0);
+    //this.initMinMaxQQ(0);
+    //this.onFinalyse();
     
 }   
 //---------------------------------------------------
@@ -124,7 +125,20 @@ onFinalyse() {
     document.getElementById(this.data.idObjetsFound).innerHTML = `${attempts.winning}/${attempts.totalWinning}`;    
 
 
-}       
+}  
+
+/*
+*/
+reloadQuestion(){
+    var currentQuestion = this.question;
+    this.prepareData(); //bizarre a voir pourquoi est-ce nécessaire
+    //if(currentQuestion.options.maxAttempts == 0){currentQuestion.options.maxAttempts = currentQuestion.answers.length-1;}
+    //this.initMinMaxQQ(2);
+
+    currentQuestion.zoom = 1; //desactivation du zoom
+    super.reloadQuestion();
+    this.onFinalyse();
+}     
 //---------------------------------------------------
  prepareData(){
     //this.colTouches = new Touches()
@@ -140,15 +154,15 @@ calcul le nombre de points obtenus d'une question/slide
 **************************************************** */ 
 getScoreByProposition (answerContainer){
 var points = 0;
- 
+
     var currentQuestion = this.question;
 
     for(var h = 0; h < this.colTouches.nbTouches; h++){
         var clTouche = this.colTouches.collection[h];
-        if(clTouche.tics > 0) {points += clTouche.points*1;}
+        if(clTouche.tics != 0) {points += clTouche.points*1;}
     }
-
-
+//this.colTouches.toString();
+ console.log(`getScoreByProposition : points = ${points}`);
     return points;
 }
 
@@ -158,6 +172,7 @@ computeScoresMinMaxByProposition(){
     this.scoreMaxiBP = 0;
     this.scoreMiniBP = 0;
     
+    if(this.question.points != 0) return this.question.points ;
     var currentQuestion = this.question;
      for(var i in currentQuestion.answers){
           if (currentQuestion.answers[i].points > 0)
@@ -194,15 +209,30 @@ getAllPropositions (flag = 0){
 
  showGoodAnswers()
   {
+     return this.updateAnswers(true);
+  } 
+ showBadAnswers(){
+     return this.updateAnswers(false);
+ }  
+/* ***************************************
+*
+* *** */
+
+ updateAnswers(goodAnswer = true)
+  {
   //console.log('===> showGoodAnswers');
+  this.reloadQuestion();
     let  currentQuestion = this.question;
     var divImg1 = document.getElementById(this.getId('img1'));
     var divImg2 = document.getElementById(this.getId('img2'));
-    
+    let nbTouchesOk = 0;
 //alert(`showGoodAnswers : divImg1.id = ${divImg1.id} - count = ${this.colTouches.nbTouches}`);
-    for (var h=0; h < this.colTouches.nbTouches; h++){
+    for (var h = 0; h < this.colTouches.nbTouches; h++){
         var clTouche = this.colTouches.collection[h];
-        if(clTouche.points <= 0){continue;}
+        clTouche.tics = (goodAnswer) ? 1 : getRandom(1,0);    
+        nbTouchesOk += clTouche.tics;    
+        //if(clTouche.points == 0){continue;}
+        if(clTouche.tics == 0){continue;}
 //alert(`showGoodAnswers : divImg1.id = ${divImg1.id} - h = ${h}- caption = ${clTouche.caption}`);
         clTouche.getNewDivTouche(divImg1, 1);        
         //clTouche.moveDiv(divImg1, 1);
@@ -211,40 +241,27 @@ getAllPropositions (flag = 0){
           clTouche.getNewDivTouche(divImg2, 2);        
           //clTouche.moveDiv(divImg2, 2);
         }
-        clTouche.tics++;        
+        //clTouche.tics++;        
     }
-  //alert('showGoodAnswers');
-    
-     return true;
-  } 
-/* ***************************************
-*
-* *** */
+//alert('showGoodAnswers');
 
- showBadAnswers()
-  {
-  //console.log('===> showGoodAnswers');
-    let  currentQuestion = this.question;
-    var divImg1 = document.getElementById(this.getId('img1'));
-    var divImg2 = document.getElementById(this.getId('img2'));
-    
-//alert(`showGoodAnswers : divImg1.id = ${divImg1.id} - count = ${this.colTouches.nbTouches}`);
-    for (var h=0; h < this.colTouches.nbTouches; h++){
-        var clTouche = this.colTouches.collection[h];
-        clTouche.tics = getRandom(1,0);        
-        if(clTouche.tics > 0){
-    //alert(`showGoodAnswers : divImg1.id = ${divImg1.id} - h = ${h}- caption = ${clTouche.caption}`);
-            clTouche.getNewDivTouche(divImg1, 1);        
-            //clTouche.moveDiv(divImg1, 1);
-            
-            if(this.data.isDivImg2){
-              clTouche.getNewDivTouche(divImg2, 2);        
-              //clTouche.moveDiv(divImg2, 2);
-            }
-        }
+    //------------------------------------------
+    //mise a jour de l'interface pour afficher les bonnes valeurs en cas de succès
+
+    this.colTouches.attempts.total = nbTouchesOk;
+    this.colTouches.attempts.winning = nbTouchesOk;
+    this.colTouches.attempts.totalWinning = this.colTouches.nbTouches;
+    //this.colTouches.toString();    
+
+    let attempts = this.colTouches.attempts;
+    if(attempts.max < 0){
+        document.getElementById(this.data.idAttempts).innerHTML = `${attempts.total}`;     
+    }else{
+        document.getElementById(this.data.idAttempts).innerHTML = `${attempts.total}/${attempts.max}`;     
     }
-  //alert('showGoodAnswers');
+    document.getElementById(this.data.idObjetsFound).innerHTML = `${attempts.winning}/${attempts.totalWinning}`;    
     
+
      return true;
   } 
   
@@ -334,7 +351,8 @@ function findObjects_isToucheOk(e, slideNumber)
 {
 //console.log("=====>isToucheOk");
     //alert(`findObjects_isToucheOk : x = ${e.offsetX} - y = ${e.offsetY} - Slide n° ${slideNumber}`);
-    var clQuestion = quizard[slideNumber];
+    let clQuestion = quizard[slideNumber];
+    let options = clQuestion.question.options;
     var urlSound = '';
     var attempts = clQuestion.colTouches.attempts;
     var PlaySound  = false;  
@@ -384,20 +402,20 @@ function findObjects_isToucheOk(e, slideNumber)
     
     
     //si le nombre d'essai est atteind et si nextSlide=auto on passe au prochan slide   
-//    alert(`delai = ${clQuestion.question.options.msg_nextslide_duree}`) ; 
+//    alert(`delai = ${options.msg_nextslide_duree}`) ; 
     if( attempts.max < 0){return true;}
  
 // return true;   
-    if( attempts.winning == clQuestion.colTouches.attempts.totalWinning && clQuestion.question.options.msg_nextslide_duree*1 > 0){
-    //if( attempts.winning == clQuestion.colTouches.nbTouches && clQuestion.question.options.msg_nextslide_duree*1 > 0){
+    if( attempts.winning == clQuestion.colTouches.attempts.totalWinning && options.msg_nextslide_duree*1 > 0){
+    //if( attempts.winning == clQuestion.colTouches.nbTouches && options.msg_nextslide_duree*1 > 0){
         zoom_moins_event(e, slideNumber);   
-        message = fo_sprint(clQuestion.question.options.msg_nextslide_winner, attempts, clQuestion.colTouches.attempts.totalWinning);
-        quiz_show_avertissement( message ,  clQuestion.question.options.msg_nextslide_duree*1, clQuestion.question.options.msg_nextslide_background);
-    }else if( attempts.total >= attempts.max && clQuestion.question.options.msg_nextslide_duree*1 > 0){
+        message = fo_sprint(options.msg_nextslide_winner, attempts, clQuestion.colTouches.attempts.totalWinning);
+        quiz_show_avertissement( message ,  options.msg_nextslide_duree*1, {'background':options.msg_nextslide_background});
+    }else if( attempts.total >= attempts.max && options.msg_nextslide_duree*1 > 0){
         zoom_moins_event(e, slideNumber);  
  
-        message = fo_sprint(clQuestion.question.options.msg_nextslide_looser, attempts, clQuestion.colTouches.nbTouches);
-        quiz_show_avertissement(message ,  clQuestion.question.options.msg_nextslide_duree*1, clQuestion.question.options.msg_nextslide_background);
+        message = fo_sprint(options.msg_nextslide_looser, attempts, clQuestion.colTouches.nbTouches);
+        quiz_show_avertissement(message ,  options.msg_nextslide_duree*1, {'background':options.msg_nextslide_background});
         
     }else if( attempts.total >= attempts.max){
     //alert("dddddddd");
@@ -409,7 +427,7 @@ function findObjects_isToucheOk(e, slideNumber)
     }else if( attempts.total >= attempts.max){
         zoom_moins_event(e, slideNumber);   
     }
-         
+//clQuestion.colTouches.toString();         
 }
 
 

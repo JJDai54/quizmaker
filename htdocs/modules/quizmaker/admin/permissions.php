@@ -48,7 +48,7 @@ $permArr = ['global_ac'         => _AM_QUIZMAKER_PERMISSIONS_GLOBAL_AC,
             'export_quiz'       => _AM_QUIZMAKER_PERMISSIONS_EXPORT_QUIZ,
             'clearcookies_quiz' => _AM_QUIZMAKER_PERMISSIONS_CLEARCOOKIES_QUIZ,
             'clearresults_quiz' => _AM_QUIZMAKER_PERMISSIONS_CLEARRESULTS_QUIZ];
-//            'manage_cats'       => _AM_QUIZMAKER_PERMIT_MANAGE_CATS,
+//            'manage_cats'       => _AM_QUIZMAKER_PERMIT_CATEGORIES,
          
 $permTableForm = new \XoopsSimpleForm('', 'fselperm', 'permissions.php', 'post');
 $formSelect = new \XoopsFormSelect('', 'op', $op);
@@ -71,17 +71,20 @@ echo '===>' . $op . '--->' . '_AM_QUIZMAKER_PERMISSIONS_' . strtoupper($domaines
 //exit;
 switch($domaines[1]) {
 	case 'ac':
-		$permArr = array(QUIZMAKER_PERMIT_CATMAN    => _AM_QUIZMAKER_PERMIT_MANAGE_CATS, 
-                         QUIZMAKER_PERMIT_IMPORTG   => _AM_QUIZMAKER_PERMIT_IMPORTG, 
-                         QUIZMAKER_PERMIT_IMPORTA   => _AM_QUIZMAKER_PERMIT_IMPORTA,
-                         QUIZMAKER_PERMIT_EXPORT    => _AM_QUIZMAKER_PERMIT_EXPORT,
-                         QUIZMAKER_PERMIT_RESULT    => _AM_QUIZMAKER_PERMIT_RESULT,
-                         QUIZMAKER_PERMIT_MINIFY    => _AM_QUIZMAKER_PERMIT_MINIFY,
-                         QUIZMAKER_PERMIT_MESSAGEJS => _AM_QUIZMAKER_PERMIT_MESSAGEJS,
-                         QUIZMAKER_PERMIT_CLONE     => _AM_QUIZMAKER_PERMIT_CLONE, 
-                         QUIZMAKER_PERMIT_PERMISSIONS => _AM_QUIZMAKER_PERMIT_PERMISSIONS); 
-                         
+		$permArr = array(QUIZMAKER_PERMIT_CATEGORIES     => _AM_QUIZMAKER_PERMIT_CATEGORIES, 
+                         QUIZMAKER_PERMIT_IMPORTS        => _AM_QUIZMAKER_PERMIT_IMPORTS, 
+                         //QUIZMAKER_PERMIT_XXXXX        => _AM_QUIZMAKER_PERMIT_XXXXX,
+                         QUIZMAKER_PERMIT_EXPORT         => _AM_QUIZMAKER_PERMIT_EXPORT,
+                         QUIZMAKER_PERMIT_PARTICIPATIONS => _AM_QUIZMAKER_PERMIT_PARTICIPATIONS,
+                         QUIZMAKER_PERMIT_MINIFY         => _AM_QUIZMAKER_PERMIT_MINIFY,
+                         QUIZMAKER_PERMIT_MESSAGES_JS    => _AM_QUIZMAKER_PERMIT_MESSAGES_JS,
+                         QUIZMAKER_PERMIT_CLONE          => _AM_QUIZMAKER_PERMIT_CLONE, 
+                         QUIZMAKER_PERMIT_PROPOSITIONS   => _AM_QUIZMAKER_PERMIT_PROPOSITIONS,
+                         QUIZMAKER_PERMIT_PLAYERS        => _AM_QUIZMAKER_PERMIT_PLAYERS,
+                         QUIZMAKER_PERMIT_PERMISSIONS    => _AM_QUIZMAKER_PERMIT_PERMISSIONS
+                         ); 
         break;
+        
 	case 'cats':
 	case 'quiz':
         $permArr = $categoriesHandler->getList();

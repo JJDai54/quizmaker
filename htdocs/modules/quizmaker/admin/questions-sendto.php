@@ -60,11 +60,7 @@ $quiz = $quizHandler->get($quizId);
 
 
     
-  	    //$form->addElement(new \XoopsFormLabel('zzzzzzzzzzzzzzzzzz', 'ddddddddddddddddddddddddd'));
-    
         // ----- Listes de selection pour filtrage -----  
-        /*
-        */
         //$selectors = FQUIZMAKER\getQuestionsSelectorBO($catId, $quizSubject, $quizDifficulty, $quizId, true, '', true, false);
         $selectors = FQUIZMAKER\getQuestionsSelectorBO($catId, $quizSubject,$quizDifficulty,$quizId, true, '', true, true);
                 

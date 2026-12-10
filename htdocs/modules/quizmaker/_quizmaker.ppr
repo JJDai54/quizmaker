@@ -6,13 +6,14 @@ Compilator.ProgSaveAll=0
 Compilator.ProgRunSelection=0
 Compilator.LogType=0
 Compilator.LogEncoding=0
-DefaultDir=D:\_JJD-WorkSpace-D\Wamp-Serveur\Sites\xoops-2511b-fr\htdocs\modules\quizmaker
+DefaultDir=D:\_JJD-WorkSpace-D\Wamp-Serveur\Sites\xoops-2511c-fr\htdocs\modules\quizmaker
 DefaultCP=0
 LogtoEnd=1
 DontOpen=0
 AbsolutePath=0
 FileFormat=0
 ProjectFilesOnly=0
+HTServer=localhost
 Extensions=*.*
 [Project tree]
 _quizmaker
@@ -74,8 +75,8 @@ _quizmaker
 			admin\ressources.php
 			admin\traitements.php
 		-assets
-			-css
-				-admin
+			+css
+				+admin
 					assets\css\admin\index.html
 					assets\css\admin\style.css
 				assets\css\index.html
@@ -260,7 +261,7 @@ _quizmaker
 				assets\images\solution-01.png
 				assets\images\solution-02.png
 				assets\images\solution-03.png
-			-js
+			+js
 				-quiz-org
 					-__images__
 						-alphabets
@@ -623,7 +624,7 @@ _quizmaker
 						assets\js\quiz-org\_plugin-JS-Modele\index.html
 						assets\js\quiz-org\_plugin-JS-Modele\PluginName.css
 						assets\js\quiz-org\_plugin-JS-Modele\PluginName.js
-					-css
+					+css
 						-infobulle
 							-images
 								assets\js\quiz-org\css\infobulle\images\Award.png
@@ -654,6 +655,7 @@ _quizmaker
 							assets\js\quiz-org\css\progressbarr\shaded-magenta.png
 							assets\js\quiz-org\css\progressbarr\shaded-red.png
 							assets\js\quiz-org\css\progressbarr\shaded-yellow.png
+						assets\js\quiz-org\css\dialog.css
 						assets\js\quiz-org\css\index.html
 						assets\js\quiz-org\css\quiz.css
 						assets\js\quiz-org\css\style-item-color.css
@@ -998,12 +1000,12 @@ _quizmaker
 						assets\js\quiz-org\js\quiz_events.js
 						assets\js\quiz-org\js\quiz_functions.js
 						assets\js\quiz-org\js\quiz_main.js
-					-language
+					+language
 						assets\js\quiz-org\language\index.html
 						assets\js\quiz-org\language\quiz-english.js
 						assets\js\quiz-org\language\quiz-french.js
-					-plugins
-						-allumettes
+					+plugins
+						+allumettes
 							-img
 								assets\js\quiz-org\plugins\allumettes\img\index.html
 							-index-05
@@ -1024,6 +1026,17 @@ _quizmaker
 							assets\js\quiz-org\plugins\alphaSimple\alphaSimple.css
 							assets\js\quiz-org\plugins\alphaSimple\alphaSimple.js
 							assets\js\quiz-org\plugins\alphaSimple\index.html
+						-aneRouge
+							-images
+								assets\js\quiz-org\plugins\aneRouge\images\index.html
+							-ressources
+							assets\js\quiz-org\plugins\aneRouge\_aneRouge.ppr
+							assets\js\quiz-org\plugins\aneRouge\aneRouge.css
+							assets\js\quiz-org\plugins\aneRouge\aneRouge.js
+							assets\js\quiz-org\plugins\aneRouge\aneRouge-class.js
+							assets\js\quiz-org\plugins\aneRouge\AneRouge-game.lnk
+							assets\js\quiz-org\plugins\aneRouge\index.html
+							assets\js\quiz-org\plugins\aneRouge\singe.png
 						-equation
 							-img
 								-skins
@@ -1417,7 +1430,7 @@ _quizmaker
 							assets\js\quiz-org\plugins\radioMultiple\index.html
 							assets\js\quiz-org\plugins\radioMultiple\radioMultiple.css
 							assets\js\quiz-org\plugins\radioMultiple\radioMultiple.js
-						-selectImages
+						+selectImages
 							-img
 								-buttons
 									assets\js\quiz-org\plugins\selectImages\img\buttons\Button_Icon_Black.png
@@ -1566,6 +1579,1562 @@ _quizmaker
 							assets\js\quiz-org\plugins\sortItems\sortItems_combobox.js
 							assets\js\quiz-org\plugins\sortItems\sortItems_listbox.js
 							assets\js\quiz-org\plugins\sortItems\sortItems_ulDaDList.js
+						-tangram
+							-defis
+								-cercle
+									-defis
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-001-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-001-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-001-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-002-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-002-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-002-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-003-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-003-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-003-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-004-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-004-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-004-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-005-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-005-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-005-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-006-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-006-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-006-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-007-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-007-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-007-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-008-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-008-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-008-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-009-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-009-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-009-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-010-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-010-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-010-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-011-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-011-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-011-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-012-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-012-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-012-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-013-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-013-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-013-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-014-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-014-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-014-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-015-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-015-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-015-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-016-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-016-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-016-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-017-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-017-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-017-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-018-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-018-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-018-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-019-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-019-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-019-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-020-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-020-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-020-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-021-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-021-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-021-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-022-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-022-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-022-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-023-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-023-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-023-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-024-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-024-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-024-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-025-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-025-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-025-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-026-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-026-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-026-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-027-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-027-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-027-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-028-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-028-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-028-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-029-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-029-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-029-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-030-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-030-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-030-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-031-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-031-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-031-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-032-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-032-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-032-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-033-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-033-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-033-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-034-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-034-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-034-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-035-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-035-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-035-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-036-script.js
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-036-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\cercle\defis\defi-036-solution.png
+									-defis-outstanding
+									assets\js\quiz-org\plugins\tangram\defis\cercle\shapes.js
+								-classic
+									-defis
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-001-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-001-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-001-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-002-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-002-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-002-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-003-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-003-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-003-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-004-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-004-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-004-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-005-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-005-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-005-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-006-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-006-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-006-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-007-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-007-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-007-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-008-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-008-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-008-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-009-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-009-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-009-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-010-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-010-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-010-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-011-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-011-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-011-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-012-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-012-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-012-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-013-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-013-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-013-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-014-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-014-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-014-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-015-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-015-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-015-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-016-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-016-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-016-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-017-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-017-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-017-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-018-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-018-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-018-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-019-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-019-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-019-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-020-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-020-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-020-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-021-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-021-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-021-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-022-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-022-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-022-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-023-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-023-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-023-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-024-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-024-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-024-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-025-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-025-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-025-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-026-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-026-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-026-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-027-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-027-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-027-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-028-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-028-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-028-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-029-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-029-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-029-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-030-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-030-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-030-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-031-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-031-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-031-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-032-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-032-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-032-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-033-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-033-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-033-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-034-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-034-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-034-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-035-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-035-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-035-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-036-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-036-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-036-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-037-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-037-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-037-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-038-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-038-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-038-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-039-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-039-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-039-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-040-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-040-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-040-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-041-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-041-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-041-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-042-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-042-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-042-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-043-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-043-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-043-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-044-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-044-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-044-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-045-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-045-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-045-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-046-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-046-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-046-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-047-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-047-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-047-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-048-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-048-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-048-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-049-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-049-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-049-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-050-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-050-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-050-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-051-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-051-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-051-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-052-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-052-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-052-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-053-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-053-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-053-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-054-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-054-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-054-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-055-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-055-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-055-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-056-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-056-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-056-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-057-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-057-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-057-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-058-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-058-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-058-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-059-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-059-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-059-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-060-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-060-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-060-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-061-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-061-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-061-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-062-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-062-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-062-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-063-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-063-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-063-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-064-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-064-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-064-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-065-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-065-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-065-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-066-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-066-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-066-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-067-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-067-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-067-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-068-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-068-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-068-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-069-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-069-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-069-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-070-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-070-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-070-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-071-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-071-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-071-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-072-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-072-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-072-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-073-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-073-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-073-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-074-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-074-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-074-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-075-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-075-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-075-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-076-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-076-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-076-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-077-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-077-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-077-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-078-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-078-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-078-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-079-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-079-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-079-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-080-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-080-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-080-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-081-script.js
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-081-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\classic\defis\defi-081-solution.png
+									-defis-outstanding
+									assets\js\quiz-org\plugins\tangram\defis\classic\shapes.js
+								-coeur
+									-defis
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-001-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-001-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-001-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-002-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-002-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-002-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-003-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-003-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-003-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-004-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-004-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-004-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-005-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-005-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-005-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-006-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-006-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-006-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-007-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-007-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-007-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-008-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-008-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-008-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-009-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-009-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-009-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-010-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-010-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-010-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-011-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-011-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-011-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-012-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-012-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-012-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-013-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-013-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-013-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-014-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-014-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-014-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-015-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-015-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-015-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-016-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-016-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-016-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-017-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-017-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-017-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-018-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-018-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-018-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-019-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-019-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-019-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-020-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-020-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-020-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-021-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-021-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-021-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-022-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-022-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-022-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-023-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-023-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-023-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-024-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-024-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-024-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-025-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-025-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-025-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-026-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-026-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-026-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-027-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-027-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-027-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-028-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-028-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-028-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-029-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-029-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-029-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-030-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-030-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-030-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-031-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-031-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-031-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-032-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-032-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-032-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-033-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-033-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-033-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-034-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-034-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-034-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-035-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-035-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-035-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-036-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-036-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-036-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-037-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-037-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-037-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-038-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-038-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-038-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-039-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-039-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-039-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-040-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-040-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-040-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-041-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-041-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-041-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-042-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-042-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-042-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-043-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-043-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-043-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-044-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-044-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-044-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-045-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-045-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-045-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-046-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-046-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-046-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-047-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-047-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-047-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-048-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-048-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-048-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-049-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-049-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-049-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-050-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-050-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-050-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-051-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-051-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-051-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-052-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-052-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-052-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-053-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-053-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-053-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-054-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-054-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-054-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-055-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-055-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-055-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-056-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-056-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-056-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-057-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-057-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-057-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-058-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-058-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-058-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-059-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-059-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-059-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-060-script.js
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-060-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\coeur\defis\defi-060-solution.png
+									-defis-outstanding
+									assets\js\quiz-org\plugins\tangram\defis\coeur\shapes.js
+								-hexagone7p1
+									-defis
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-001-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-001-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-001-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-002-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-002-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-002-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-003-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-003-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-003-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-004-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-004-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-004-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-005-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-005-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-005-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-006-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-006-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-006-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-007-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-007-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-007-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-008-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-008-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-008-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-009-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-009-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-009-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-010-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-010-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-010-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-011-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-011-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-011-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-012-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-012-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-012-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-013-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-013-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-013-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-014-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-014-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-014-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-015-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-015-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-015-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-016-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-016-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-016-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-017-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-017-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-017-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-018-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-018-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-018-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-019-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-019-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-019-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-020-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-020-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-020-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-021-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-021-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-021-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-022-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-022-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-022-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-023-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-023-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-023-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-024-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-024-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-024-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-025-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-025-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-025-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-026-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-026-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-026-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-027-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-027-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-027-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-028-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-028-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-028-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-029-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-029-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-029-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-030-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-030-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-030-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-031-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-031-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-031-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-032-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-032-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-032-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-033-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-033-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-033-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-034-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-034-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-034-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-035-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-035-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-035-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-036-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-036-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-036-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-037-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-037-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-037-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-038-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-038-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-038-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-039-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-039-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-039-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-040-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-040-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-040-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-041-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-041-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-041-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-042-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-042-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-042-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-043-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-043-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-043-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-044-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-044-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-044-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-045-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-045-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-045-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-046-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-046-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-046-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-047-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-047-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-047-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-048-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-048-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\defis\defi-048-solution.png
+									-defis-outstanding
+									assets\js\quiz-org\plugins\tangram\defis\hexagone7p1\shapes.js
+								-hexagone9p1
+									-defis
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-001-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-001-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-001-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-002-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-002-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-002-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-003-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-003-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-003-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-004-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-004-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-004-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-005-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-005-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-005-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-006-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-006-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-006-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-007-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-007-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-007-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-008-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-008-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-008-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-009-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-009-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-009-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-010-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-010-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-010-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-011-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-011-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-011-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-012-script.js
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-012-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\defis\defi-012-solution.png
+									-defis-outstanding
+									assets\js\quiz-org\plugins\tangram\defis\hexagone9p1\shapes.js
+								-lunettes
+									-defis
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-001-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-001-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-001-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-002-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-002-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-002-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-003-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-003-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-003-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-004-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-004-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-004-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-005-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-005-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-005-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-006-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-006-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-006-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-007-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-007-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-007-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-008-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-008-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-008-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-009-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-009-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-009-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-010-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-010-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-010-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-011-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-011-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-011-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-012-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-012-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-012-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-013-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-013-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-013-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-014-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-014-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-014-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-015-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-015-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-015-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-016-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-016-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-016-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-017-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-017-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-017-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-018-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-018-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-018-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-019-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-019-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-019-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-020-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-020-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-020-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-021-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-021-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-021-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-022-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-022-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-022-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-023-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-023-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-023-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-024-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-024-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-024-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-025-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-025-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-025-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-026-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-026-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-026-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-027-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-027-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-027-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-028-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-028-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-028-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-029-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-029-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-029-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-030-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-030-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-030-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-031-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-031-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-031-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-032-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-032-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-032-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-033-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-033-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-033-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-034-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-034-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-034-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-035-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-035-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-035-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-036-script.js
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-036-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\lunettes\defis\defi-036-solution.png
+									-defis-outstanding
+									assets\js\quiz-org\plugins\tangram\defis\lunettes\shapes.js
+								-oeuf
+									-defis
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-001-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-001-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-001-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-002-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-002-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-002-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-003-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-003-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-003-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-004-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-004-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-004-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-005-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-005-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-005-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-006-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-006-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-006-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-007-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-007-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-007-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-008-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-008-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-008-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-009-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-009-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-009-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-010-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-010-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-010-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-011-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-011-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-011-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-012-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-012-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-012-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-013-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-013-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-013-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-014-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-014-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-014-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-015-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-015-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-015-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-016-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-016-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-016-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-017-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-017-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-017-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-018-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-018-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-018-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-019-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-019-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-019-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-020-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-020-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-020-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-021-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-021-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-021-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-022-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-022-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-022-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-023-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-023-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-023-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-024-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-024-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-024-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-025-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-025-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-025-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-026-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-026-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-026-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-027-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-027-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-027-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-028-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-028-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-028-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-029-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-029-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-029-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-030-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-030-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-030-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-031-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-031-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-031-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-032-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-032-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-032-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-033-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-033-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-033-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-034-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-034-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-034-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-035-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-035-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-035-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-036-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-036-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-036-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-037-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-037-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-037-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-038-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-038-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-038-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-039-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-039-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-039-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-040-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-040-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-040-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-041-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-041-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-041-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-042-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-042-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-042-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-043-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-043-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-043-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-044-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-044-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-044-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-045-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-045-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-045-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-046-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-046-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-046-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-047-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-047-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-047-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-048-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-048-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-048-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-049-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-049-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-049-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-050-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-050-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-050-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-051-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-051-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-051-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-052-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-052-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-052-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-053-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-053-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-053-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-054-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-054-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-054-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-055-script.js
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-055-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\oeuf\defis\defi-055-solution.png
+									-defis-outstanding
+									assets\js\quiz-org\plugins\tangram\defis\oeuf\shapes.js
+								-pentomino
+									-defis
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-001-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-001-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-001-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-002-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-002-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-002-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-003-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-003-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-003-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-004-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-004-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-004-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-005-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-005-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-005-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-006-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-006-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-006-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-007-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-007-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-007-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-008-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-008-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-008-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-009-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-009-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-009-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-010-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-010-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-010-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-011-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-011-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-011-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-012-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-012-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-012-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-013-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-013-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-013-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-014-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-014-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-014-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-015-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-015-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-015-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-016-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-016-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-016-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-017-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-017-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-017-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-018-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-018-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-018-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-019-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-019-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-019-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-020-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-020-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-020-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-021-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-021-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-021-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-022-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-022-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-022-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-023-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-023-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-023-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-024-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-024-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-024-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-025-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-025-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-025-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-026-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-026-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-026-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-027-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-027-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-027-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-028-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-028-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-028-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-029-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-029-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-029-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-030-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-030-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-030-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-031-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-031-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-031-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-032-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-032-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-032-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-033-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-033-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-033-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-034-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-034-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-034-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-035-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-035-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-035-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-036-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-036-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pentomino\defis\defi-036-solution.png
+									assets\js\quiz-org\plugins\tangram\defis\pentomino\shapes.js
+								-puzzleDeNeuf
+									-defis-outstanding
+									assets\js\quiz-org\plugins\tangram\defis\puzzleDeNeuf\shapes.js
+								-pythagore
+									-defis
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-001-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-001-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-001-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-002-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-002-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-002-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-003-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-003-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-003-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-004-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-004-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-004-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-005-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-005-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-005-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-006-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-006-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-006-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-007-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-007-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-007-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-008-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-008-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-008-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-009-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-009-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-009-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-010-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-010-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-010-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-011-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-011-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-011-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-012-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-012-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-012-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-013-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-013-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-013-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-014-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-014-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-014-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-015-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-015-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-015-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-016-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-016-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-016-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-017-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-017-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-017-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-018-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-018-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-018-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-019-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-019-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-019-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-020-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-020-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-020-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-021-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-021-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-021-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-022-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-022-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-022-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-023-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-023-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-023-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-024-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-024-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-024-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-025-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-025-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-025-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-026-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-026-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-026-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-027-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-027-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-027-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-028-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-028-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-028-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-029-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-029-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-029-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-030-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-030-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-030-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-031-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-031-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-031-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-032-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-032-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-032-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-033-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-033-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-033-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-034-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-034-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-034-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-035-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-035-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-035-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-036-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-036-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-036-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-037-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-037-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-037-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-038-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-038-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-038-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-039-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-039-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-039-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-040-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-040-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-040-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-041-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-041-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-041-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-042-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-042-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-042-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-043-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-043-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-043-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-044-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-044-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-044-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-045-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-045-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-045-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-046-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-046-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-046-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-047-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-047-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-047-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-048-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-048-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-048-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-049-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-049-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-049-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-050-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-050-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-050-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-051-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-051-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-051-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-052-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-052-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-052-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-053-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-053-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-053-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-054-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-054-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-054-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-055-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-055-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-055-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-056-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-056-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-056-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-057-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-057-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-057-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-058-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-058-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-058-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-059-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-059-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-059-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-060-script.js
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-060-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\pythagore\defis\defi-060-solution.png
+									-defis-outstanding
+									assets\js\quiz-org\plugins\tangram\defis\pythagore\shapes.js
+								-rectangle
+									-defis
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-001-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-001-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-001-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-002-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-002-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-002-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-003-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-003-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-003-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-004-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-004-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-004-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-005-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-005-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-005-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-006-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-006-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-006-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-007-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-007-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-007-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-008-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-008-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-008-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-009-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-009-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-009-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-010-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-010-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-010-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-011-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-011-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-011-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-012-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-012-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-012-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-013-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-013-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-013-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-014-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-014-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-014-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-015-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-015-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-015-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-016-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-016-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-016-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-017-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-017-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-017-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-018-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-018-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-018-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-019-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-019-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-019-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-020-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-020-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-020-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-021-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-021-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-021-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-022-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-022-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-022-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-023-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-023-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-023-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-024-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-024-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-024-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-025-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-025-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-025-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-026-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-026-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-026-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-027-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-027-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-027-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-028-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-028-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-028-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-029-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-029-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-029-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-030-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-030-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-030-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-031-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-031-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-031-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-032-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-032-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-032-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-033-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-033-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-033-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-034-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-034-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-034-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-035-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-035-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-035-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-036-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-036-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-036-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-037-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-037-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-037-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-038-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-038-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-038-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-039-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-039-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-039-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-040-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-040-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-040-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-041-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-041-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-041-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-042-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-042-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-042-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-043-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-043-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-043-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-044-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-044-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-044-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-045-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-045-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-045-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-046-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-046-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-046-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-047-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-047-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-047-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-048-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-048-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-048-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-049-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-049-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-049-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-050-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-050-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-050-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-051-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-051-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-051-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-052-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-052-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-052-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-053-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-053-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-053-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-054-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-054-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-054-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-055-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-055-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-055-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-056-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-056-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-056-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-057-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-057-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-057-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-058-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-058-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-058-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-059-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-059-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-059-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-060-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-060-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-060-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-061-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-061-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-061-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-062-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-062-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-062-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-063-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-063-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-063-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-064-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-064-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-064-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-065-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-065-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-065-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-066-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-066-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-066-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-067-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-067-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-067-solution.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-068-script.js
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-068-silhouette.png
+										assets\js\quiz-org\plugins\tangram\defis\rectangle\defis\defi-068-solution.png
+									-defis-outstanding
+									assets\js\quiz-org\plugins\tangram\defis\rectangle\shapes.js
+								assets\js\quiz-org\plugins\tangram\defis\_defis.ppr
+								assets\js\quiz-org\plugins\tangram\defis\_Tangram-QuizMaker.lnk
+								assets\js\quiz-org\plugins\tangram\defis\Tangrams.lnk
+							-images
+								-vignettes
+									assets\js\quiz-org\plugins\tangram\images\vignettes\cercle.png
+									assets\js\quiz-org\plugins\tangram\images\vignettes\classic.png
+									assets\js\quiz-org\plugins\tangram\images\vignettes\coeur.png
+									assets\js\quiz-org\plugins\tangram\images\vignettes\hexagone7p1.png
+									assets\js\quiz-org\plugins\tangram\images\vignettes\hexagone9p1.png
+									assets\js\quiz-org\plugins\tangram\images\vignettes\index.html
+									assets\js\quiz-org\plugins\tangram\images\vignettes\lunettes.png
+									assets\js\quiz-org\plugins\tangram\images\vignettes\oeuf.png
+									assets\js\quiz-org\plugins\tangram\images\vignettes\pentomino.png
+									assets\js\quiz-org\plugins\tangram\images\vignettes\puzzleDeNeuf.png
+									assets\js\quiz-org\plugins\tangram\images\vignettes\pythagore.png
+									assets\js\quiz-org\plugins\tangram\images\vignettes\rectangle.png
+								assets\js\quiz-org\plugins\tangram\images\_no_defi.png
+								assets\js\quiz-org\plugins\tangram\images\_no_tangram.png
+								assets\js\quiz-org\plugins\tangram\images\index.html
+							-js
+								-languages
+									assets\js\quiz-org\plugins\tangram\js\languages\message-en.js
+									assets\js\quiz-org\plugins\tangram\js\languages\message-fr.js
+								assets\js\quiz-org\plugins\tangram\js\tangram-class.js
+								assets\js\quiz-org\plugins\tangram\js\tangram-config.js
+								assets\js\quiz-org\plugins\tangram\js\tangram-events.js
+								assets\js\quiz-org\plugins\tangram\js\tangram-functions.js
+							-ressources
+								assets\js\quiz-org\plugins\tangram\ressources\tangram-class.js
+							assets\js\quiz-org\plugins\tangram\_tangram.ppr
+							assets\js\quiz-org\plugins\tangram\index.html
+							assets\js\quiz-org\plugins\tangram\Nouveau1.js
+							assets\js\quiz-org\plugins\tangram\paper-full.min.js
+							assets\js\quiz-org\plugins\tangram\tangram.css
+							assets\js\quiz-org\plugins\tangram\tangram.js
 						-taquin
 							-img
 								assets\js\quiz-org\plugins\taquin\img\index.html
@@ -1592,7 +3161,6 @@ _quizmaker
 							assets\js\quiz-org\plugins\ulDaDGroups\ulDaDGroups.css
 							assets\js\quiz-org\plugins\ulDaDGroups\ulDaDGroups.js
 						assets\js\quiz-org\plugins\index.html
-						assets\js\quiz-org\plugins\triplette.rar
 					assets\js\quiz-org\_quiz-org.ppr
 					assets\js\quiz-org\index.html
 					assets\js\quiz-org\Nouveau1.js
@@ -1684,7 +3252,7 @@ _quizmaker
 			include\unused constants as is.php
 			include\update.php
 			include\xoops_version.inc.php
-		-language
+		+language
 			-english
 				-help
 					-img
@@ -1744,7 +3312,7 @@ _quizmaker
 				language\english\feedback.php
 				language\english\main.php
 				language\english\modinfo.php
-			-french
+			+french
 				-help
 					-img
 						language\french\help\img\_barre_de_dev.jpg
@@ -1818,12 +3386,12 @@ _quizmaker
 						plugins\allumettes\img\dispositions\disposition-02v.png
 						plugins\allumettes\img\dispositions\dispositions.svg
 						plugins\allumettes\img\dispositions\index.html
-				-language
+				+language
 					-english
 						plugins\allumettes\language\english\constants.php
 						plugins\allumettes\language\english\help.html
 						plugins\allumettes\language\english\index.html
-					-french
+					+french
 						plugins\allumettes\language\french\constants.php
 						plugins\allumettes\language\french\help.html
 						plugins\allumettes\language\french\index.html
@@ -1871,6 +3439,37 @@ _quizmaker
 				plugins\alphaSimple\alphaSimple.php
 				plugins\alphaSimple\index.html
 				plugins\alphaSimple\plugin_alphaSimple.zip
+			+aneRouge
+				-js
+					plugins\aneRouge\js\AneRouge-pieces.js
+				-img
+					-dispositions
+						-ressources
+							plugins\aneRouge\img\dispositions\ressources\defi-001-solution.png
+							plugins\aneRouge\img\dispositions\ressources\defi-017-silhouette.png
+							plugins\aneRouge\img\dispositions\ressources\dispositions.svg
+						plugins\aneRouge\img\dispositions\disposition-00.png
+						plugins\aneRouge\img\dispositions\disposition-01.png
+						plugins\aneRouge\img\dispositions\index.html
+					plugins\aneRouge\img\index.html
+				+language
+					-english
+						plugins\aneRouge\language\english\constants.php
+						plugins\aneRouge\language\english\help.html
+						plugins\aneRouge\language\english\index.html
+					+french
+						plugins\aneRouge\language\french\constants.php
+						plugins\aneRouge\language\french\help.html
+						plugins\aneRouge\language\french\index.html
+					plugins\aneRouge\language\index.html
+				-snapshoot
+					plugins\aneRouge\snapshoot\index.html
+				plugins\aneRouge\aneRouge.css
+				plugins\aneRouge\aneRouge.js
+				plugins\aneRouge\aneRouge.php
+				plugins\aneRouge\aneRouge-html.php
+				plugins\aneRouge\index.html
+				plugins\aneRouge\plugin_aneRouge.zip
 			-equation
 				-img
 					-dispositions
@@ -1884,12 +3483,12 @@ _quizmaker
 						plugins\equation\img\dispositions\disposition-02v.png
 						plugins\equation\img\dispositions\dispositions.svg
 						plugins\equation\img\dispositions\index.html
-				-language
+				+language
 					-english
 						plugins\equation\language\english\constants.php
 						plugins\equation\language\english\help.html
 						plugins\equation\language\english\index.html
-					-french
+					+french
 						plugins\equation\language\french\constants.php
 						plugins\equation\language\french\help.html
 						plugins\equation\language\french\index.html
@@ -2299,7 +3898,7 @@ _quizmaker
 					plugins\pageGroup\snapshoot\snapshoot-000.jpg
 				plugins\pageGroup\index.html
 				plugins\pageGroup\pageGroup.php
-			-pageInfo
+			+pageInfo
 				-language
 					-english
 						plugins\pageInfo\language\english\constants.php
@@ -2402,7 +4001,7 @@ _quizmaker
 				plugins\radioMultiple\index.html
 				plugins\radioMultiple\plugin_radioMultiple.zip
 				plugins\radioMultiple\radioMultiple.php
-			-selectImages
+			+selectImages
 				-img
 					-dispositions
 						-classic
@@ -2485,6 +4084,32 @@ _quizmaker
 				plugins\sortItems\index.html
 				plugins\sortItems\plugin_sortItems.zip
 				plugins\sortItems\sortItems.php
+			-tangram
+				-img
+					-dispositions
+						-ressources
+							plugins\tangram\img\dispositions\ressources\defi-001-solution.png
+							plugins\tangram\img\dispositions\ressources\defi-017-silhouette.png
+							plugins\tangram\img\dispositions\ressources\dispositions.svg
+						plugins\tangram\img\dispositions\disposition-00.png
+						plugins\tangram\img\dispositions\disposition-01.png
+						plugins\tangram\img\dispositions\index.html
+					plugins\tangram\img\index.html
+				+language
+					-english
+						plugins\tangram\language\english\constants.php
+						plugins\tangram\language\english\help.html
+						plugins\tangram\language\english\index.html
+					+french
+						plugins\tangram\language\french\constants.php
+						plugins\tangram\language\french\help.html
+						plugins\tangram\language\french\index.html
+					plugins\tangram\language\index.html
+				-snapshoot
+					plugins\tangram\snapshoot\index.html
+				plugins\tangram\index.html
+				plugins\tangram\plugin_tangram.zip
+				plugins\tangram\tangram.php
 			-taquin
 				-img
 				-language
@@ -2604,12 +4229,12 @@ _quizmaker
 			preloads\autoloader.php
 			preloads\core.php
 			preloads\index.html
-		-sql
+		+sql
 			sql\datasql.sql
 			sql\index.html
 			sql\mysql.sql
-		-templates
-			-admin
+		+templates
+			+admin
 				templates\admin\index.html
 				templates\admin\quizmaker_admin_answers.tpl
 				templates\admin\quizmaker_admin_categories.tpl
@@ -2677,7 +4302,6 @@ _quizmaker
 		-versions
 			versions\index.html
 		_quizmaker.ppr
-		_quiz-org.ppr.lnk
 		_upload-quiz-js.lnk
 		categories.php
 		comment_delete.php
@@ -2691,10 +4315,11 @@ _quizmaker
 		list.tag.php
 		notification_update.php
 		Nouveau1.php
+		Nouveau2.php
+		Nouveau3.php
 		quiz.php
 		quiz_display.php
 		quiz_display_db.php
-		quiz-org.lnk
 		readme.php
 		results.php
 		results_submit.php
@@ -2702,14 +4327,50 @@ _quizmaker
 		view.tag.php
 		xoops_version.php
 [Open project files]
-0=docs\changelog.txt
-1=xoops_version.php
+0=admin\plugins.php
+1=templates\admin\quizmaker_admin_plugins.tpl
+2=class\Plugins.php
+3=templates\admin\quizmaker_admin_participation_results.tpl
+4=assets\js\admin.js
+5=admin\categories.php
+6=admin\header.php
+7=assets\css\admin\style.css
+8=docs\changelog.txt
+9=language\french\modinfo.php
+10=docs\todo.txt
 [Selected Project Files]
 Main=
-Selected=xoops_version.php
+Selected=docs\changelog.txt
+[admin\plugins.php]
+TopLine=117
+Caret=73,158
+[templates\admin\quizmaker_admin_plugins.tpl]
+TopLine=75
+Caret=69,85
+[class\Plugins.php]
+TopLine=1190
+Caret=34,1227
+[templates\admin\quizmaker_admin_participation_results.tpl]
+TopLine=5
+Caret=13,5
+[assets\js\admin.js]
+TopLine=207
+Caret=10,250
+[admin\categories.php]
+TopLine=28
+Caret=65,73
+[admin\header.php]
+TopLine=65
+Caret=34,118
+[assets\css\admin\style.css]
+TopLine=53
+Caret=1,108
 [docs\changelog.txt]
+TopLine=680
+Caret=9,702
+[language\french\modinfo.php]
+TopLine=133
+Caret=112,184
+[docs\todo.txt]
 TopLine=1
-Caret=25,2
-[xoops_version.php]
-TopLine=13
-Caret=1,1
+Caret=1,9

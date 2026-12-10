@@ -27,6 +27,9 @@ use XoopsModules\Quizmaker\Constants;
 //  echo "<hr>POST<pre>" . print_r($_POST, true) . "</pre><hr>";exit;
 //echoArray("GPF","debut du save",true);
 //
+//$sql = "ALTER TABLE `x251_quizmaker_questions` ADD `quest_consigneAutoOpen` TINYINT(1) NOT NULL DEFAULT '0' AFTER `quest_previewConsigne`;";
+//$xoopsDB->query($sql);
+
         $quizId = Request::getInt('quest_quiz_id', 0);
 		$quest_parent_id = Request::getInt('quest_parent_id', 0);
         
@@ -54,6 +57,7 @@ use XoopsModules\Quizmaker\Constants;
         $clsPlugin = $pluginsHandler->getClassPlugin($pluginName);
         
 		$questionsObj->setVar('quest_plugin', $pluginName);
+		$questionsObj->setVar('quest_plugin_alias', Request::getString('quest_plugin_alias', ''));
 		$questionsObj->setVar('quest_parent_id', Request::getInt('quest_parent_id', 0));
 		$questionsObj->setVar('quest_reference_id', Request::getInt('quest_reference_id', 0));
 		$questionsObj->setVar('quest_question', FQUIZMAKER\sanityse_inpValue(Request::getString('quest_question', '')));
@@ -65,7 +69,9 @@ use XoopsModules\Quizmaker\Constants;
         }
 //exit;        
 		$questionsObj->setVar('quest_identifiant1', $identifiant1);
-		$questionsObj->setVar('quest_identifiant2', Request::getString('quest_identifiant2', ''));
+        
+        $identifiant2 = Request::getString('quest_identifiant2', '');
+		$questionsObj->setVar('quest_identifiant2', $identifiant2);
         
         $options = Request::getArray(QUIZMAKER_PREFIX_OPTIONS_NAME, null);
 		//$questionsObj->setVar('quest_options', implode('|', $options));
@@ -118,6 +124,9 @@ echoArray($_POST,'_POST',true);
 		$questionsObj->setVar('quest_posComment1', Request::getText('quest_posComment1', ''));
 		$questionsObj->setVar('quest_explanation', Request::getText('quest_explanation', ''));
 		$questionsObj->setVar('quest_consigne', Request::getText('quest_consigne', ''));
+		$questionsObj->setVar('quest_showConsigne', Request::getInt('quest_showConsigne', 0));
+		$questionsObj->setVar('quest_previewConsigne', Request::getInt('quest_previewConsigne', 0));
+		$questionsObj->setVar('quest_consigneAutoOpen', Request::getInt('quest_consigneAutoOpen', 0));
 		$questionsObj->setVar('quest_learn_more', Request::getString('quest_learn_more', ''));
 		$questionsObj->setVar('quest_see_also', Request::getString('quest_see_also', ''));
 		$questionsObj->setVar('quest_points', Request::getInt('quest_points', 0));
@@ -137,33 +146,49 @@ echoArray($_POST,'_POST',true);
 //         exit('=====>quest_palette1 : ' . Request::getString('quest_palette1', ''));
 //         exit(Request::getString('quest_image_style', ''));
 
+	   $questImage	= $questionsObj->getVar('quest_image');
 
         //suppression de l'image existant si besoin si la case a ete coche 
         //ou si le nom de la nouvelle image est différent de l'ancienne
         $delImage = Request::getInt('del_quest_image', 0);
         if($delImage == 1){ //    || $questImage
-            $fullName = $pathImg . '/' . $questionsObj->getVar('quest_image');
-            unlink($fullName);
-            $questionsObj->setVar('quest_image', '');
+            $fullName = $pathImg . '/' . $questImage;
+            //pas de suppression du fichier au cas ou il est utilisé dans un autre slide (voirpageAnswer)
+            //utiliser plutot purgerImage
+            //unlink($fullName); 
+            $questImage = '';
         }
 
         // --- gestion de limage de la question
-        //$clsPlugin = $pluginsHandler->getClassPlugin($pluginName);
-        
         //recupe de la nouvelle image si elle a ete selectionnée
-        $questImage = $clsPlugin->save_img($ans, 'quest_image', $pathImg, 'question', $nameOrg);
+        $newQuestImage = $clsPlugin->save_img($ans, 'quest_image', $pathImg, 'question', $nameOrg);
+        //echo "<hr> newQuestImage = {$questImage}<hr>"; exit;
+        if($newQuestImage != '')  {
+            //au cas ou le fichier n'existerait plus
+            $fullName = $pathImg . '/' . $newQuestImage;
+            if(file_exists($fullName)) {
+                $questImage = $newQuestImage;
+            }
+        }      
+
         
+        if ($questImage == '' && $pluginName == 'pageAnswer') {
+//echo "questImage = {$questImage} - pluginName = {$pluginName} - identifiant2 = {$identifiant2}<br>";
+            $questionMain = $questionsHandler->getFirstQuestion($quizId, 'quest_identifiant1', $identifiant2);
+ 		    $questImage = $questionMain['quest_image'];
+//echo "questImage = {$questImage} - pluginName = {$pluginName} - identifiant2 = {$identifiant2}";
+//exit;
+        }
+
         
         //enregistrement de l'image
-        if ($questImage) $questionsObj->setVar('quest_image', $questImage);
+        //if ($questImage != '') $questionsObj->setVar('quest_image', $questImage);
+        $questionsObj->setVar('quest_image', $questImage);
         
-        //au cas ou le fichier n'existerait plus
-        $fullName = $pathImg . '/' . $questionsObj->getVar('quest_image');
-        if(!file_exists($fullName)) $questionsObj->setVar('quest_image', '');
         
         //------------------------------------------------------------
         $delBackground = Request::getInt('del_quest_background', 0);
-        if($delBackground == 1){ //    || $questImage
+        if($delBackground == 1){ //   
             $fullName = $pathImg . '/' . $questionsObj->getVar('quest_background');
             unlink($fullName);
             $questionsObj->setVar('quest_background', '');

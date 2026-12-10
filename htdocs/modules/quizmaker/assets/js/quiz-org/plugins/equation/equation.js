@@ -222,7 +222,7 @@ parseValues(values){
     var arr = values.split('|');
     var tHtml = [];
 
-    
+    shuffleArrayFY(arr);
     for (var h = 0; h < arr.length; h++){
         //var style = `background-image: url(${this.data.imgUrl}/token.png`;
         tHtml.push(`<div class="jeton" draggable="true" ondragstart="equation_drag(event)" id="${this.getId('jeton_',h)}" style="${style}">${arr[h]}</div>`); 
@@ -283,7 +283,7 @@ const sep = '|';
     //ca c'est idiot ça supprime les doublons
     //valuesTofindArr = [...new Set(valuesTofindArr)];
 
-    //remplacement des mots entre accolades par des chifres entre accolade
+    //remplacement des nombres entre accolades par des ? entre accolade
     var exp2 = exp;
     for (var i in valuesTofindArr) {
         exp2 = exp2.replaceAll(valuesTofindArr[i], '?');
@@ -438,12 +438,12 @@ endOfGame(div = null){
  console.log(`endOfGame mouvements : ${options.nbMouvements} / ${options.maxMouvements}` )  
     if(this.equation_isOk()){
         if(options.msg_nextslide_duree > 0){
-            quiz_show_avertissement (options.msg_nextslide_winner, options.msg_nextslide_duree, options.msg_nextslide_background, options.msg_nextslide_duree > 0);      
+            quiz_show_avertissement (options.msg_nextslide_winner, options.msg_nextslide_duree, {'background':options.msg_nextslide_background}, options.msg_nextslide_duree > 0);      
         }
     }else if (options.maxMouvements > 0 && options.nbMouvements >= options.maxMouvements){
         //le nombre d'essai est dépassé
         if(options.msg_nextslide_duree > 0){
-            quiz_show_avertissement (options.msg_nextslide_looser, options.msg_nextslide_duree, options.msg_nextslide_background, options.msg_nextslide_duree > 0);      
+            quiz_show_avertissement (options.msg_nextslide_looser, options.msg_nextslide_duree, {'background':options.msg_nextslide_background}, options.msg_nextslide_duree > 0);      
         }
     }else{
         //on ne fait rien le jeu continue, il reste qielques vies

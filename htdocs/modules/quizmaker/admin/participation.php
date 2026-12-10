@@ -28,7 +28,7 @@ use XoopsModules\Quizmaker\Constants;
 
 
 require __DIR__ . '/header.php';
-$clPerms->checkAndRedirect('global_ac', QUIZMAKER_PERMIT_RESULT,'QUIZMAKER_PERMIT_RESULT', "index.php", QUIZMAKER_ADMIN_PERM);
+$clPerms->checkAndRedirect('global_ac', QUIZMAKER_PERMIT_PARTICIPATIONS,'QUIZMAKER_PERMIT_PARTICIPATIONS', "index.php", QUIZMAKER_ADMIN_PERM);
 
 // It recovered the value of argument op in URL$
 $op = Request::getCmd('op', 'list');
@@ -41,11 +41,20 @@ $sender   = Request::getString('sender', '');
 $catId    = Request::getInt('cat_id', 0);
 $resultId = Request::getInt('result_id', 0);
 $cookieId = Request::getInt('cookie_id', 0);
+/*
 if ($sender == 'cat_id') {
     $quizId = $quizHandler->getFirstIdOfParent($catId);
 }else{
   $quizId = Request::getInt('result_quiz_id', 0);
   if ($quizId == 0) $quizId  = Request::getInt('quiz_id', 1);
+}
+*/
+if ($sender == 'cat_id') {
+    $quizId = 0;
+}else{
+  //$quizId = Request::getInt('result_quiz_id', 0);
+  //if ($quizId == 0) $quizId  = Request::getInt('quiz_id', 1);
+  $quizId  = Request::getInt('quiz_id', 0);
 }
 
 $redirectParams = "cat_id={$catId}&quiz_id={$quizId}&domaine={$domaine}";
@@ -65,11 +74,12 @@ $redirectURL = "participation.php?{$redirectParams}"; //il faut ajout op=??? dan
         ///-------------------------------------------------------
 
         //recupe du quiz a afficher
-        $quiz = $quizHandler->get($quizId);
-        if ($quiz) {
-            $quizValues = $quiz->getValuesQuiz();
-            $catId = $quiz->getVar('quiz_cat_id');
-        }
+        //echo "quizId = {$quizId}<hr>";
+//         if ($quizId > 0) {
+//             $quiz = $quizHandler->get($quizId);
+//             $quizValues = $quiz->getValuesQuiz();
+//             $catId = $quiz->getVar('quiz_cat_id');
+//         }
         
         // ----- Listes de selection pour filtrage -----  
         $catArr = $categoriesHandler->getListKeyName();
@@ -80,11 +90,12 @@ $redirectURL = "participation.php?{$redirectParams}"; //il faut ajout op=??? dan
         $GLOBALS['xoopsTpl']->assign('inpCategory', $inpCategory->render());
        
         $quizArr = $quizHandler->getListKeyName($catId);
-        if ($quizId == 0 || !$quiz) {
-            $quizId = array_key_first($quizArr);
-            $quiz = $quizHandler->get($quizId);
-        }
+//         if ($quizId == 0 || !$quiz) {
+//             $quizId = array_key_first($quizArr);
+//             $quiz = $quizHandler->get($quizId);
+//         }
         $inpQuiz = new \XoopsFormSelect(_AM_QUIZMAKER_QUIZ_NAME, 'quiz_id', $quizId);
+        $inpQuiz->addOption(0, QUIZMAKER_ALL_ITEMS_LIB);
         $inpQuiz->addOptionArray($quizArr);
         $inpQuiz->setExtra('onchange="document.quizmaker_select_filter.sender.value=this.name;document.quizmaker_select_filter.submit();"' . FQUIZMAKER\getStyle(QUIZMAKER_BG_LIST_QUIZ));
         $GLOBALS['xoopsTpl']->assign('inpQuiz', $inpQuiz->render());
@@ -109,7 +120,7 @@ $redirectURL = "participation.php?{$redirectParams}"; //il faut ajout op=??? dan
  		$GLOBALS['xoopsTpl']->assign('actions', $inpActions->render());
         
 
-        $btn['exporCSV'] = $quizUtility->getNewBtn(_AM_QUIZMAKER_EXPORT_CSV, 'export_csv', "{$modUrlIcon32}/export.png", '', "exportToCsv();");
+        $btn['exporCSV'] = $quizUtility->getNewBtn(_AM_QUIZMAKER_EXPORT_CSV, 'export_csv', "{$modUrlIcon32}/export.png", '', "exportToCsv()");
 
         $GLOBALS['xoopsTpl']->assign('btn', $btn);
 
@@ -129,6 +140,7 @@ $redirectURL = "participation.php?{$redirectParams}"; //il faut ajout op=??? dan
         $GLOBALS['xoopsTpl']->assign('allowed_clear', $permClear);
         $GLOBALS['xoopsTpl']->assign('redirectParams',$redirectParams);
         $GLOBALS['xoopsTpl']->assign('redirectURL',$redirectURL);
+        $GLOBALS['xoopsTpl']->assign('topButton', $topButton);
 
 
 

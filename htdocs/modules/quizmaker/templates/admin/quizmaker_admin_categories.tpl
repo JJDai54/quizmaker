@@ -1,12 +1,13 @@
 <!-- Header -->
 <{include file='db:quizmaker_admin_header.tpl' }>
+<{$topButton}>
 <{assign var="fldImg" value="blue"}>
 <{assign var="styleParent" value=""}>
 
-<{$btnInitWeight}>
+<{*<{$btnInitWeight}> *}>
 <{if $categories_list}>
 
-	<table class='table table-bordered'>
+	<table class='table table-bordered data-table'>
 		<thead>
 			<tr class='head'>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_ID}></th>

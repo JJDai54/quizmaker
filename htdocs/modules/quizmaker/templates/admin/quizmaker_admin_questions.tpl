@@ -1,6 +1,7 @@
 <!-- Header -->
 <{include file='db:quizmaker_admin_header.tpl' }>
 
+
 <script>
 function addNewChild(parentId){
 
@@ -17,16 +18,23 @@ function addNewChild(parentId){
 
 <{include file='db:quizmaker_admin_download.tpl' }>
 
-
+<{$topButton}>
 
       <{* ======================================================== *}> 
-<{if $questions_list}>
+
 <form name='quizmaker_select_filter' id='quizmaker_select_filter' action='questions.php' method='post' onsubmit='return xoopsFormValidate_form();' enctype=''>
 <input type="hidden" name="op" value="list" />
 <input type="hidden" name="sender" value="0" />
 <input type="hidden" name="quest_parent_id" value="0" />
 <div>
 <div class="floatleft">
+    <{if $countQuiz == 0}>
+      <table>
+        <tr>
+          <td><{$selectors.cat.select}></td>
+        </tr>
+      </table>
+    <{else}>
       <table>
         <tr>
           <td><{$selectors.cat.select}></td>
@@ -45,23 +53,24 @@ function addNewChild(parentId){
       </table>
     </div>
 
-<div class="floatright">
-    <div class="xo-buttons">
-        <{$actions}>
-        <{* 
-        <{$btnEditQuiz}>
-        <{$btnCategory}>
-        <{$btnInitWeight}>
-        <{$btnPurgerImg}>
-        *}>
-        <{$btnExportQuiz}>
-        <{$btnBuildHtml}>
-        <{$imgTestHtml1}>
-        <{$imgTestHtml2}>
-        
+    <div class="floatright">
+        <div class="xo-buttons">
+            <{$actions}>
+            <{* 
+            <{$btnEditQuiz}>
+            <{$btnCategory}>
+            <{$btnInitWeight}>
+            <{$btnPurgerImg}>
+            *}>
+            <{$btnExportQuiz}>
+            <{$btnBuildHtml}>
+            <{$imgTestHtml1}>
+            <{$imgTestHtml2}>
+            
+        </div>
     </div>
-</div>
-<{/if}>
+    <{/if}>
+
 </div><br><br>
 </form>
 
@@ -78,30 +87,29 @@ function addNewChild(parentId){
 <input type="hidden" name="quiz_id"  value="<{$update_quiz_id}>" />
 <input type="hidden" name="quest_id" value="<{$quest_id}>" />
 
-	<table id='quiz_question_list' name='quiz_question_list' class='table table-bordered'>
+	<table id='quiz_question_list' name='quiz_question_list' class='table table-bordered data-table'>
 		<thead>
 			<tr class='head'>
-<{*				<th class="center">*</th> *}>
 				<th class="center"><{$smarty.const.QUIZMAKER_TPL_DELETE}></th>
  				<th class="center"><{$smarty.const._AM_QUIZMAKER_ROW}></th> 
  				<th class="center"><{$smarty.const._AM_QUIZMAKER_QUESTION}></th> 
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_ID}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_PARENT_ID}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_REFERENCE_ID}></th>
-<{*				<th class="center"><{$smarty.const._AM_QUIZMAKER_QUESTIONS_QUIZ_ID}></th> *}>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_QUESTIONS_PLUGIN}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_FORM_TYPE_SHORT}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_QUESTIONS_QUESTION}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_WEIGHT}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_QUESTIONS_POINTS}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_CHRONO}></th>
-				<{* <th class="center"><{$smarty.const._AM_QUIZMAKER_QUESTIONS_CREATION}></th> *}>
 				<th class="center width5"><{$smarty.const._AM_QUIZMAKER_OPTIONS}></th>
 				<th class="center width5"><{$smarty.const._AM_QUIZMAKER_ACTIONS}></th>
+			<tr><td colspan='14' style='color:white;background-color: lime;'><{$shortlinks}><td></tr>
 			</tr>
 		</thead>
 		<{if $questions_count}>
 		<tbody>
+        
             <{assign var="indexJS" value = 0}>
             <{assign var="previousGroupId" value=0}>
 <{*
@@ -152,14 +160,10 @@ function addNewChild(parentId){
                 <{/if}>
                          
 				<td class='center width5' <{$styleParent}> ><{$index}></td>
-                <{if $Questions.actif AND $Questions.visible AND $Questions.isQuestion}>
-                    <{assign var="indexJS" value=$indexJS+1}>
-				    <td class='center width5' <{$styleParent}> ><b><{$indexJS}></b></td>
-                <{else}>
-				    <td class='center width5' <{$styleParent}> >##</td>
-                <{/if}>
                 
-				<td class='center' <{$styleParent}> ><a name='question-<{$Questions.id}>' /><{$Questions.id}></td>
+				<td class='center width5' <{$styleParent}> ><{$Questions.number}></td>
+                
+				<td class='center' <{$styleParent}> ><a id='question-<{$Questions.id}>' /><{$Questions.id}></td>
                 
                 <{* --------- groupes  ------------------*}>                
 				<td class='center' <{$styleParent}> ><{$Questions.parent_id}>

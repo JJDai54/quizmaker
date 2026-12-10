@@ -465,11 +465,14 @@ public function getPluginPath($pluginName, $includefiles = false )
     $pArr['url']  = QUIZMAKER_URL_PLUGINS_PHP  . '/' . $pluginName;
     
     $pArr['php_path'] = $pArr['path'] . "/{$pluginName}.php";    
+    $pArr['language'] = $pArr['path'] . "/language/{$language}";
+        
     $pArr['js_path']  = $pArr['path'] . "/{$pluginName}.js";
     $pArr['constants_path'] = $pArr['path'] . "/language/{$language}/constants.php";    
     $pArr['help_path'] = $pArr['path'] . "/language/{$language}/help.html";    
     $pArr['consigne_path'] = $pArr['path'] . "/language/{$language}/consigne.html";    
     $pArr['img'] = $pArr['path'] . '/img';    
+    $pArr['images'] = $pArr['path'] . '/images';    
     
     $fldSnapShoot = '/snapshoot';    
     //=====================================================================    
@@ -547,7 +550,7 @@ global $quizmakerHelper, $quizUtility;
                 rename($path.'/'. $savedFilename,  $path.'/' . $newName);
                 $savedFilename = $newName;
             }
-            //retiir l'extension et remplace les _ par des espaces
+            //retir l'extension et remplace les _ par des espaces
             $h= strrpos($nameOrg,'.');
             $i=0;
             $nameOrg = str_replace('_', ' ', substr($nameOrg, $i, $h));
@@ -560,8 +563,11 @@ global $quizmakerHelper, $quizUtility;
         $clImageBuilder->redimensionnerEtRemplacer($source, $quizmakerHelper->getConfig('resize_img_width'));
         */
         
-        //redimentionnement de l'image
-        \ImageBuilder::redimensionnerEtRemplacer($source, $quizmakerHelper->getConfig('resize_img_width'));
+        //redimentionnement de l'image sa   uf si c'est un gif
+        $h = stripos($source, '.gif');
+        if ($h === false){
+            \ImageBuilder::redimensionnerEtRemplacer($source, $quizmakerHelper->getConfig('resize_img_width'));
+        }
         
             //echo $fullName; exit;
 

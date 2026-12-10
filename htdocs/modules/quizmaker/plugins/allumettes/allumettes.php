@@ -47,22 +47,25 @@ class Plugin_allumettes extends XoopsModules\Quizmaker\Plugins
         $this->multiPoints = false;                
         $this->maxPropositions = 5;	
         
-        $this->optionsDefaults = ['variant'         => $this::noClass, 
-                                  'gameWidth'       => 600,
-                                  'gameHeight'      => 300,
-                                  'gridSize'        => 20,
-                                  'rotation'        => 24, //15°
-                                  'allowRotation'   => 1,
-                                  'maxMouvements'   => 0, //nombre maximum d'allumette à deplacer°
-                                  'maxAttempts'      => 0,
-                                  'addAllumettes'   => 0,
-                                  'allumetteWidth'  => 10,
-                                  'allumetteHeight' => 70,
-                                  'maxPropositions' => $this->maxPropositions, 
-                                  'backgroundColor' => '#F0F0F0',
-                                  'allowNext'       => 0,
-                                  'marge'           => 1,
-                                  'radius'          => 0];
+        $this->optionsDefaults = ['variant'            => $this::noClass, 
+                                  'gameWidth'          => 600,
+                                  'gameHeight'         => 300,
+                                  'gridSize'           => 20,
+                                  'rotation'           => 24, //15°
+                                  'allowMovement'      => 1,
+                                  'allowRotation'      => 1,
+                                  'maxMouvements'      => 0, //nombre maximum d'allumette à deplacer°
+                                  'maxAttempts'        => 0,
+                                  'maxAllumettesToAdd' => 0,
+                                  'maxAllumettesToDel' => 0,
+                                  'allumetteWidth'     => 10,
+                                  'allumetteHeight'    => 70,
+                                  'maxPropositions'    => $this->maxPropositions, 
+                                  'lastAllumetteColor' => '#66CC00',
+                                  'allumetteMobileColor' => '#e3c4a8',
+                                  'allumetteFixeColor'  => 'silver',
+                                  'backgroundColor'     => '#F0F0F0',
+                                  'allowNext'          => 0];
 
         $this->addMessages(['replay', 'remaining','addallumettes', 'delallumettes']);
 
@@ -201,6 +204,11 @@ je garde les input nuber au cas ou, mais seront a virer in fine
       //$inpMaxMouvements->setStep(1);
       $trayOptions->addElementOption($inpMaxMouvements);   
 
+      $name = 'allowMovement';  
+      $inpAllowMovement = new \XoopsFormRadioYN(_AP_QUIZMAKER_ALLOW_MOVEMENT, "{$optionName}[{$name}]", $tValues[$name]);
+      $inpAllowMovement->setDescription(_AP_QUIZMAKER_ALLOW_MOVEMENT_DESC);
+      $trayOptions->addElementOption($inpAllowMovement);   
+
       $name = 'allowRotation';  
       $inpAllowRotation = new \XoopsFormRadioYN(_AP_QUIZMAKER_ALLOW_ROTATION, "{$optionName}[{$name}]", $tValues[$name]);
       $inpAllowRotation->setDescription(_AP_QUIZMAKER_ALLOW_ROTATION_DESC);
@@ -212,12 +220,36 @@ je garde les input nuber au cas ou, mais seront a virer in fine
       //$inpMaxAttemps->setDescription(_AM_QUIZMAKER_UNIT_ATTEMPTS_DESC);
       $trayOptions ->addElementOption($inpMaxAttemps);  
       
-      $name = 'addAllumettes';
-      $inpAddAllumettes = new \XoopsFormNumber(_LG_PLUGIN_ALLUMETTES_ALLUMETTES_TO_ADD,  "{$optionName}[{$name}]", $this->lgPoints, $this->lgPoints, $tValues[$name], 'style="background:#FFCC66;"');
-      $inpAddAllumettes->setMinMax(0, 25, _LG_PLUGIN_ALLUMETTES);
-      $inpAddAllumettes->setDescription(_LG_PLUGIN_ALLUMETTES_ALLUMETTES_TO_ADD_DESC);
-      $trayOptions ->addElementOption($inpAddAllumettes);  
+      $name = 'maxAllumettesToAdd';
+      $inpMxAllumettesToAdd = new \XoopsFormNumber(_LG_PLUGIN_ALLUMETTES_ALLUMETTES_TO_ADD,  "{$optionName}[{$name}]", $this->lgPoints, $this->lgPoints, $tValues[$name], 'style="background:#FFCC66;"');
+      $inpMxAllumettesToAdd->setMinMax(0, 25, _LG_PLUGIN_ALLUMETTES);
+      $inpMxAllumettesToAdd->setDescription(_LG_PLUGIN_ALLUMETTES_ALLUMETTES_TO_ADD_DESC);
+      $trayOptions ->addElementOption($inpMxAllumettesToAdd);  
       
+      $name = 'maxAllumettesToDel';
+      $inpMaxAllumettesToDel = new \XoopsFormNumber(_LG_PLUGIN_ALLUMETTES_ALLUMETTES_TO_DEL,  "{$optionName}[{$name}]", $this->lgPoints, $this->lgPoints, $tValues[$name], 'style="background:#FFCC66;"');
+      $inpMaxAllumettesToDel->setMinMax(0, 25, _LG_PLUGIN_ALLUMETTES);
+      $inpMaxAllumettesToDel->setDescription(_LG_PLUGIN_ALLUMETTES_ALLUMETTES_TO_DEL_DESC);
+      $trayOptions ->addElementOption($inpMaxAllumettesToDel);  
+      
+      
+       //------------------------------------------------------------
+      $name = 'allumetteMobileColor';  
+      $inpAllumetteMobileColor = new XoopsFormColorPicker(_LG_PLUGIN_ALLUMETTES_COLOR_MOBILE, "{$optionName}[{$name}]", $tValues[$name]);
+      
+      $name = 'allumetteFixeColor';  
+      $inpAllumetteFixeColor = new XoopsFormColorPicker(_LG_PLUGIN_ALLUMETTES_COLOR_FIXE, "{$optionName}[{$name}]", $tValues[$name]);
+      
+      $name = 'lastAllumetteColor';  
+      $inpLastAllumetteColor = new XoopsFormColorPicker(_LG_PLUGIN_ALLUMETTES_COLOR_SELECTED, "{$optionName}[{$name}]", $tValues[$name]);
+      
+      $xtrayAllumettesColor = new \xoopsFormElementTray('Couleurs des allumettes', '&nbsp;&nbsp;');
+      $xtrayAllumettesColor->addElement($inpAllumetteMobileColor);
+      $xtrayAllumettesColor->addElement($inpAllumetteFixeColor);
+      $xtrayAllumettesColor->addElement($inpLastAllumetteColor);
+      $trayOptions->addElementOption($xtrayAllumettesColor);   
+       //------------------------------------------------------------
+       
       $name = 'backgroundColor';  
       $inpBackground = new XoopsFormColorPicker(_AP_QUIZMAKER_BACKGROUND, "{$optionName}[{$name}]", $tValues[$name]);
       $trayOptions->addElementOption($inpBackground);   
@@ -271,9 +303,9 @@ je garde les input nuber au cas ou, mais seront a virer in fine
 \JANUS\include_highslide(null,"quizmaker");     
 $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
 
-//$isOpen=true;
-$zzz = new \XoopsFormLabel('ssssss','ppppp');
-$exp="cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>";
+$isOpen=true;
+//$zzz = new \XoopsFormLabel('ssssss','ppppp');
+//$exp="cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>cmbv,cvmb,c,vb,cvmb,mcv,bmcv,b<br>";
         //function __construct($caption, $name , $value, $isOpen = false)
         $trayHeader = new \XoopsFormShowHide(_AM_QUIZMAKER_PLUGIN_HELP, 'togodo',$this->getFormGroup($answers, $path, $options), false); 
         $trayHeader->setLibelle('caption', _AM_QUIZMAKER_PLUGIN_HELP_LIBELLE);

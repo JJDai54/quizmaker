@@ -23,7 +23,14 @@ import { PuzzleComponent }    from '../../plugins/puzzle/PuzzleComponent.js';
 import { TaquinComponent }    from '../../plugins/taquin/TaquinComponent.js';
 import { MemoryComponent }    from '../../plugins/memory/MemoryComponent.js';
 import { MemosuiteComponent } from '../../plugins/memosuite/MemosuiteComponent.js';
+import { TangramQuiz }        from '../../plugins/tangram/js/tangram-class.js';
+                                     
 
+
+//import { langueActuelle, activeTangram, activeSolution, toleranceXY, toleranceAngle, toleranceGeometrique, snapThreshold, profile} from '../../plugins/tangram/js/tangram-config.js';
+//import { extrairePointsPaper, calculerEcartsPositions, aimanterEtCompterPoints, aimanterSilhouettePaper, afficherCanvasDebug }     from '../../plugins/tangram/js/tangram-functions.js';
+
+    
 //config de z-index
 window.QuizConfig = {
     baseZIndex: 5000,
@@ -52,6 +59,7 @@ window.QuizMaker = {
     SplitImage: SplitImage,  
     ImageList: ImageList,  
     ChronosComponent: ChronosComponent, // <--- AJOUTEZ CETTE LIGNE
+    TangramQuiz: TangramQuiz
     // ...
 };
 

@@ -81,7 +81,7 @@ function monkey_hiddeGame(slideNumber) {
     });
     quiz_show_mask(false);
 //    alert('A vous de jouer');
-    quiz_show_avertissement (options.msg_atYou, options.msg_duree, options.background, false);
+    quiz_show_avertissement (options.msg_atYou, options.msg_duree, {'background':options.background}, false);
 }
 
 function monkey_showGame(slideNumber) {

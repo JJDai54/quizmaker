@@ -113,4 +113,7 @@ $xoopsTpl->register_function("quizFlagAscii", "smarty_function_quizFlagAscii", f
 $xoopsTpl->register_function("quizFlagAlpha", "smarty_function_quizFlagAlpha", false);
 */
 
+/* ******* Bouton haut de page ********************* #top */
+
+$topButton = \JANUS\getTopButton();
 //$xoopsTpl->register_compiler_function("quizFlagAscii2", "quizFlagAscii2", false);

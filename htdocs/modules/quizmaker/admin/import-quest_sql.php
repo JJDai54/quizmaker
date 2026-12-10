@@ -99,7 +99,6 @@ $toGroup = Request::getString('to_group');
         $criteria->add(new Criteria('quest_plugin',  'pageEnd','<>'));
         $criteria->setSort("{$fromOrderBy},quest_id");
         $criteria->setOrder('ASC');
-        //$allQuestions = $questionsHandler->getAllQuestionsArr($criteria,array('quest_plugin','quest_question'));
         
         switch($fromOrderBy){
             case 'quest_weight': 

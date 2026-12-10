@@ -33,12 +33,12 @@ getInnerHTML(bShuffle = true){
     var options = currentQuestion.options;
     
     //var tplOption = "<div ><img src='pingouin-02.jpg'><p>}{titre}</p></div>";
-    var prompt = getKeybordImg(options.prompt, options.wordSelected, options.promptHeight, '_', ' -');
-    var livesStr =  "❤️ " . repeat(this.nbLives);
-    var file = parseFileName(options.penduImg);
+    let enigmeAlphabet = getKeybordImg(options.enigmeAlphabet, options.wordSelected, options.enigmeHeight, '_', ' -');
+    let livesStr =  "❤️ " . repeat(this.nbLives);
+    let file = parseFileName(options.penduImg);
     //var penduUrl = `${quiz.url}/${quiz.folderJS}/images/${file.shortName}/pendu_${options.progression}.png`;
-    var penduUrl = `${currentQuestion.urlPlugin}/img/${file.shortName}/pendu_${options.progression}.png`;
-    var img = `<img id="${this.getId('pendu')}" src="${penduUrl}" style="height:${options.penduImgHeight}px">`;
+    let penduUrl = `${currentQuestion.urlPlugin}/img/${file.shortName}/pendu_${options.progression}.png`;
+    let img = `<img id="${this.getId('pendu')}" src="${penduUrl}" style="height:${options.penduImgHeight}px">`;
 
     //-----------------------------------------------------------
     
@@ -48,7 +48,7 @@ getInnerHTML(bShuffle = true){
     var html = this.getDisposition(options.disposition)
               .replace('{livesStr}', livesStr)
               .replace('{img}', img)
-              .replace('{prompt}', prompt);
+              .replace('{enigmeAlphabet}', enigmeAlphabet);
     
  http://127.0.0.16/uploads/quizmaker/quiz-js/Plugin_Pendu/images/cartoon/pendu_0.png   
     
@@ -110,7 +110,7 @@ pendu_isOk(){
     var nbFound = 0;
     
 
-    var promptArr = document.getElementById(this.getId('divPrompt')).querySelectorAll('img');
+    var promptArr = document.getElementById(this.getId('divEnigme')).querySelectorAll('img');
     
     promptArr.forEach((objImg) => {
 
@@ -199,7 +199,7 @@ showGoodAnswers ()
     let  currentQuestion = this.question;
     var options = currentQuestion.options;
 
-        var promptArr = document.getElementById(this.getId('divPrompt')).querySelectorAll('img');
+        var promptArr = document.getElementById(this.getId('divEnigme')).querySelectorAll('img');
         promptArr.forEach((objImg) => {
 
                 var h = objImg.src.lastIndexOf('/');
@@ -211,7 +211,7 @@ showGoodAnswers ()
     this.setPenduImg(9);
     
     //var prompt = getKeybordImg(options.prompt, options.wordSelected, options.promptHeight, null);
-    //document.getElementById(this.getId('divPrompt')).innerHTML = prompt;
+    //document.getElementById(this.getId('divEnigme')).innerHTML = prompt;
     //computeAllScoreEvent();
     
     
@@ -228,7 +228,7 @@ showBadAnswers()
     let  currentQuestion = this.question;
     var options = currentQuestion.options;
 
-        var promptArr = document.getElementById(this.getId('divPrompt')).querySelectorAll('img');
+        var promptArr = document.getElementById(this.getId('divEnigme')).querySelectorAll('img');
         promptArr.forEach((objImg) => {
             if(getRandom(1) == 1){
                 var h = objImg.src.lastIndexOf('/');
@@ -242,7 +242,7 @@ showBadAnswers()
     options.progression = this.nbLives;
     
     //var prompt = getKeybordImg(options.prompt, options.wordSelected, options.promptHeight, null);
-    //document.getElementById(this.getId('divPrompt')).innerHTML = prompt;
+    //document.getElementById(this.getId('divEnigme')).innerHTML = prompt;
     //computeAllScoreEvent();
     
     
@@ -266,7 +266,7 @@ getDisposition(disposition, directive = null){
 
             tpl = `<div id="${this.getId('divLives')}" class="pendu_lives">{livesStr}</div>`
                 + `<div id="${this.getId('divPendu')}">{img}</div>`
-                + `<div id="${this.getId('divPrompt')}">{prompt}</div>`
+                + `<div id="${this.getId('divEnigme')}">{enigmeAlphabet}</div>`
                 + `<div id="${this.getId('divKeybord')}">${keyBoard}</div><br>`;
             break;
     
@@ -283,7 +283,7 @@ getDisposition(disposition, directive = null){
                 + `</td>`
                 + `</tr>`
                 + `<tr><td  width='100%' colspan='2'>`
-                + `<div id="${this.getId('divPrompt')}">{prompt}</div>`
+                + `<div id="${this.getId('divEnigme')}">{enigmeAlphabet}</div>`
                 + `</td></tr>`
                 + `</table></center>`;
             break;

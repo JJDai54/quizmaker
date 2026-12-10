@@ -23,7 +23,7 @@
 use Xmf\Request;
 use XoopsModules\Quizmaker AS FQUIZMAKER;
 use XoopsModules\Quizmaker\Constants;
-
+//exit("op = {$op}") ;
 		$templateMain = 'quizmaker_admin_questions.tpl';
 		$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('questions.php'));
 		//$adminObject->addItemButton(_AM_QUIZMAKER_ADD_QUESTIONS, 'questions.php?op=new', 'add');
@@ -32,16 +32,7 @@ use XoopsModules\Quizmaker\Constants;
         $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
 		// Get Form
 		$questionsObj = $questionsHandler->get($questId);
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+       
         
 		$form = $questionsObj->getFormQuestions();
 		$GLOBALS['xoopsTpl']->assign('form', $form->render());

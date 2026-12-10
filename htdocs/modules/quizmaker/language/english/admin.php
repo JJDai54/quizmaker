@@ -200,15 +200,19 @@ define('_AM_QUIZMAKER_PERMISSIONS_IMPORT_QUIZ', "Permissions to import quizzes")
 define('_AM_QUIZMAKER_PERMISSIONS_IMPORTQUEST_QUIZ', "Permissions to import questions");
 define('_AM_QUIZMAKER_PERMISSIONS_VIEW_CATS', "Permissions to view categories");
 define('_AM_QUIZMAKER_PERMISSIONS_VIEW_QUIZ', "Permissions to view quizzes");
-define('_AM_QUIZMAKER_PERMIT_MANAGE_CATS', "Manage categories");
+
+define('_AM_QUIZMAKER_PERMIT_CATEGORIES', "Manage categories");
 define('_AM_QUIZMAKER_PERMIT_CLONE', "Clone the module");
 define('_AM_QUIZMAKER_PERMIT_EXPORT', "Export");
-define('_AM_QUIZMAKER_PERMIT_IMPORTA', "Advanced imports");
-define('_AM_QUIZMAKER_PERMIT_IMPORTG', "Import quizzes");
-define('_AM_QUIZMAKER_PERMIT_MESSAGEJS', "Manage JS messages");
-define('_AM_QUIZMAKER_PERMIT_MINIFY', "Minify JS");
+define('_AM_QUIZMAKER_PERMIT_XXXXX', "Advanced imports");
+define('_AM_QUIZMAKER_PERMIT_IMPORTS', "Import quizzes");
+define('_AM_QUIZMAKER_PERMIT_MESSAGES_JS', "Manage JS messages");
+define('_AM_QUIZMAKER_PERMIT_MINIFY', "Onglet Minify JS");
+define('_AM_QUIZMAKER_PERMIT_PLAYERS', "Onglet joueurs");
+define('_AM_QUIZMAKER_PERMIT_PROPOSITIONS', "Onglet propositions");
 define('_AM_QUIZMAKER_PERMIT_PERMISSIONS', "Manage permissions");
-define('_AM_QUIZMAKER_PERMIT_RESULT', "Manage results");
+define('_AM_QUIZMAKER_PERMIT_PARTICIPATIONS', "Onglet participations");
+
 define('_AM_QUIZMAKER_PLAY', "Run");
 define('_AM_QUIZMAKER_PLAY_QUIZ', "Run the quiz");
 define('_AM_QUIZMAKER_PLUGIN', "Plugin");
@@ -320,8 +324,8 @@ define('_AM_QUIZMAKER_QUIZ_SHOW_BAD_ANSWERS', "Bad Answers button");
 define('_AM_QUIZMAKER_QUIZ_SHOW_BAD_ANSWERS_DESC', "Use for development.");
 define('_AM_QUIZMAKER_QUIZ_SHOW_BTN_RELOAD_ANSWERS', "Reset Button");
 define('_AM_QUIZMAKER_QUIZ_SHOW_BTN_RELOAD_ANSWERS_DESC', "Allows you to reset the current question.");
-define('_AM_QUIZMAKER_QUIZ_SHOW_CONSIGNE', "Help Button");
-define('_AM_QUIZMAKER_QUIZ_SHOW_CONSIGNE_DESC', "Displays the question type help button as a question mark");
+define('_AM_QUIZMAKER_QUIZ_CONSIGNE_MODE', "Help Button");
+define('_AM_QUIZMAKER_QUIZ_CONSIGNE_MODE_DESC', "Displays the question type help button as a question mark");
 define('_AM_QUIZMAKER_QUIZ_SHOW_GOOD_ANSWERS', "Correct Answers Button");
 define('_AM_QUIZMAKER_QUIZ_SHOW_GOOD_ANSWERS_DESC', "Use for development.");
 define('_AM_QUIZMAKER_QUIZ_SHOW_GOTO_SLIDE', "Go to slide");

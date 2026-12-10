@@ -1,0 +1,83 @@
+
+
+
+.tangram-board {
+    background-color: #ffffff;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    touch-action: none;
+    /* Force l'affichage de la hauteur définie dans le HTML */
+ 
+}
+.tangram-piece {
+    cursor: grab;
+    transition: fill 0.3s;
+}
+
+.tangram-fixed {
+    cursor: not-allowed;
+    transition: fill 0.3s;
+}
+
+.tangram-raccourcis{
+    margin-top: 10px; 
+    padding: 8px 12px; 
+    background: #f1f3f5; 
+    border-radius: 6px; 
+    font-size: 13px; 
+    color: #495057; 
+    border: 1px solid #dee2e6;
+    text-align: left;
+}    
+
+.target-silhouette {
+    /* fill: #bdc3c7 !important;  <-- Supprime ou commente cette ligne */
+    fill-opacity: 0.8;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+@keyframes celebrationSpin {
+    0% {
+        transform: scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) rotate(1080deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(1080deg);
+        opacity: 1;
+    }
+}
+
+.bravo-anime {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: celebrationSpin 3s ease-in-out forwards; /* Durée passée à 3 secondes */
+}
+
+.btn-actions{
+    width: 100%;
+    padding: 6px;
+    font-size: 1.2em;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background-color: #990000;
+    color: white;
+}
+.btn-actions[raccourcis]{
+    background-color: #009900;
+    color: white;
+}
+.btn-actions[defi]{
+    background-color: #3498db;
+    color: white;
+}
+
+
+                

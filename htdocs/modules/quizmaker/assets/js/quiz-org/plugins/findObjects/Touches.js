@@ -476,5 +476,22 @@ removeAll(){
 }
 
 
+toString(bolAlert = false){
+    let exp = `Classe : Touches\n`
+            + `attempts.max = ${this.attempts.max}\n`
+            + `attempts.total = ${this.attempts.total}\n`  
+            + `attempts.winning = ${this.attempts.winning}\n`  
+            + `attempts.losing = ${this.attempts.losing}\n`  
+            + `attempts.totalWinning = ${this.attempts.totalWinning}`;  
+
+
+    if(bolAlert){
+        alert(exp);
+    }else{
+        console.log(exp);
+    }
+
+}
+
 } // ------ fin de la class ----
 

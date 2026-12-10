@@ -4,6 +4,9 @@
 function monkey_tbl_onclick(ev, slideNumber) {
     var currentSlide = quizard[slideNumber];
     var options = currentSlide.question.options;
+    //La méthode closest() de l'interface Element traverse l'élément et ses parents 
+    //(en direction de la racine du document) 
+    //jusqu'à ce qu'elle trouve un nœud correspondant au sélecteur CSS défini.
     const obTbl = event.target.closest('table');
     const td = event.target.closest('td');
 
@@ -33,7 +36,7 @@ function monkey_tbl_onclick(ev, slideNumber) {
                 var msg = options.msg_replay.replace('{nbAttempts}', options.maxAttempts - options.nbAttempts ).replace('{maxAttempts}', options.maxAttempts);
             }
             monkey_hiddeGame(slideNumber);
-            quiz_show_avertissement (msg, options.msg_duree, options.background, false);
+            quiz_show_avertissement (msg, options.msg_duree, {'background':options.background}, false);
             setTimeout(monkey_reload, options.msg_duree*1000, slideNumber);
         }
         //message.textContent = "Perdu ! On recommence...";

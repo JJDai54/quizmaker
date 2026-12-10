@@ -27,6 +27,8 @@ use XoopsModules\Quizmaker\Constants;
 use XoopsModules\Quizmaker\Utility;
 //use JANUS;
 
+// $sql = "ALTER TABLE `x251_quizmaker_quiz` ADD `quiz_consigneBackground` VARCHAR(30) NOT NULL DEFAULT '#FFCCFF' AFTER `quiz_consigneVisible`;";
+// $xoopsDB->query($sql);
 
 		// Security Check
 		if (!$GLOBALS['xoopsSecurity']->check()) {
@@ -93,7 +95,10 @@ use XoopsModules\Quizmaker\Utility;
 		$quizObj->setVar('quiz_optionsIhm',        Request::getInt('quiz_optionsIhm', 0));
 		$quizObj->setVar('quiz_optionsDev',        Request::getInt('quiz_optionsDev', 0));
 		$quizObj->setVar('quiz_actif',             Request::getInt('quiz_actif', 1));
-		$quizObj->setVar('quiz_showConsigne',      Request::getInt('quiz_showConsigne', 0)) ;
+		$quizObj->setVar('quiz_consigneMode',      Request::getInt('quiz_consigneMode', 0)) ;
+		$quizObj->setVar('quiz_consignePosition',  Request::getInt('quiz_consignePosition', 0)) ; 
+		$quizObj->setVar('quiz_consigneBackground',Request::getString('quiz_consigneBackground', '#FFFF66'));
+		//$quizObj->setVar('quiz_consigneVisible',   Request::getInt('quiz_consigneVisible', 0)) ;
 		$quizObj->setVar('quiz_showTimer',         Request::getInt('quiz_showTimer', 0)) ;
 		$quizObj->setVar('quiz_timerSize',         Request::getInt('quiz_timerSize', 48)) ;
 		$quizObj->setVar('quiz_libBegin',          Request::getString('quiz_libBegin', _CO_QUIZMAKER_LIB_BEGIN_DEFAULT));
@@ -160,7 +165,6 @@ use XoopsModules\Quizmaker\Utility;
 //exit;
 		// Insert Data
 		if ($quizHandler->insert($quizObj)) {
-
     		if ($quizId == 0) {
              $newQuiz = true;
             }else{$newQuiz = false;}
@@ -212,7 +216,7 @@ use XoopsModules\Quizmaker\Utility;
                  $questionsObj->setVar('quest_identifiant2', '');
     		     $questionsHandler->insert($questionsObj);      
     			 $questId = $questionsObj->getNewInsertedIdQuestions();
-                 
+                
                  $answerObj = $answersHandler->create();
                  $answerObj->setVar('answer_quest_id',$questId);
                  $answerObj->setVar('answer_proposition', _AM_QUIZMAKER_QUIZ_RESULTATS_DESC);
@@ -224,11 +228,11 @@ use XoopsModules\Quizmaker\Utility;
                 rename(QUIZMAKER_PATH_UPLOAD_QUIZ . '/' . $oldFolder, QUIZMAKER_PATH_UPLOAD_QUIZ . '/' . $newFolder);
             }
            
-         
             $url = "quiz.php?op=list&quiz_id={$quizId}&sender=";
             $msg = sprintf(_AM_QUIZMAKER_QUIZ_SAVED_OK, $quizName, $quizId);
 			redirect_header("quiz.php?op=list&quiz_id={$quizId}&sender=", 3, $msg);
 		}
+//exit('ici');         
 		// Get Form
 		$GLOBALS['xoopsTpl']->assign('error', $quizObj->getHtmlErrors());
 		$form = $quizObj->getFormQuiz();

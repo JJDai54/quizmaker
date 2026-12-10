@@ -159,6 +159,7 @@ public function getFormGroup(&$trayAllAns, $group, $answers, $titleGroup, $first
         
   reset($answers);
         $tbl = $this->getNewXoopsTableXtray();
+        $tbl->addTdStyle(0, "max-width:50px;");
         $tbl->addTdStyle(1, "width:150px;");
         $tbl->addTdStyle(2, "width:30px;text-align:center;");
         $tbl->addTdStyle(3, "width:50px;text-align:center;");

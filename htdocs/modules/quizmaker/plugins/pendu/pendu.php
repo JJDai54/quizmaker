@@ -48,8 +48,8 @@ class Plugin_pendu extends XoopsModules\Quizmaker\Plugins
                                   'penduImgHeight'      => 300,                                  
                                   'keyboard'            => 'png-keyboard_01.png',                                  
                                   'keyboardHeight'      => 32,                                  
-                                  'prompt'              => 'cordes.png' ,                                 
-                                  'promptHeight'        => 42,                                  
+                                  'enigmeAlphabet'      => 'png-cordes.png' ,                                 
+                                  'enigmeHeight'        => 42,                                  
                                   'disposition'         => 'disposition-00'];
                                    
  
@@ -133,21 +133,21 @@ class Plugin_pendu extends XoopsModules\Quizmaker\Plugins
       $inpKeyboardHeight->setStep(1);
       $trayOptions->addElementOption($inpKeyboardHeight);   
 
-      $name = 'prompt'; 
+      $name = 'enigmeAlphabet';
       //$path = QUIZMAKER_PATH_QUIZ_ORG . '/plugins/' . $this->pluginName .  '/img/coches';
       $path = QUIZMAKER_PATH_QUIZ_ORG . '/images/alphabets';
-      $inpPrompt = new \XoopsFormIconSelect("<br>" . _LG_PLUGIN_PENDU_ALPHABET_DESC, "{$optionName}[{$name}]", $tValues[$name], $path);
-      $inpPrompt->setSelectedIconSize(64, 64);
-      $inpPrompt->setIconSize(64, 64);
-      $inpPrompt->setGridIconNumber(4,4);
-      $trayOptions->addElementOption($inpPrompt);     
+      $inpEnigmeAlphabet = new \XoopsFormIconSelect("<br>" . _LG_PLUGIN_PENDU_ALPHABET_DESC, "{$optionName}[{$name}]", $tValues[$name], $path);
+      $inpEnigmeAlphabet->setSelectedIconSize(64, 64);
+      $inpEnigmeAlphabet->setIconSize(64, 64);
+      $inpEnigmeAlphabet->setGridIconNumber(4,4);
+      $trayOptions->addElementOption($inpEnigmeAlphabet);     
 
-      $name = 'promptHeight';  
-      $inpPrompttHeight = new \XoopsFormNumber(_LG_PLUGIN_PENDU_MYSTERY_WORD_HEIGHT,  "{$optionName}[{$name}]", $this->lgPoints, $this->lgPoints, $tValues[$name]);
-      $inpPrompttHeight->setMinMax(10, 90, _AM_QUIZMAKER_UNIT_PIXELS, "1");
-      //$inpPrompttHeight->setDescription();
-      $inpPrompttHeight->setStep(1);
-      $trayOptions->addElementOption($inpPrompttHeight);   
+      $name = 'enigmeHeight';  
+      $inpEnigmetHeight = new \XoopsFormNumber(_LG_PLUGIN_PENDU_MYSTERY_WORD_HEIGHT,  "{$optionName}[{$name}]", $this->lgPoints, $this->lgPoints, $tValues[$name]);
+      $inpEnigmetHeight->setMinMax(10, 90, _AM_QUIZMAKER_UNIT_PIXELS, "1");
+      //$inpEnigmetHeight->setDescription();
+      $inpEnigmetHeight->setStep(1);
+      $trayOptions->addElementOption($inpEnigmetHeight);   
 
 
       //-----------------------------------------------------

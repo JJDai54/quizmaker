@@ -41,8 +41,7 @@ $sender = Request::getString('');
 $clearExport = true;
 //-----------------------------------------------------------
 //recherche des categories autorisées
-//$clPerms->addPermissions($criteriaCatAllowed, 'global_ac', QUIZMAKER_PERMIT_CATMAN);
-$clPerms->checkAndRedirect('global_ac', QUIZMAKER_PERMIT_CATMAN,'QUIZMAKER_PERMIT_CATMAN', "index.php", QUIZMAKER_ADMIN_PERM);
+$clPerms->checkAndRedirect('global_ac', QUIZMAKER_PERMIT_CATEGORIES,'QUIZMAKER_PERMIT_CATEGORIES', "index.php", QUIZMAKER_ADMIN_PERM);
 $catArr = $categoriesHandler->getList();
 
 if(!$catArr) redirect_header("index.php", 5, _CO_QUIZMAKER_NO_PERM);
@@ -217,6 +216,22 @@ switch($op) {
         \redirect_header($url, 0, "");
         break;
 
-    
+ 	case 'update_list':
+        //echo "===>quizId = {$quizId} - catId  = {$catId}<br>";
+
+        $list = Request::getArray('quiz_list');
+        //echoArray("gp"); exit;
+        foreach($list AS $id => $arr){
+            $criteria = new CriteriaCompo();
+            $criteria->add(new Criteria('quiz_id', $id, "="));            
+            
+            $quizHandler->updateAll('quiz_max_attempts', $arr['quiz_max_attempts'], $criteria, $force = false);
+
+        }
+        //redirect_header("quiz.php?op=list&sender=&cat_id={$catId}", 5, "Mise à jour ok");
+        //redirect_header("quiz.php?op=list&sender=&cat_id={$catId}&quiz_subject={$quizSubject}&quiz_difficulty={$quizDifficulty}", 5, "Mise à jour ok");
+        \redirect_header($url, 5, "Mise à jour ok");        
+	   break;
+   
 }
 require __DIR__ . '/footer.php';

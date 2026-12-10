@@ -103,8 +103,8 @@ initGame() {
 
     // 1. On vérifie si l'attribut 'rotatable' est présent sur le composant HTML
     const isRotatable = this.hasAttribute('rotatable');
-    const insertMode = Number(this.getAttribute('insertMode')) || 1;
-    
+    const insertMode = Number(this.getAttribute('insertMode')*1);
+//alert(`===>insertMode = ${insertMode} - ${this.getAttribute('insertMode')}`)   
     this.game = new SplitImage(image, cols, rows, imgWidth, imgHeight);
     
     const board = this.shadowRoot.getElementById('game-board');

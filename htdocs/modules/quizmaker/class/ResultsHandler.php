@@ -103,12 +103,6 @@ class ResultsHandler extends \XoopsPersistableObjectHandler
 	 * @param string $order 
 	 * @return array
 	 */
-// 	public function getAllResults($start = 0, $limit = 0, $sort = 'result_id ASC, result_quiz_id', $order = 'ASC')
-// 	{
-// 		$crAllResults = new \CriteriaCompo();
-// 		$crAllResults = $this->getResultsCriteria($crAllResults, $start, $limit, $sort, $order);
-// 		return parent::getAll($crAllResults);
-// 	}
 	public function getAllResults($criteria=null, $start = 0, $limit = 0, $sort = 'result_id', $order = 'ASC')
 	{
 		$newCriteria = ($criteria) ? $criteria: new \CriteriaCompo();
@@ -203,18 +197,49 @@ public function getStatistics($QuizId = 0){
     }
 
 //-----------------------------------------------
-public function exportResultsToCSV($quizId){
-// Sélectionner les données de la table
-global $resultsHandler;
+public function getParticipations($quizId, $catId = 0){
+global $quizHandler;
+    if($quizId > 0){
+        $criteria = new \CriteriaCompo();
+        $criteria->add(new \Criteria('result_quiz_id',$quizId, "="));
+    }else if($catId > 0){
+        //$crt = new \Criteria('quiz_cat_id',$quizId, "=");
+        $quizCat = $quizHandler->getListKeyName($catId);
+        $quizIds = implode(',', array_keys($quizCat));
 
-    $criteria = new \CriteriaCompo();
-    $criteria->add(new \Criteria('result_quiz_id',$quizId, "="));
-    $result = $resultsHandler->getAllResultsArr($criteria);    
-    $resultsCount = count($result);
-    if ($quizId == 0){
-        $resultsCount = 0;
-        return '';
+        $criteria = new \CriteriaCompo();
+        $criteria->add(new \Criteria('result_quiz_id',"({$quizIds})", "IN"));
+    }else{
+        $criteria = null;
+    
     }
+
+    $allRst = $this->getAllResults($criteria);   
+    $newArray = array();
+    foreach(array_keys($allRst) as $i) {
+        $newArray[] = $allRst[$i]->getValuesResults();
+    }
+    return $newArray;
+}
+
+
+//-----------------------------------------------
+public function exportResultsToCSV($quizId, $catId = 0){
+global $quizHandler;
+// Sélectionner les données de la table
+
+
+// Sélectionner les données de la table
+    $allRst = $this->getParticipations($quizId, $catId);
+//    echoArray($allRst);
+    $counrEnr = count($allRst);
+    if ($counrEnr == 0){
+        return null;
+    }
+    
+
+    $criteria = ($catId > 0) ? new \Criteria("quiz_cat_id", $catId) : null;
+    $allQuiz = $quizHandler->getAll($criteria,['quiz_id','quiz_name','quiz_subject'], false);
 
     $delimiter = ";";
     $filename = "results_quiz_{$quizId}-" . date('Y-m-d') . ".csv";
@@ -223,7 +248,7 @@ global $resultsHandler;
     $f = fopen($fullName, 'w');
     
     // Définir les entêtes du fichier CSV
-    $fields = array('result_id','Quiz_id','uid','Nom','Courriel','IP','Score',
+    $fields = array('participation','result_id','Quiz_id','quiz_name','quiz_subject','uid','Nom','Courriel','IP','Score',
                     'max','min','nbreponses','nbRepondu','Duree','Note',
                     'date_creation','date_update');
 
@@ -231,10 +256,18 @@ global $resultsHandler;
     fputcsv($f, $fields, $delimiter);
     
     // Boucler à travers les enregistrements et les écrire dans le fichier CSV
-    foreach($result AS $key=>$arr){
+    foreach($allRst AS $key=>$arr){
+        $quizId = $arr['result_quiz_id'];
+        $quizName    = quizmaker_convert_utf8_CSV($allQuiz[$quizId]['quiz_name']);
+        $quizSubject = quizmaker_convert_utf8_CSV($allQuiz[$quizId]['quiz_subject']);
+        
         $lineData = array();
+        $lineData[] = 'result';
         $lineData[] = $arr['result_id'];
-        $lineData[] = $arr['result_quiz_id'];
+        $lineData[] = $quizId;
+        $lineData[] = $quizName;
+        $lineData[] = $quizSubject;
+        
         $lineData[] = $arr['result_uid'];
         $lineData[] = $arr['result_uname'];
         $lineData[] = $arr['result_email'];

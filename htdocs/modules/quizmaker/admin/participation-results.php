@@ -31,16 +31,23 @@ switch($op) {
 	case 'list':
 	default:
 
-		// Define Stylesheet
-        $criteria = new \CriteriaCompo();
-        $criteria->add(new \Criteria('result_quiz_id',$quizId, "="));
-        $allRst = $resultsHandler->getAllResultsArr($criteria);    
-        
-		$GLOBALS['xoopsTpl']->assign('countEnr', count($allRst));     
-		$GLOBALS['xoopsTpl']->assign('results_list', $allRst);         
+        $allRst = $resultsHandler->getParticipations($quizId, $catId);    
+        $countEnr = count($allRst);
+        //echoArray($allRst);
          //-------------------------------------------------------
-		if (count($allRst) == 0) {
-			$GLOBALS['xoopsTpl']->assign('error', _AM_QUIZMAKER_THEREARENT_RESULTS);
+    	$GLOBALS['xoopsTpl']->assign('countEnr', $countEnr);
+		// Table view results
+		if ($countEnr > 0) {
+			$GLOBALS['xoopsTpl']->assign('results_list', $allRst);
+
+			// Display Navigation
+			if ($countEnr > $limit) {
+				include_once XOOPS_ROOT_PATH . '/class/pagenav.php';
+				$pagenav = new \XoopsPageNav($countEnr, $limit, $start, 'start', 'op=list&limit=' . $limit);
+				$GLOBALS['xoopsTpl']->assign('pagenav', $pagenav->renderNav(4));
+			}
+		} else {
+			$GLOBALS['xoopsTpl']->assign('error', _AM_QUIZMAKER_THEREARENT_COOKIES);
 		}
 	break;
 
@@ -97,7 +104,7 @@ switch($op) {
     
 	case 'export_csv':
 
-        $fullName = $resultsHandler->exportResultsToCSV($quizId);
+        $fullName = $resultsHandler->exportResultsToCSV($quizId, $catId);
 		if ($fullName) {
             redirect_header("download_file.php?fullName={$fullName}",0,"");
         }else{
@@ -117,7 +124,7 @@ switch($op) {
 				redirect_header($redirectURL, 3, implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
 			}
 
-			if ($resultsHandler->delete($resultsObj)) {
+			if ($resultsHandler->delete($resultsObj, true)) {
 				redirect_header($redirectURL, 3, _AM_QUIZMAKER_FORM_DELETE_OK);
 			} else {
 				$GLOBALS['xoopsTpl']->assign('error', $resultsObj->getHtmlErrors());

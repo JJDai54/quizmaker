@@ -24,32 +24,46 @@ function allumettes_call_events(ev, slideNumber, fncName){
     var options = clPlugin.question.options;
     
     switch(fncName){
-    case 'compare_tableaux' : clPlugin.compare_tableaux(); break;
-    case 'reloadQuestion' :   clPlugin.reloadQuestion(); break;
+    case 'compare_tableaux' : 
+        clPlugin.compare_tableaux(); 
+        break;
+        
+    case 'reloadQuestion' :   
+        clPlugin.reloadQuestion(); 
+        break;
+        
     case 'addNewAllumettes' : 
-        clPlugin.ajouterAllumette(10, 0, 0, 1); 
-        //alert(`new allumettes : ${options.nbNewallumettes} / ${options.addAllumettes}`);
-        options.nbNewallumettes++;
-        if(options.nbNewallumettes >= options.addAllumettes){
-            updateButton(clPlugin.getId('add_alumettes'), 0, null, 'allumettes_call_events');
-        }    
-        updateButton(clPlugin.getId('del_alumettes'), 1, null, 'allumettes_call_events');
+        const newDiv = clPlugin.ajouterAllumette(10, 0, 0, 1); 
+        
+        // Mettre cette nouvelle allumette comme la dernière cliquée
+        if (clPlugin.lastClickedAllumette && clPlugin.lastClickedAllumette !== newDiv) {
+            const prevCorps = clPlugin.lastClickedAllumette.querySelector('.allumettes_corps');
+            if (prevCorps) prevCorps.style.background = clPlugin.question.options.allumetteMobileColor;
+        }
+        clPlugin.lastClickedAllumette = newDiv;
+        const corps = newDiv.querySelector('.allumettes_corps');
+        if (corps) corps.style.background = clPlugin.question.options.lastAllumetteColor;
+
+//         options.barometre++;
+//         if(options.barometre >= options.maxAllumettesToAdd){
+//             updateButton(clPlugin.getId('add_alumettes'), 0, null, 'allumettes_call_events');
+//         }    
+//         updateButton(clPlugin.getId('del_alumettes'), 1, null, 'allumettes_call_events');
+        clPlugin.updateBarometre('add');
         clPlugin.endOfGame();
         break;
     
     case 'delLastAllumette' :  
-        var plateau = document.getElementById(clPlugin.idPlateau); 
-        const allObj = plateau.querySelectorAll('.allumette');
-        allObj[allObj.length-1].remove();
-        options.nbNewallumettes--;
-        updateButton(clPlugin.getId('add_alumettes'), 1, null, 'allumettes_call_events');
-        if(options.nbNewallumettes == 0){
-            updateButton(clPlugin.getId('del_alumettes'), 0, null, 'allumettes_call_events');
+
+        // Suppression de la dernière allumette mémorisée/cliquée
+        if (clPlugin.lastClickedAllumette) {
+            clPlugin.updateBarometre('del');
+
+            //clPlugin.supprimerDerniereAllumette();
+            //clPlugin.endOfGame();
         }
-        clPlugin.endOfGame();
         break;
-    }
-    
+            }
 }
 
 /*

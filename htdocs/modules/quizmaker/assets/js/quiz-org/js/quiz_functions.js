@@ -186,6 +186,7 @@ function getMarginStyle(nbItems, numStyle=0, extra='', min=3, max=8, unit='px'){
     switch(numStyle){
         case 1:  var strStyle =`line-height: ${margin*3}${unit};${extra}`; break;
         case 2:  var strStyle =`padding-top: ${margin}${unit};padding-bottom: ${margin}${unit};${extra}`; break;
+        case 3: var strStyle =`margin:${margin}${unit} 10${unit} ${margin}${unit} 0${unit};${extra}`; break;
         default: var strStyle =`margin:${margin}${unit} 10${unit} ${margin}${unit} 0${unit};${extra}`; break;
     }
     return strStyle;
@@ -424,13 +425,15 @@ function playSound(src){
 * @background strinf : couleur de fon du message
 * @bolGoToNextSlide bollean : true passage au slide suivant, false no action, <-1 : soummission des résultat
 * ********** */
-function quiz_show_avertissement(message, duree, background='#FFCCFF', bolGoToNextSlide = true){
-    //une petite rustine au cas ou des seconde serait passée au lieu de miliseconde
+function quiz_show_avertissement(message, duree, msgStyle={'background':'#FFCCFF'}, bolGoToNextSlide = true){
+    if(!msgStyle){msgStyle = {};}
+    msgStyle.fontSize  = '1.5em';
+    msgStyle.textColor = 'blue';
 
     computeAllScoreEvent();    
-    QuizMaker.MessageManager.show(replaceBalisesByValues(message), duree,'',{'background=': background, 'fontSize':'1.5em','textColor':'blue'});
-    quizDivChronos.stop();
-    quizDivChronos.hide();
+    QuizMaker.MessageManager.show(replaceBalisesByValues(message), duree,'', msgStyle);
+//     quizDivChronos.stop();
+//     quizDivChronos.hide();
     
     if(bolGoToNextSlide < 0){
         //cas particulier du dernier slide avec soumission automatique des résultats
@@ -535,24 +538,5 @@ function ajouterAuTableau(propriete, valeur) {
     var tabulationStr = "-".repeat(levelStructure);
     resultatTableau.push(`${levelStructure}${tabulationStr}${propriete} = ${valeur}`);
     //resultatTableau.push(`${levelStructure}${tabulationStr}${valeur}===>${propriete}`);
-}
-
-function objToString(obj, cleOuIndex = '', level = 0, showAlert = false){
-
-    levelMax = level;
-    resultatTableau = [];
-
-    levelStructure = 0;    
-    parcourirStructure(obj, ajouterAuTableau, cleOuIndex = 'racine');
-    resultatTableau.push('='.repeat(separateLineLength));
-    
-    //parcourirStructure(developpeurs, ajouterAuTableau);
-
-    // Affichage du tableau final sous forme de table textuelle
-    console.table(resultatTableau);    
-
-
-    //alert(resultatTableau.join("\n"));
-    if(showAlert){alert(resultatTableau.join("\n"));}
 }
 

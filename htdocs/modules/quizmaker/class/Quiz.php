@@ -71,7 +71,10 @@ class Quiz extends \XoopsObject
 		$this->initVar('quiz_actif', XOBJ_DTYPE_INT);
 		$this->initVar('quiz_delai_cookie', XOBJ_DTYPE_INT);
 		$this->initVar('quiz_max_attempts', XOBJ_DTYPE_INT);
-		$this->initVar('quiz_showConsigne', XOBJ_DTYPE_INT);
+		$this->initVar('quiz_consigneMode', XOBJ_DTYPE_INT);
+		$this->initVar('quiz_consigneBackground', XOBJ_DTYPE_TXTBOX);
+		$this->initVar('quiz_consignePosition', XOBJ_DTYPE_INT);
+		//$this->initVar('quiz_consigneVisible', XOBJ_DTYPE_INT);
 		$this->initVar('quiz_showTimer', XOBJ_DTYPE_INT);
 		$this->initVar('quiz_timerSize', XOBJ_DTYPE_INT);
 		$this->initVar('quiz_dateBeginOk', XOBJ_DTYPE_INT);
@@ -316,18 +319,42 @@ class Quiz extends \XoopsObject
         $inpPosComment->addOptionArray(['1'=>_AM_QUIZMAKER_POS_COMMENT_1, '2'=>_AM_QUIZMAKER_POS_COMMENT_2 , '3'=>_AM_QUIZMAKER_POS_COMMENT_3]);
         $inpPosComment->setDescription(_AM_QUIZMAKER_POS_COMMENT_DESC);
         $form->addXtrayElement($inpPosComment);
+        
+        //------------------------------------------------------------
+        $xtrayConsigne = new \XoopsFormElementTray(_AM_QUIZMAKER_QUESTIONS_CONSIGNE, '&nbsp;');//_AM_QUIZMAKER_QUIZ_CONSIGNE_MODE
+        
+		// Form Check Box quiz_consigneMode
+		$quizConsigneMode = $this->isNew() ? 1 : $this->getVar('quiz_consigneMode');
+		$quizConsigneMode = new \XoopsFormSelect('' , 'quiz_consigneMode', $this->getVar('quiz_consigneMode'));
+        //$quizConsigneMode->addOption(0, _AM_QUIZMAKER_QUIZ_CONSIGNE_MODE_NONE);
+        $quizConsigneMode->addOption(1, _AM_QUIZMAKER_QUIZ_CONSIGNE_MODE_TOOLTIP);
+        $quizConsigneMode->addOption(2, _AM_QUIZMAKER_QUIZ_CONSIGNE_MODE_MODAL);
+		$xtrayConsigne->addElement($quizConsigneMode);
+        
+		// Form Check Box quiz_consignePosition 
+        $consignePosition = ($this->getVar('quiz_consignePosition') == 0) ? 2 : $this->getVar('quiz_consignePosition');
+		$inpConsignePosition = new \XoopsFormSelect( _AM_QUIZMAKER_QUIZ_CONSIGNE_POSITION, 'quiz_consignePosition', $consignePosition);
+		$inpConsignePosition->setDescription(_AM_QUIZMAKER_QUIZ_CONSIGNE_POSITION_DESC);
+        //$inpConsignePosition->addOption(0, _AM_QUIZMAKER_POSITION_NONE);
+        $inpConsignePosition->addOption(1, _AM_QUIZMAKER_POSITION_TL);
+        $inpConsignePosition->addOption(2, _AM_QUIZMAKER_POSITION_TR);
+        $inpConsignePosition->addOption(3, _AM_QUIZMAKER_POSITION_BR);
+        $inpConsignePosition->addOption(4, _AM_QUIZMAKER_POSITION_BL);
+		$xtrayConsigne->addElement($inpConsignePosition);
 
-		// Form Check Box quiz_showConsigne
-		$quizShowConsigne = $this->isNew() ? 0 : $this->getVar('quiz_showConsigne');
-		$inpShowConsigne = new \XoopsFormSelect( _AM_QUIZMAKER_QUIZ_SHOW_CONSIGNE, 'quiz_showConsigne', $quizShowConsigne);
-		$inpShowConsigne->setDescription(_AM_QUIZMAKER_QUIZ_SHOW_CONSIGNE_DESC);
-        $inpShowConsigne->addOption(0, _AM_QUIZMAKER_POSITION_NONE);
-        $inpShowConsigne->addOption(1, _AM_QUIZMAKER_POSITION_TL);
-        $inpShowConsigne->addOption(2, _AM_QUIZMAKER_POSITION_TR);
-        $inpShowConsigne->addOption(3, _AM_QUIZMAKER_POSITION_BR);
-        $inpShowConsigne->addOption(4, _AM_QUIZMAKER_POSITION_BL);
-		//$form->addXtrayElement($inpShowConsigne);
-		$form->addXtrayElement($inpShowConsigne);
+        // Form quiz_consigneBackground
+        $inpConsigneBackground = new \XoopsFormColorPicker(_AP_QUIZMAKER_BACKGROUND, "quiz_consigneBackground", $this->getVar('quiz_consigneBackground'));
+		$xtrayConsigne->addElement($inpConsigneBackground);
+
+
+/*
+		// Form Check Box quiz_consigneVisible             
+        $inpConsigneVisible = new \XoopsFormRadioYN(_AM_QUIZMAKER_QUIZ_CONSIGNE_VISIBLE , 'quiz_consigneVisible', $this->getVar('quiz_consigneVisible'));
+		$xtrayConsigne->addElement($inpConsigneVisible);
+*/        
+                        
+        $form->addXtrayElement($xtrayConsigne);
+        //------------------------------------------------------------
         
 		// Form Check Box quiz_showTimer
 		$quizShowTimer = $this->isNew() ? 1 : $this->getVar('quiz_showTimer');
@@ -467,7 +494,10 @@ class Quiz extends \XoopsObject
 		$ret['actif']             = $this->getVar('quiz_actif');
 		$ret['delai_cookie']      = $this->getVar('quiz_delai_cookie');
 		$ret['max_attempts']      = $this->getVar('quiz_max_attempts');
-		$ret['showConsigne']      = $this->getVar('quiz_showConsigne');
+		$ret['consigneMode']      = $this->getVar('quiz_consigneMode');
+ 		$ret['consigneBackground']= $this->getVar('quiz_consigneBackground');
+		$ret['consignePosition']  = $this->getVar('quiz_consignePosition');
+		//$ret['consigneVisible']   = $this->getVar('quiz_consigneVisible');
 		$ret['showTimer']         = $this->getVar('quiz_showTimer');
 		$ret['timerSize']         = $this->getVar('quiz_timerSize');
 
@@ -493,7 +523,7 @@ class Quiz extends \XoopsObject
     public function getFlags(&$ret){
         $flags = array();
         $flags['actif']             = quizFlagAscii($ret['actif'], "A");
-        $flags['showConsigne']      = quizFlagAscii($ret['showConsigne'], "?");
+        $flags['consigneMode']      = quizFlagAscii($ret['consigneMode'], "?");
         $flags['publishQuiz']       = quizFlagAscii($ret['publishQuiz'], "P");
         $flags['publishResults']    = quizFlagAscii($ret['publishResults'], "R");
         $flags['publishAnswers']    = quizFlagAscii($ret['publishAnswers'], "S");
@@ -573,16 +603,32 @@ class Quiz extends \XoopsObject
     
     $criteria = new \CriteriaCompo();
     $criteria->add( new \Criteria("quest_quiz_id",  $this->getVar('quiz_id'), "="));
-//     $criteria->add( new \Criteria("quest_plugin",  'pageBegin', "<>"));
-//     $criteria->add( new \Criteria("quest_plugin",  'pageEnd', "<>"));
-//     $criteria->add( new \Criteria("quest_plugin",  'pageGroup', "<>"));
-//     $criteria->add( new \Criteria("quest_plugin",  'pageInfo', "<>"));
-//     $criteria->add( new \Criteria("quest_plugin",  'pageReponse', "<>"));
     $criteria->add( new \Criteria("quest_isQuestion",  1, "="));
+    $criteria->add( new \Criteria("quest_visible",  1, "="));
+    $criteria->add( new \Criteria("quest_actif",  1, "="));
     $count = $questionsHandler->getCount($criteria);
+    
+    //petite controle pour le dev, verification du nombre de question active pour un quiz donné par exemple
+    /*
+    if($this->getVar('quiz_id') == 207){
+        $newArr = array();
+        $arr = $questionsHandler->getAllQuestions($criteria, false);
+        foreach($arr as $key=>$v){
+            $t = array();
+            $t['quest_id'] = $v->getVar("quest_id");
+            $t['quest_question'] = $v->getVar("quest_question");
+            $t['quest_plugin'] = $v->getVar("quest_plugin");
+            $t['quest_isQuestion'] = $v->getVar("quest_isQuestion");
+        
+            $newArr[] = $t;
+        }
+        echoArray($newArr);
+        exit;
+    }
+    */
     return $count;
     }
-    
+   
 /* ******************************
  * renvoie l'id parent pour l'idEnfant
  * *********************** */
@@ -628,6 +674,7 @@ class Quiz extends \XoopsObject
     foreach($imgToDelete as $key=>$file){
             $fullName = $imgPath . '/' . $file;  
             //echo "delete===>{$fullName}<br>";
+            chmod($fullName, 0777);
             unlink($fullName);
             $nbImgDeleted++;
     }

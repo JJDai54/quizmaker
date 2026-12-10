@@ -25,7 +25,7 @@ use XoopsModules\Quizmaker AS FQUIZMAKER;
 use XoopsModules\Quizmaker\Constants;
 
 require __DIR__ . '/header.php';
-$clPerms->checkAndRedirect('global_ac', QUIZMAKER_PERMIT_CATMAN,'QUIZMAKER_PERMIT_CATMAN', "index.php", QUIZMAKER_ADMIN_PERM);
+$clPerms->checkAndRedirect('global_ac', QUIZMAKER_PERMIT_CATEGORIES,'QUIZMAKER_PERMIT_CATEGORIES', "index.php", QUIZMAKER_ADMIN_PERM);
 
 // It recovered the value of argument op in URL$
 $op = Request::getCmd('op', 'list');
@@ -70,6 +70,8 @@ switch($op) {
 				$pagenav = new \XoopsPageNav($categoriesCount, $limit, $start, 'start', 'op=list&limit=' . $limit);
 				$GLOBALS['xoopsTpl']->assign('pagenav', $pagenav->renderNav(4));
 			}
+            $GLOBALS['xoopsTpl']->assign('topButton', $topButton);
+            
 		} else {
 			$GLOBALS['xoopsTpl']->assign('error', _AM_QUIZMAKER_THEREARENT_CATEGORIES);
 		}

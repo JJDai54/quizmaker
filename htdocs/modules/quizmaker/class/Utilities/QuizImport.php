@@ -236,7 +236,7 @@ echo "<hr>newQuizId : {$newQuizId}<hr>";
            'quiz_showBadAnswers','quiz_showReloadAnswers','quiz_minusOnShowGoodAnswers',
            'quiz_showResultPopup','quiz_showPlugin','quiz_showAllSolutions',
            'quiz_showScoreMinMax','quiz_showGoToSlide','quiz_timerStyle',
-           'quiz_set','quiz_max_flying');
+           'quiz_set','quiz_max_flying','quiz_showConsigneMode');
 
     //affectation du nouvel ID
     // stockage de l'ancien ID dans le champs flag pour permettre la mise à jour des enfants   

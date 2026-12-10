@@ -248,7 +248,7 @@ function setValue2Input(id, exp) {
  *   
  *********************************************/ 
 function quizmaker_scrollWin(offsetV = -100){
-var intervalID = setTimeout(quizmaker_scrollWin2, 80, offsetV);
+    var intervalID = setTimeout(quizmaker_scrollWin2, 80, offsetV);
 }
 /*********************************************
  *   

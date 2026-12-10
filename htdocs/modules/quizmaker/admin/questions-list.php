@@ -43,6 +43,7 @@ use XoopsModules\Quizmaker\Constants;
         
         $selectors = FQUIZMAKER\getQuestionsSelectorBO($catId, $quizSubject,$quizDifficulty,$quizId);        
   	    $GLOBALS['xoopsTpl']->assign('selectors', $selectors);
+  	    $GLOBALS['xoopsTpl']->assign('countQuiz', count($selectors['quiz']['arr']));
        // ----- /Listes de selection pour filtrage -----     
           
    	    $GLOBALS['xoopsTpl']->assign('cat_id', $catId);
@@ -50,7 +51,7 @@ use XoopsModules\Quizmaker\Constants;
    	    $GLOBALS['xoopsTpl']->assign('quest_id', $questId);
 
         //---------------------------------------------        
-        //Liste des types de question
+        //Liste des plugins
         $imgModelesHeight = 80;
         if (!$quest_plugin) $quest_plugin = 'checkboxSimple';
         $inpTypeQuest = new \XoopsFormSelect(_CO_QUIZMAKER_PLUGIN, 'quest_plugin', $quest_plugin);
@@ -185,12 +186,21 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
         
 		$GLOBALS['xoopsTpl']->assign('isAdmin', $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid()));
    
-        
+$shortLinkArr = array();  
+$questionNumber = 0; 
+$tplQuestion = '<a href="#question-%1$s" title="" alt=""><span style="color:%3$s;font-weight:bold;">%2$s</span></a>';
+$tplNumber = '<span style="color:red;font-weight:bold;">%1$s<span>';
+
 		// Table view questions
         //echo "<hr>nb question = {$questionsCount}<hr>";
+        
+        /* ********************************************* */
+        /* ***********  Liste des questions ************ */
+        /* ********************************************* */
 		if ($questionsCount > 0) {
 			foreach(array_keys($questionsAll) as $i) {
 				$Questions = $questionsAll[$i]->getValuesQuestions();
+                $slideId = $Questions['id'];
 //echoArray($Questions['optionsArr']);
                 $Questions['variant'] = (isset($Questions['optionsArr']['variant']) && $Questions['optionsArr']['variant'])  ? $Questions['optionsArr']['variant'] : $Questions['typeForm_lib']; //_AM_QUIZMAKER_QUESTION
         
@@ -200,27 +210,42 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
 $clPlugin = $questionsAll[$i]->getPlugin($Questions['plugin']);
 echo $clPlugin->pluginName . '<br>';
 if($clPlugin->pluginName == 'pageAnswer') echoArray($clPlugin->toString());
+                  $inpPoints = new \XoopsFormHidden("quest_list[{$Questions['quest_id']}][points]", $Questions['quest_points']);
 
 */                
-                if($Questions['isQuestion']){
-                  $inpPoints = new \XoopsFormNumber('', "quest_list[{$Questions['quest_id']}][points]", 4, 4, $Questions['quest_points']);
-                  $inpPoints->setMinMax(0, 20);
-                  $Questions['inpPoints'] = $inpPoints->render();
-                }else{
-                  $inpPoints = new \XoopsFormHidden("quest_list[{$Questions['quest_id']}][points]", $Questions['quest_points']);
-                  $Questions['inpPoints'] = $inpPoints->render();
+$clQuestPlugin = $pluginsHandler->getPlugin($Questions['plugin']);
+              
+                // ------------------------------------------------------------  
+                //valeur par defaut pour pour les champs input : points, weight, ...  
+                $inpPoints = new \XoopsFormNumber('', "quest_list[{$Questions['quest_id']}][points]", 4, 4, $Questions['quest_points']);
+                $inpPoints->setMinMax(0, 20);
+
+                $inpWeight = new \XoopsFormNumber(_AM_QUIZMAKER_WEIGHT, "quest_list[{$Questions['quest_id']}][weight]", 6, 6, $Questions['quest_weight']);
+                $inpWeight->setMinMax(0, 9999);
+                // ------------------------------------------------------------  
+
+                if($Questions['isQuestion'] && $Questions['actif'] && $Questions['visible']){
+                    $questionNumber++;
+                    $Questions['number'] = sprintf($tplNumber, $questionNumber);
+                    $shortLinkArr[] = sprintf($tplQuestion, $slideId, $questionNumber, 'red');
+                }else if($Questions['plugin'] == 'pageAnswer'){
+                    $inpPoints = new \XoopsFormHidden("quest_list[{$Questions['quest_id']}][points]", $Questions['quest_points']);
+                    $inpWeight = new \XoopsFormHidden("quest_list[{$Questions['quest_id']}][weight]", $Questions['quest_weight']);
+                    //$inpWeight->setExtra("style='visibility:hidden;'");
+                    $shortLinkArr[] = sprintf($tplQuestion, $slideId, $clQuestPlugin->initiale, 'green');
+                }else {
+                    $inpPoints = new \XoopsFormHidden("quest_list[{$Questions['quest_id']}][points]", $Questions['quest_points']);
+
+                    $Questions['number'] = '';
+                    $shortLinkArr[] = sprintf($tplQuestion, $slideId, $clQuestPlugin->initiale, 'blue');
                 }
                 
-                if( $Questions['typeForm'] == QUIZMAKER_TYPE_FORM_ANSWER){
-                 $inpWeight = new \XoopsFormNumber(_AM_QUIZMAKER_WEIGHT, "quest_list[{$Questions['quest_id']}][weight]", 6, 6, $Questions['quest_weight']);
-                 $inpWeight->setMinMax(0, 9999);
-                 $inpWeight->setExtra("style='visibility:hidden;'");
-                 $Questions['inpWeight'] = $inpWeight->render();
-               }else{
-                 $inpWeight = new \XoopsFormNumber(_AM_QUIZMAKER_WEIGHT, "quest_list[{$Questions['quest_id']}][weight]", 6, 6, $Questions['quest_weight']);
-                 $inpWeight->setMinMax(0, 9999);
-                 $Questions['inpWeight'] = $inpWeight->render();
-               }
+                //---------------------------------------
+
+                $Questions['inpPoints'] = $inpPoints->render();
+                $Questions['inpWeight'] = $inpWeight->render();
+                
+ //**************************************************               
                 
                 $inpTimer = new \XoopsFormNumber(_AM_QUIZMAKER_TIMER, "quest_list[{$Questions['quest_id']}][timer]", 6, 6, $Questions['quest_timer']);
                 $inpTimer->setMinMax(0, QUIZMAKER_TIMER_MAX);
@@ -231,15 +256,19 @@ if($clPlugin->pluginName == 'pageAnswer') echoArray($clPlugin->toString());
 */                
  
                 $inpStartTimer = new \XoopsFormNumber('', "quest_list[{$Questions['quest_id']}][startTimer]", 1, 1, $Questions['quest_start_timer']);
-                $inpStartTimer->setMinMax(0, 2);
+                $inpStartTimer->setMinMax(QUIZMAKER_FORCE_START_TIMER_OFF, QUIZMAKER_FORCE_START_TIMER_ON);
                 $bg = ['#CCFF00','#CCFFFF','#FFCCFF'][$Questions['quest_start_timer']];
-
 
                 $inpStartTimer->setExtra(FQUIZMAKER\getStyle($bg));
                 $Questions['inpStartTimer'] = $inpStartTimer->render();
 				$GLOBALS['xoopsTpl']->append('questions_list', $Questions);
 				unset($Questions);
 			}
+//echo implode(' | ', $shortLinkArr) . "<hr>";
+
+				$GLOBALS['xoopsTpl']->assign('shortlinks', implode("<span style='color:black;'> | </span>", $shortLinkArr));
+
+            $GLOBALS['xoopsTpl']->assign('topButton', $topButton);
 
 			// Display Navigation
 			if ($questionsCount > $limit) {

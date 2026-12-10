@@ -45,6 +45,7 @@ class Questions extends \XoopsObject
 		$this->initVar('quest_flag', XOBJ_DTYPE_INT);
 		$this->initVar('quest_quiz_id', XOBJ_DTYPE_INT);
 		$this->initVar('quest_plugin', XOBJ_DTYPE_TXTBOX);
+		$this->initVar('quest_plugin_alias', XOBJ_DTYPE_TXTBOX);
 		$this->initVar('quest_question', XOBJ_DTYPE_TXTBOX);
 		$this->initVar('quest_question_style', XOBJ_DTYPE_OTHER);
 		$this->initVar('quest_identifiant1', XOBJ_DTYPE_TXTBOX);
@@ -53,6 +54,9 @@ class Questions extends \XoopsObject
 		$this->initVar('quest_comment1', XOBJ_DTYPE_OTHER);
 		$this->initVar('quest_explanation', XOBJ_DTYPE_OTHER);
 		$this->initVar('quest_consigne', XOBJ_DTYPE_OTHER);
+		$this->initVar('quest_showConsigne', XOBJ_DTYPE_INT);
+		$this->initVar('quest_previewConsigne', XOBJ_DTYPE_INT);
+		$this->initVar('quest_consigneAutoOpen', XOBJ_DTYPE_INT);
 		$this->initVar('quest_learn_more', XOBJ_DTYPE_TXTBOX);
 		$this->initVar('quest_see_also', XOBJ_DTYPE_TXTBOX);
 		$this->initVar('quest_posComment1', XOBJ_DTYPE_INT);
@@ -143,7 +147,7 @@ class Questions extends \XoopsObject
         
         //===========================================================        
 		//$quizmakerHelper = \XoopsModules\Quizmaker\Helper::getInstance();
-        // recupe de la classe du type de question
+        // recupe de la classe du plugin
         $clPlugin = $this->getPlugin($pluginName);
 		$questionsHandler = $quizmakerHelper->getHandler('Questions'); // Questions Handler
         //=================================================
@@ -166,6 +170,7 @@ class Questions extends \XoopsObject
 $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
 
        //----------------------------------------------------------
+       //barre d'accès rapide aux différent chapitre de la question
         $shortcut = [_AM_QUIZMAKER_HEADER,
                      _AM_QUIZMAKER_PARAMETRES,
                      _AM_QUIZMAKER_PLUGIN_CONSIGNE,
@@ -208,6 +213,9 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
             $trayPlugin->addElement($inpPlugin);
         }		
         
+        $inpPluginInfo = new \xoopsFormHidden('quest_plugin_alias', $this->getVar('quest_plugin_alias'));
+        $trayPlugin->addElement($inpPluginInfo);
+        
         //----------------------------------------------------------
         $imgModelesHtml = new \XoopsFormLabel('', $clPlugin->getHtmlImgModeles());  
         //$imgModelesHtml->setExtra("class='highslide-gallery'");
@@ -220,7 +228,7 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
             $parentId = ($this->getVar('quest_parent_id') == 0) ? array_keys($tParent)[0] : $this->getVar('quest_parent_id');
             $inpParent = new \XoopsFormSelect( _AM_QUIZMAKER_GROUP, 'quest_parent_id', $parentId);
             $inpParent->addOptionArray($tParent);
-            $inpWeight = new \XoopsFormText( _AM_QUIZMAKER_WEIGHT, 'quest_weight', 20, 50,  $this->getVar('quest_weight'));
+            $inpWeight = new \XoopsFormText( _AM_QUIZMAKER_WEIGHT, 'quest_weight', 5, 5,  $this->getVar('quest_weight'));
 
         }elseif($clPlugin->pluginName == 'pageAnswer'){         
             $criteria = new \CriteriaCompo(new \Criteria('quest_isQuestion', 1));
@@ -228,17 +236,17 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
                  
             $inpParent = new \XoopsFormSelect( _AM_QUIZMAKER_QUESTION, 'quest_identifiant2', $this->getVar('quest_identifiant2'));
             $inpParent->addOptionArray($tParent);
-            $inpWeight = new \XoopsFormText( _AM_QUIZMAKER_WEIGHT, 'quest_weight', 20, 50,  $this->getVar('quest_weight'));
+            $inpWeight = new \XoopsFormText( _AM_QUIZMAKER_WEIGHT, 'quest_weight', 5, 5,  $this->getVar('quest_weight'));
             
         }elseif($clPlugin->pluginName == 'pageGroup'){
             $inpParent = new \XoopsFormHidden('quest_parent_id', 0);        
-            $inpWeight = new \XoopsFormText( _AM_QUIZMAKER_WEIGHT, 'quest_weight', 20, 50,  $this->getVar('quest_weight'));
+            $inpWeight = new \XoopsFormText( _AM_QUIZMAKER_WEIGHT, 'quest_weight', 5, 5,  $this->getVar('quest_weight'));
         }else{
-            //c'est la page de debut ou de fin on affiche pas le poids et pas de parent;
+            //c'est la page de debut ou de fin on affiche pas le poids et il n'y a pas de parent;
             $inpParent = new \XoopsFormHidden('quest_parent_id', 0);        
             $inpWeight = new \XoopsFormHidden('quest_weight', $this->getVar('quest_weight'));        
         }   
-        $inpParent->setExtra(FQUIZMAKER\getStyle(QUIZMAKER_BG_LIST_TYPEQUEST));
+        //$inpParent->setExtra(FQUIZMAKER\getStyle(QUIZMAKER_BG_LIST_TYPEQUEST));
         $form->addElement($inpParent);
 
 //test coches
@@ -303,7 +311,7 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
         $inpPosComment = new \XoopsFormRadio(_AM_QUIZMAKER_POS_COMMENT, 'quest_posComment1', $this->getVar('quest_posComment1'));
         $inpPosComment->addOptionArray(['0'=>_AM_QUIZMAKER_POS_COMMENT_0, '1'=>_AM_QUIZMAKER_POS_COMMENT_1 , '2'=>_AM_QUIZMAKER_POS_COMMENT_2, '3'=>_AM_QUIZMAKER_POS_COMMENT_3]);
         $inpPosComment->setDescription(_AM_QUIZMAKER_POS_COMMENT_DESC);
-        $form->addElement($inpPosComment);
+        $form->addXTrayElement($inpPosComment);
         
 		// Form Editor DhtmlTextArea quest_explanation
         $newOptions = array('height'=>'250px', 'width' => '600px');
@@ -324,6 +332,18 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
         $inpSeeAlso->setDescription(_AM_QUIZMAKER_QUESTIONS_SEE_ALSO_DESC);
 		$form->addXtrayElement($inpSeeAlso);
 
+        //-------------------------------------------------------
+        // Form quest_visible
+		$inpVisible = new \XoopsFormRadioYN(_AM_QUIZMAKER_VISIBLE, 'quest_visible', $this->getVar('quest_visible'));
+        $inpVisible->setDescription(_AM_QUIZMAKER_VISIBLE_DESC);
+        $form->addXTrayElement($inpVisible);
+        
+        // Form quest_actif
+		$inpActif = new \XoopsFormRadioYN(_AM_QUIZMAKER_ACTIF, 'quest_actif', $this->getVar('quest_actif'));
+        $inpActif->setDescription(_AM_QUIZMAKER_ACTIF_DESC);
+        $form->addXTrayElement($inpActif);
+        
+
 
         /* ***** Options uniquement pour les questions ***** */
         // Form quest_posComment1
@@ -340,13 +360,14 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
         $form->addElement($inpNumbering);
         
         //-------------------------------------------------------
-        $trayTimer = new \XoopsFormElementTray(_AM_QUIZMAKER_TIMER, '<br>');
+        $trayTimer = new \XoopsFormElementTray(_AM_QUIZMAKER_TIMER, '&nbsp;&nbsp;');
+        $trayTimer->setDescription(_AM_QUIZMAKER_TIMER_DESC);
         // Form Text Select questTimer
         $inpTimer = new \XoopsFormNumber('', 'quest_timer', 8, 8, $this->getVar('quest_timer'));
         $inpTimer->setMinMax(0, QUIZMAKER_TIMER_MAX, _AM_QUIZMAKER_UNIT_SECONDS);
         $inpTimer->setExtra(getStyle(QUIZMAKER_BG_LIST_TIMER));
-        $inpTimer->setDescription(_AM_QUIZMAKER_TIMER_DESC);
-        $form->addXTrayElement($inpTimer);
+        //$inpTimer->setDescription(_AM_QUIZMAKER_TIMER_DESC);
+        $trayTimer->addElement($inpTimer);
         
         // Form quest_start_timer
         /*
@@ -354,39 +375,46 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
         $inpStartTimer->setDescription(_AM_QUIZMAKER_START_TIMER_DESC);
         $form->addXTrayElement($inpStartTimer);
         */
-        
-        
-        $inpTimer = new \XoopsFormSelect(_AM_QUIZMAKER_START_TIMER , 'quest_start_timer', $this->getVar('quest_start_timer'));
-		$inpTimer->addOption(0, _AM_QUIZMAKER_START_TIMER_0);
-		$inpTimer->addOption(1, _AM_QUIZMAKER_START_TIMER_1);
-		$inpTimer->addOption(2, _AM_QUIZMAKER_START_TIMER_2);
-        $form->addXTrayElement($inpTimer);
 
+        $inpTimer = new \XoopsFormSelect('' , 'quest_start_timer', $this->getVar('quest_start_timer'));
+		$inpTimer->addOption(QUIZMAKER_FORCE_START_TIMER_DEFAULT, _AM_QUIZMAKER_START_TIMER_DEFAULT);
+		$inpTimer->addOption(QUIZMAKER_FORCE_START_TIMER_ON, _AM_QUIZMAKER_START_TIMER_ON);
+		$inpTimer->addOption(QUIZMAKER_FORCE_START_TIMER_OFF, _AM_QUIZMAKER_START_TIMER_OFF);
+        $trayTimer->addElement($inpTimer);
 
-        
+        $form->addXTrayElement($trayTimer);
         //-------------------------------------------------------
-        
-
+        $xtrayConsigne = new \XoopsFormElementTray(_AM_QUIZMAKER_QUESTIONS_CONSIGNE, '<br>');
+        $xtrayConsigne->setDescription(_AM_QUIZMAKER_QUESTIONS_PREVIEW_CONSIGNE_DESC);            
 		// Form Editor DhtmlTextArea quest_consigne
-        $inpConsigne  = $quizUtility->getEditor2(_AM_QUIZMAKER_QUESTIONS_CONSIGNE, 
+        $inpConsigne  = $quizUtility->getEditor2('', 
                                                  'quest_consigne', 
                                                  $this->getVar('quest_consigne', 'e'), 
                                                  _AM_QUIZMAKER_QUESTIONS_CONSIGNE_DESC, 
                                                  $newOptions, 
-                                                 $quizmakerHelper);        
-		$form->addElement($inpConsigne);
-		//$form->addElement($fileNameTray);
+                                                 $quizmakerHelper);     
         
-        // Form quest_visible
-		$inpVisible = new \XoopsFormRadioYN(_AM_QUIZMAKER_VISIBLE, 'quest_visible', $this->getVar('quest_visible'));
-        $inpVisible->setDescription(_AM_QUIZMAKER_VISIBLE_DESC);
-        $form->addElement($inpVisible);
+        // Form quest_showConsigne
+        $showConsigne = ($this->getVar('quest_showConsigne')) ? $this->getVar('quest_showConsigne') : 0;
+        $inpShowConsigne = new \XoopsFormRadioYN(_AM_QUIZMAKER_QUESTIONS_SHOW_CONSIGNE,'quest_showConsigne', $showConsigne);    
         
-        // Form quest_actif
-		$inpActif = new \XoopsFormRadioYN(_AM_QUIZMAKER_ACTIF, 'quest_actif', $this->getVar('quest_actif'));
-        $inpActif->setDescription(_AM_QUIZMAKER_ACTIF_DESC);
-        $form->addElement($inpActif);
+        // Form quest_consigneAutoOpen
+        $inpConsigneAutoOpen = new \XoopsFormRadioYN(_AM_QUIZMAKER_QUESTIONS_CONSIGNE_AUTO_OPEN,'quest_consigneAutoOpen', $this->getVar('quest_consigneAutoOpen'));    
         
+        // Form quest_previewConsigne
+        $inpPreviewConsigne = new \XoopsFormNumber(_AM_QUIZMAKER_QUESTIONS_PREVIEW_CONSIGNE, 'quest_previewConsigne', 5, 5, $this->getVar('quest_previewConsigne'));
+        $inpPreviewConsigne->setMinMax(0, 30, _AM_QUIZMAKER_UNIT_SECONDS);
+        $inpPreviewConsigne->setExtra(FQUIZMAKER\getStyle(QUIZMAKER_BG_LIST_POINTS));            
+        //$inpPreviewConsigne->setDescription(_AM_QUIZMAKER_QUESTIONS_PREVIEW_CONSIGNE_DESC);            
+        
+                                                
+		$xtrayConsigne->addElement($inpConsigne);
+		$xtrayConsigne->addElement($inpShowConsigne);
+		$xtrayConsigne->addElement($inpConsigneAutoOpen);
+		$xtrayConsigne->addElement($inpPreviewConsigne);
+		$form->addXTrayElement($xtrayConsigne);
+        
+
         // ===================================================================
         // cette partie insert l'aide, les options et les poropositions propres au type de question, mais pas que (image)
         // ===================================================================
@@ -395,7 +423,7 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
           //ajout de l'aide pour ce slide
         $form->insertShorcuts(_AM_QUIZMAKER_PLUGIN_CONSIGNE, null, 'magenta');        
           
-          $form->addElement($clPlugin->getSlideHelper($quizmakerHelper->getConfig('display_plugin_help')));
+        $form->addXTrayElement($clPlugin->getSlideHelper($quizmakerHelper->getConfig('display_plugin_help')));
 
 
         //====================================================================
@@ -436,7 +464,7 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
         }else{
             $inpShuffleAnswers = new \XoopsFormHidden(_AM_QUIZMAKER_SHUFFLE_ANSWERS, 0);
         }
-        $form->addElement($inpShuffleAnswers);
+        $form->addXTrayElement($inpShuffleAnswers);
           //--------------------------------------------------------------  
         if ($clPlugin){
             $options =  html_entity_decode($this->getVar('quest_options'));
@@ -451,7 +479,7 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
                 $inputZoom->addOption(0, _AM_QUIZMAKER_ZOOM_NONE);            
                 $inputZoom->addOption(1, _AM_QUIZMAKER_ZOOM_MANUEL);            
                 $inputZoom->addOption(2, _AM_QUIZMAKER_ZOOM_AUTO);            
-                $form->addElement($inputZoom);     
+                $form->addXTrayElement($inputZoom);     
             }
             //--------------------------------------------
             // Image
@@ -486,11 +514,13 @@ $xoTheme->addScript(QUIZMAKER_URL_MODULE . '/assets/js/admin.js');
                   $inpJson = new \XoopsFormJson('', $name, $style);  
                   $inpJson->setStyle('background', '#FFCCFF');                
 //                   $inpJson->setTextBoxVisible(true);        
-//                   $inpJson->setPreviewVisible(true);        
-                  if ($clPlugin->isQuestion){
-                    $inpJson->addOption('lettrine', 0, 'hidden');
+//                   $inpJson->setPreviewVisible(true);       
+                  
+                  //a virer in fine, letrine a ete remplacé par le choix de la disposition   
+                  if ($clPlugin->isQuestion || true){
+                    $inpJson->addOption('lettrine', 1, 'hidden');
                   }else{
-                    $inpJson->addOption('lettrine', 0, 'radio', ['caption'=> 'Lettrine', 'options'=>'non=0,Oui=1']);
+                    $inpJson->addOption('lettrine', 1, 'radio', ['caption'=> 'Lettrine', 'options'=>'non=0,Oui=1']);
                   }
                   $inpJson->addOption('height', 125, 'number', ['caption' => 'Hauteur', 'min'=>25,'max'=>400, 'size'=>5, 'unit'=>'px']);
                   $inpJson->addOption('borderRound', 12, 'number', ['caption'=> 'Arrondi', 'min'=>0,'max'=>150, 'size'=>5, 'unit'=>'px']);
@@ -670,7 +700,7 @@ function TrayMergeFormWithDesc($caption, $form, $desc='', $sep="<br>"){
 	{
         global $quizUtility;
         $clPlugin = $this->getPlugin($pluginName);
-        
+
 		$quizmakerHelper  = \XoopsModules\Quizmaker\Helper::getInstance();
 		$utility = new \XoopsModules\Quizmaker\Utility();
 		$ret = $this->getValues($keys, $format, $maxDepth);
@@ -679,6 +709,7 @@ function TrayMergeFormWithDesc($caption, $form, $desc='', $sep="<br>"){
 		$ret['reference_id']   = $this->getVar('quest_reference_id');
 		$ret['quiz_id']        = $this->getVar('quest_quiz_id');
 		$ret['plugin']         = $pluginName; //$this->getVar('quest_plugin');
+		$ret['plugin_alias']   = $this->getVar('quest_plugin_alias');
 		$ret['question']       = $this->getVar('quest_question');
  		$ret['question_style'] = $this->getVar('quest_question_style');
 		$ret['identifiant1']   = $this->getVar('quest_identifiant1');
@@ -692,32 +723,35 @@ function TrayMergeFormWithDesc($caption, $form, $desc='', $sep="<br>"){
         if(!$ret['options']) $ret['options'] = json_encode($clPlugin->optionsDefaults);
 		$ret['optionsArr']     = json_decode(html_entity_decode($ret['options']),true);
       
-		$ret['comment1']       = $this->getVar('quest_comment1', 'e');
-		$ret['pos_comment1']   = $this->getVar('quest_posComment1');
-		$ret['comment1_short'] = $utility::truncateHtml($ret['comment1'], $editorMaxchar);
- 		$ret['explanation']    = $this->getVar('quest_explanation', 'e');
+		$ret['comment1']          = $this->getVar('quest_comment1', 'e');
+		$ret['pos_comment1']      = $this->getVar('quest_posComment1');
+		$ret['comment1_short']    = $utility::truncateHtml($ret['comment1'], $editorMaxchar);
+ 		$ret['explanation']       = $this->getVar('quest_explanation', 'e');
  		$ret['explanation_short'] = $utility::truncateHtml($ret['explanation'], $editorMaxchar);
- 		$ret['consigne']       = $this->getVar('quest_consigne', 'e');
- 		$ret['learn_more']     = $this->getVar('quest_learn_more', 'e');
- 		$ret['see_also']       = $this->getVar('quest_see_also', 'e');
- 		$ret['image']          = $this->getVar('quest_image', 'e');
- 		$ret['height']         = $this->getVar('quest_height');
- 		$ret['shadow']         = $this->getVar('quest_shadow');
- 		$ret['image_style']    = $this->getVar('quest_image_style');
- 		$ret['zoom']           = $this->getVar('quest_zoom');
- 		$ret['background']     = $this->getVar('quest_background', 'e');
-		$ret['points']         = $this->getVar('quest_points');
-		$ret['numbering']      = $this->getVar('quest_numbering');
-		$ret['shuffleAnswers'] = $this->getVar('quest_shuffleAnswers');
-		$ret['creation']       = \JANUS\getDateSql2Str($this->getVar('quest_creation'));
-		$ret['update']         = \JANUS\getDateSql2Str($this->getVar('quest_update'));
+ 		$ret['consigne']          = $this->getVar('quest_consigne', 'e');
+ 		$ret['showConsigne']      = $this->getVar('quest_showConsigne');
+ 		$ret['previewConsigne']   = $this->getVar('quest_previewConsigne');
+ 		$ret['consigneAutoOpen']  = $this->getVar('quest_consigneAutoOpen');
+ 		$ret['learn_more']        = $this->getVar('quest_learn_more', 'e');
+ 		$ret['see_also']          = $this->getVar('quest_see_also', 'e');
+ 		$ret['image']             = $this->getVar('quest_image', 'e');
+ 		$ret['height']            = $this->getVar('quest_height');
+ 		$ret['shadow']            = $this->getVar('quest_shadow');
+ 		$ret['image_style']       = $this->getVar('quest_image_style');
+ 		$ret['zoom']              = $this->getVar('quest_zoom');
+ 		$ret['background']        = $this->getVar('quest_background', 'e');
+		$ret['points']            = $this->getVar('quest_points');
+		$ret['numbering']         = $this->getVar('quest_numbering');
+		$ret['shuffleAnswers']    = $this->getVar('quest_shuffleAnswers');
+		$ret['creation']          = \JANUS\getDateSql2Str($this->getVar('quest_creation'));
+		$ret['update']            = \JANUS\getDateSql2Str($this->getVar('quest_update'));
         
-		$ret['weight']         = $this->getVar('quest_weight');
-		$ret['timer']          = $this->getVar('quest_timer');
-		$ret['start_timer']    = $this->getVar('quest_start_timer');
-		$ret['visible']        = $this->getVar('quest_visible');
-		$ret['actif']          = $this->getVar('quest_actif');
-		$ret['flags']          = $this->getFlags($ret);
+		$ret['weight']            = $this->getVar('quest_weight');
+		$ret['timer']             = $this->getVar('quest_timer');
+		$ret['start_timer']       = $this->getVar('quest_start_timer');
+		$ret['visible']           = $this->getVar('quest_visible');
+		$ret['actif']             = $this->getVar('quest_actif');
+		$ret['flags']             = $this->getFlags($ret);
         
 		//$ret['isQuestion']        = $clPlugin->isQuestion;
         if($clPlugin){

@@ -42,7 +42,7 @@ class Plugin_pageGroup extends XoopsModules\Quizmaker\Plugins
         parent::__construct("pageGroup", 0, "page");
         $this->setVersion('1.2', '2025-04-20', 'JJDai (jjd@orange.fr)');
 
-        $this->optionsDefaults = [];
+        $this->optionsDefaults = ['disposition'    => 'disposition-01'];
         $this->hasImageMain = true;
 
     }
@@ -70,7 +70,12 @@ class Plugin_pageGroup extends XoopsModules\Quizmaker\Plugins
       $trayOptions = $this->getNewXFTableOptions($caption);  
       //--------------------------------------------------------------------           
 
-      $trayOptions ->addElementOption(new XoopsFormLabel('', _AM_QUIZMAKER_NO_OPTIONS));     
+      //--------------------------------------------------------------------   
+      //$trayOptions ->addElementOption(new XoopsFormLabel('', _AM_QUIZMAKER_NO_OPTIONS));     
+      //-----------------------------------------------------
+      
+      // disposition 
+      include (QUIZMAKER_PATH_PLUGINS_INCLUDE . "/options_disposition.php");
      
       //--------------------------------------------------------------------           
       

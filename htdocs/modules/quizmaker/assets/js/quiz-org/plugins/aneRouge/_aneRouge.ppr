@@ -1,0 +1,59 @@
+[Config]
+Compilator.SaveAll=0
+Compilator.Capture=0
+Compilator.CompileOnBackground=0
+Compilator.ProgSaveAll=0
+Compilator.ProgRunSelection=0
+Compilator.LogType=0
+Compilator.LogEncoding=0
+DefaultDir=D:\_JJD-WorkSpace-D\Wamp-Serveur\Sites\xoops-2511c-fr\htdocs\modules\quizmaker\assets\js\quiz-org\plugins\aneRouge
+DefaultCP=0
+LogtoEnd=1
+DontOpen=0
+AbsolutePath=0
+FileFormat=0
+ProjectFilesOnly=0
+HTServer=localhost
+Extensions=*.*
+[Project tree]
+_aneRouge
+	+aneRouge
+		-images
+			images\index.html
+		-ressources
+		_aneRouge.ppr
+		aneRouge.css
+		aneRouge.js
+		AneRouge-class.js
+		AneRouge-game.lnk
+		AneRouge-pieces.js
+		index.html
+		singe.png
+[Open project files]
+0=AneRouge-class.js
+1=aneRouge.css
+2=aneRouge.js
+3=..\..\..\..\..\..\..\..\..\xoops-2511b-fr\htdocs\_jjd\jeuDeLAneRouge\AneRouge-game\index.html
+4=..\..\..\..\..\..\..\..\..\xoops-2511b-fr\htdocs\_jjd\jeuDeLAneRouge\AneRouge-game\js\AneRouge-class-2026-10-10-b.js
+5=AneRouge-pieces.js
+[Selected Project Files]
+Main=
+Selected=aneRouge.js
+[AneRouge-class.js]
+TopLine=252
+Caret=18,171
+[aneRouge.css]
+TopLine=7
+Caret=38,52
+[aneRouge.js]
+TopLine=109
+Caret=3,137
+[..\..\..\..\..\..\..\..\..\xoops-2511b-fr\htdocs\_jjd\jeuDeLAneRouge\AneRouge-game\index.html]
+TopLine=108
+Caret=32,152
+[..\..\..\..\..\..\..\..\..\xoops-2511b-fr\htdocs\_jjd\jeuDeLAneRouge\AneRouge-game\js\AneRouge-class-2026-10-10-b.js]
+TopLine=1103
+Caret=1,1157
+[AneRouge-pieces.js]
+TopLine=1
+Caret=1,14

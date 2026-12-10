@@ -47,7 +47,7 @@ define('_MA_QUIZMAKER_INVALID_PARAM', "Paramètre invalide");
 define('_MA_QUIZMAKER_LEARN_MORE', "Pour en savoir plus");
 define('_MA_QUIZMAKER_NAME', "Nom");
 define('_MA_QUIZMAKER_NO_RESULTS', "Il n'y a pas encore de résultats pour ce quiz");
-define('_MA_QUIZMAKER_NO_SCORE', "Pas encore de scores");
+define('_MA_QUIZMAKER_NO_SCORE', "Les scores ne sont pas publiés");
 define('_MA_QUIZMAKER_NOTE', "Note");
 define('_MA_QUIZMAKER_OF_TOTAL', "Au total");
 define('_MA_QUIZMAKER_PARTICIPATION', "Participation");

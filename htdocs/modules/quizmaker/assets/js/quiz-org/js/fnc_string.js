@@ -364,6 +364,17 @@ function setAllSepByNewSep(exp, newSep = "|") {
                    .replaceAll('/',newSep);
 }
 
+/**
+ * 
+ */
+function entityEncode(str) {
+    return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
 
 /**
  * 
@@ -419,9 +430,6 @@ utilisé après un setTimeout pour permettre le rafraichissement du slide suite 
 @exp string : : message a afficher
 @questId int : numero de la question qui a généré le message
 @replaceDblSlash bool : remplace '//' par des retours à la ligne
-**************************************** */
-/* *************************************
-
 **************************************** */
 function show_message(exp, slideNumber = 0, replaceDblSlash = true){
 //alert(`show_message : slideNumber = ${slideNumber}`)

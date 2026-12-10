@@ -113,6 +113,24 @@ class QuestionsHandler extends \XoopsPersistableObjectHandler
 		return parent::getAll($crAllQuestions);
 	}
 
+	public function getFirstQuestion($quizId, $fld, $value){
+		$crQuestions = new \CriteriaCompo();
+        $crQuestions->add(new \Criteria('quest_quiz_id', $quizId, '='));
+        $crQuestions->add(new \Criteria($fld, $value, '='));
+		$crQuestions->setSort('quest_id' );
+		$crQuestions->setOrder('ASC' );
+
+		//$crAllQuestions = $this->getQuestionsCriteria($crQuestions);
+		$rst = parent::getAll($crQuestions, null, false);
+        if(is_array($rst)){
+            $question = array_shift($rst);
+            return $question;
+        }else{
+            return null;
+        }
+    }
+
+/*
 	public function getAllQuestionsArr($crAllQuestions = null, $fields = null)
 	{
 		if(!$crAllQuestions) $crAllQuestions = new \CriteriaCompo();
@@ -125,6 +143,7 @@ class QuestionsHandler extends \XoopsPersistableObjectHandler
         }
 		return $ret;
 	}
+*/
 
 	/**
 	 * Get Criteria Questions
@@ -591,11 +610,22 @@ public function getParents($quizId, $plugin = 'pageGroup', $addNone = true){
 *
 * ******************************* */
 public function getStatistics($quizId = 0){
-
+global $xoopsDB;
+//     $sql = "SELECT quest_quiz_id AS quizId, count(quest_quiz_id) as countQuestions"
+//          . " FROM ". $this->table . " WHERE quest_isQuestion = 1 GROUP BY quest_quiz_id";
+   
+    $tblQuestion = $this->table; 
+    $tblQuiz = $xoopsDB->prefix('quizmaker_quiz');     
+    //il faut filtrer quiz_publishResults == 0 pour ne pas afficher les résultat des ces quiz
     $sql = "SELECT quest_quiz_id AS quizId, count(quest_quiz_id) as countQuestions"
-         . " FROM ". $this->table . " WHERE quest_isQuestion = 1 GROUP BY quest_quiz_id";
-    if ($quizId > 0)
-        $sql .= " WHERE quest_quiz_id = {$quizId}";
+         . " FROM {$tblQuestion}, {$tblQuiz}"
+         . " WHERE quest_isQuestion = 1"
+         . " AND {$tblQuestion}.quest_quiz_id = {$tblQuiz}.quiz_id"
+         . " AND {$tblQuiz}.quiz_publishResults <> 0";
+         
+    if ($quizId > 0) $sql .= " WHERE quest_quiz_id = {$quizId}";
+    $sql .= " GROUP BY quest_quiz_id";       
+        
     $rst = $this->db->query($sql);
     $stat = array ();
     while (false !== ($row = $this->db->fetchArray($rst))) {
@@ -606,7 +636,6 @@ public function getStatistics($quizId = 0){
 }
 /* ********************************
 *
-* ******************************* */
 public function getPluginOf($quizId){
     $sql = "SELECT DISTINCT quest_plugin"
          . " FROM ". $this->table 
@@ -622,6 +651,7 @@ public function getPluginOf($quizId){
     }
     return $pluginName;
 }
+* ******************************* */
 
 /* ********************************
 *

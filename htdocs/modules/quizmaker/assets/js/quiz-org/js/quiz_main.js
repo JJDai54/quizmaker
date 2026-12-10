@@ -32,8 +32,8 @@ const quiz_config = {
     email : "jjdelalandre@orange.fr",
     //urlImgRoot :   `${quiz.urlMain}/images`,
     //urlImgRoot :   `${quiz.urlMain}/__images__`,
-    urlImgRoot :   `${quiz.url}/__images__`,
-        
+    urlAssets :   `${quiz.urlMain}/plugins`,
+    urlImgRoot :   `${quiz.url}/__images__`,        
     //urlQuiz :   (quiz_execution == 1) ? `${quiz.url}/${quiz.folderJS}` : ``,
     //urlQuizSound :   (quiz_execution == 1) ? `${quiz.url}/${quiz.folderJS}/sounds` : `sounds`,
     urlQuizImg :   (quiz_execution == 1) ? `${quiz.url}/${quiz.folderJS}/images` : `images`,
@@ -47,9 +47,12 @@ const quiz_config = {
     dad_move_img  :  2, // deplace l'image et changement de div contenair
     dad_flip_div  :  3, //echange des deux div
     suffixCoche : '-coche',
-    screenMode : 0
+    screenMode : 0,
+    statTimerDefault : 0,
+    statTimerOn : 1,
+    statTimerOff : -1
 };
-
+//alert(`path : ${quiz_config.urlAssets}`)
 //alert (`quiz_execution = ${quiz_execution} \n urlImgRoot=${quiz_config.urlImgRoot} \n urlQuizImg = ${quiz_config.urlQuizImg} \n folderJS = ${quiz.folderJS}`);
 var aze = 'quizmaker';
 
@@ -115,7 +118,7 @@ if(!quiz.showRightClickMenu){
 }
 
 var quizard = [];
-
+var globalCurrentSlideNumber = 0;
 // ----------------------------------------------------------
 // ------------------- the Quiz ----------------------------
 // ----------------------------------------------------------
@@ -152,6 +155,7 @@ var content = `
       background="#FFCC99" 
       color="blue">          
       </chronos-component>
+      ${getHtmlDialog()}
       ${getHtmlHeader()}${getHtmlAvertissement()}
       <div id='quiz_div_body'>
         ${getHtmlPopup()}
@@ -232,16 +236,83 @@ function getHtmlFooter(){
 function getHtmlMessage(){
     var libBegin = (quiz.libBegin) ? quiz.libBegin : quiz_messages.btnStartQuiz;
     var libEnd   = (quiz.libEnd)   ? quiz.libEnd   : quiz_messages.btnSubmit;
+let styleExtra1 = 'font-size:1.8em;visibility: none; display: inline-block;z-index:9999;';
+let styleExtra2 = 'font-size:1.8em;visibility: hidden; display: inline-block;z-index:9999;';
 
     return `<div id="quiz_div_message" name="quiz_div_message" class="${quiz_css.message}">${quiz_messages.messages}</div>
             <div id="quiz_div_start" name="quiz_div_start" class="${quiz_css.message}">
             <center><br>
-            <button id="quiz_btn_startQuiz"     name="quiz_btn_startQuiz"     class="${quiz_css.buttons}" style="font-size:1.8em;visibility: visible; display: inline-block;z-index:9999;">${libBegin}</button>
-            <button id="quiz_btn_submitAnswers" name="quiz_btn_submitAnswers" class="${quiz_css.buttons}" style="font-size:1.8em;visibility: visible; display: inline-block;z-index:9999;">${libEnd}</button>
+            <button id="quiz_btn_startQuiz"     name="quiz_btn_startQuiz"     class="${quiz_css.buttons}" style="${styleExtra1}">${libBegin}</button>
+            <button id="quiz_btn_submitAnswers" name="quiz_btn_submitAnswers" class="${quiz_css.buttons}" style="${styleExtra1}">${libEnd}</button>
+            <button id="quiz_btn_goto_slide_page_begin"  name="quiz_btn_goto_slide_page_begin" class="${quiz_css.buttons}" style="${styleExtra2}">${quiz_messages.btnGotoSlide}</button>
 
             </center>
             </div>`
 }
+/**************************************************************************
+ *   
+ * ************************************************************************/
+function getHtmlButtons(){                       //   style='background:blue;'
+    var horloge = '';
+    if(quiz.showHorloge){
+        horloge = `<button id="quiz_div_horloge" class="${quiz_css.horloge}">00:00</button>`;
+    }
+
+  return  `<div id="quiz_div_buttons" name="quiz_div_buttons">
+            ${horloge}
+            <button id="quiz_btn_previousSlide"      class="${quiz_css.buttons}">${quiz_messages.btnPrevious}</button>
+            <button id="quiz_btn_nextSlide"          class="${quiz_css.buttons}">${quiz_messages.btnNext}</button>
+            <button id="quiz_btn_reload_answers"     class="${quiz_css.buttons}">${quiz_messages.btnReload}</button>
+            <button id="quiz_btn_show_good_answers"  class="${quiz_css.buttons}">${quiz_messages.btnAntiseche}</button>
+            <button id="quiz_btn_show_bad_answers"   class="${quiz_css.buttons}" style="transform: rotate(0.5turn);">${quiz_messages.btnAntiseche}</button>
+            <button id="quiz_btn_show_tricheur"      class="${quiz_css.buttons}">${quiz_messages.btnTricheur}</button>
+            <button id="quiz_btn_goto_slide"         class="${quiz_css.buttons}">${quiz_messages.btnGotoSlide}</button>
+            <button id="quiz_btn_goto_plugin_begin"  class="${quiz_css.buttons}">${quiz_messages.btnGotoSlideBegin}</button>
+            <button id="quiz_btn_mode_normal"   class="${quiz_css.buttons}">${quiz_messages.btnShowModeNormal}</button>
+            <input  type="hidden" id="quiz_goto_slide" value="">
+            </div>${getHtmlConsignesButtons()}`;
+
+}
+
+/**************************************************************************
+ *   
+ * ************************************************************************/
+function getHtmlDialog(){
+    let html = `
+<dialog id="customPrompt" style="width:350px;">
+  <form method="dialog">
+    <p id="promptMessage">Entrez votre texte :</p>
+    <input type="text" id="promptInput" autocomplete="off">
+    
+    <div style="margin-top: 15px;">
+      <button type="button" id="cancelBtn" value="xxx">Annuler</button>
+      <button type="submit" value="gotoQuestion" id="confirmBtnGotoQuestion" style="background:#66CC00;">Question</button>
+      <button type="submit" value="gotoSlide" id="confirmBtnGotoSlide" style="background:#00CCFF;">Slide</button>
+    </div>
+  </form>
+</dialog>`;
+    
+    return html;
+}
+
+/*
+function getHtmlDialog(){
+    let html = 
+`<dialog id="customPrompt">
+  <form method="dialog">
+    <p id="promptMessage">Entrez votre texte :</p>
+    <input type="text" id="promptInput">
+    <div style="margin-top: 15px;">
+      <button value="cancel">Annuler</button>
+      <button type="submit" value="confirm" id="confirmBtn">Valider</button>
+    </div>
+  </form>
+</dialog>`;
+    
+    return html;
+}
+
+*/
 /**************************************************************************
  *   
  * ************************************************************************/
@@ -284,30 +355,6 @@ function getHtmlLog(){
              </span></div>`;
 
 }
-/**************************************************************************
- *   
- * ************************************************************************/
-function getHtmlButtons(){                       //   style='background:blue;'
-    var horloge = '';
-    if(quiz.showHorloge){
-        horloge = `<button id="quiz_div_horloge" class="${quiz_css.horloge}">00:00</button>`;
-    }
-
-  return  `<div id="quiz_div_buttons" name="quiz_div_buttons">
-            ${horloge}
-            <button id="quiz_btn_previousSlide"      class="${quiz_css.buttons}">${quiz_messages.btnPrevious}</button>
-            <button id="quiz_btn_nextSlide"          class="${quiz_css.buttons}">${quiz_messages.btnNext}</button>
-            <button id="quiz_btn_reload_answers"     class="${quiz_css.buttons}">${quiz_messages.btnReload}</button>
-            <button id="quiz_btn_show_good_answers"  class="${quiz_css.buttons}">${quiz_messages.btnAntiseche}</button>
-            <button id="quiz_btn_show_bad_answers"   class="${quiz_css.buttons}" style="transform: rotate(0.5turn);">${quiz_messages.btnAntiseche}</button>
-            <button id="quiz_btn_show_tricheur"      class="${quiz_css.buttons}">${quiz_messages.btnTricheur}</button>
-            <button id="quiz_btn_goto_slide"         class="${quiz_css.buttons}">${quiz_messages.btnGotoSlide}</button>
-            <button id="quiz_btn_goto_plugin_begin"  class="${quiz_css.buttons}">${quiz_messages.btnGotoSlideBegin}</button>
-            <button id="quiz_btn_mode_normal"   class="${quiz_css.buttons}">${quiz_messages.btnShowModeNormal}</button>
-            <input  type="hidden" id="quiz_goto_slide" value="">
-            </div>${getHtmlConsignesButtons()}`;
-
-}
 //---------------------------------------------------
 function getHtmlAvertissement(){
 
@@ -324,32 +371,65 @@ function getHtmlAvertissement(){
  * ************************************************************************/
 function getHtmlConsignesButtons(){
  // voir la classe quiz_infobulle
-var consigneWidth  = 300;   // voir la classe quiz_infobulle
-var consigneHeight = 150;  // voir la classe quiz_infobulle
-var imgHeight = 48;
-var offset1 = 16;
-var offset2 = offset1*2;
-var consigneTop = imgHeight-offset1;
+let consigneWidth  = 300;   // voir la classe quiz_infobulle
+let consigneHeight = 150;  // voir la classe quiz_infobulle
+let imgHeight = 48;
+let offset1 = 16;
+let offset2 = offset1*2;
+let consigneTop = imgHeight-offset1;
+let btnPosition = ''; 
+let ConsignePosition = '';
+let classConsigne = '';
+let btnConsigne = '';
 
-    switch(quiz.showConsigne){  
-    case 0: return '';        
-    case 2:  var btnPosition = "top:+5px;right:5px;";     var ConsignePosition = `top:+${offset2}px;left:-${consigneWidth+offset1}px;`;  break;   // Top/Right
-    case 3:  var btnPosition = "bottom:+5px;right:5px;";  var ConsignePosition = `top:-${consigneHeight}px;left:-${consigneWidth+offset1}px;`;  break;    // Bottom/Right
-    case 4:  var btnPosition = "bottom:+5px;left:5px;";   var ConsignePosition = `top:-${consigneHeight}px;left:${offset2}px;`;  break;    // Bottom/Left
-    default: var btnPosition = "top:+5px;left:5px;";      var ConsignePosition = `top:+${consigneTop}px;left:${offset2}px;`;  break;    // Top/Left
+        //le bouton d'aide reste masqué et sera affiché à la demande selon le slide et si showPreview est > 0
+        let displayConsigne = (quiz.consigneVisible == 1) ? '' : 'display:none;';
+ 
+//    alert(`getHtmlConsignesButtons : \n quiz.consigneMode = ${quiz.consigneMode} \n quiz.consignePosition = ${quiz.consignePosition} \n quiz.consigneVisible = ${quiz.consigneVisible}`);
+    
+    switch(quiz.consignePosition){  
+    case 2:  btnPosition = "top:+5px;right:5px;";     ConsignePosition = `top:+${offset2}px;left:-${consigneWidth+offset1}px;`;  break;   // Top/Right
+    case 3:  btnPosition = "bottom:+5px;right:5px;";  ConsignePosition = `top:-${consigneHeight}px;left:-${consigneWidth+offset1}px;`;  break;    // Bottom/Right
+    case 4:  btnPosition = "bottom:+5px;left:5px;";   ConsignePosition = `top:-${consigneHeight}px;left:${offset2}px;`;  break;    // Bottom/Left
+    
+    case 1:    
+    default: btnPosition = "top:+5px;left:5px;";      ConsignePosition = `top:+${consigneTop}px;left:${offset2}px;`;  break;    // Top/Left
     }                                                                                                                //
-    ConsignePosition+=`opacity:100%;`;
-  return  `<div id='quiz_btn_consigne' name='quiz_btn_showConsigne' class='quiz_infobulle' style='position:absolute;${btnPosition};opacity:100%;z-index:9000;' >
-          <img src="${quiz_config.urlCommonImg}/Help.png" alt="" title="" style="max-height:48px;opacity:100%;"/>    
-          <div id="quiz_div_consigne" class="custom" width350="" style="${ConsignePosition};opacity:100%;">
-            <span id='quiz_consignes' name='quiz_consignes' >
-              Texte des consignes<br>
-              Texte des consignes
-            </span>
-          </div>    
-          </div> `;
+    ConsignePosition += `opacity:100%;`;
+ 
+ 
+    switch(quiz.consigneMode){
+        //affichage d'une infobulle avec un textarea pour afficher la consigne
+        case 1:
+            btnConsigne =  `<div id='quiz_btn_show_consigne' name='quiz_btn_show_consigne' class='quiz_infobulle' style='${displayConsigne}position:absolute;${btnPosition};z-index:9000;' >
+                    <img src="${quiz_config.urlCommonImg}/Help.png" alt="" title="" style="max-height:48px;opacity:100%;"/>    
+                    <div id="quiz_div_consigne" class="custom" width350="" style="${ConsignePosition};">
+                      <span id='quiz_consignes' name='quiz_consignes' >
+                        Texte des consignes<br>
+                        Texte des consignes
+                      </span>
+                    </div>    
+                    </div> `;
+            break;
+        
+        //le bouton d'aide reste masqué et sera affiché à la demande selon le slide et si showPreview est > 0    
+        default:    
+        case 2:
+            //let ConsigneOnClick = `onClick="alert('affichage d une boite de dialogue pour la consigne');"`;
+            let ConsigneOnClick = `onClick="consigneModeModal();"`;
+
+            btnConsigne = `<div id='quiz_btn_show_consigne' name='quiz_btn_show_consigne' class='' style='${displayConsigne}position:absolute;${btnPosition};z-index:9000;' ${ConsigneOnClick}>
+                    <img src="${quiz_config.urlCommonImg}/Help.png" alt="" title="" style="max-height:48px;opacity:100%;"/>    
+                    </div> `;
+            break;
+            
+    }  
+    return btnConsigne;
     
 }
+
+
+
 /**************************************************************************
  *   
  * ************************************************************************/
@@ -562,15 +642,15 @@ var questionNumber = 0;     //n° du de la question sans les pageBegin, pageEnd 
     var bolOk = false;
 
     const answerContainers = quizDivAllSlides.querySelectorAll('.answers');
-    const answerContainer = answerContainers[currentSlide];
-    currentQuestion = quizard[currentSlide];
+    const answerContainer = answerContainers[globalCurrentSlideNumber];
+    currentQuestion = quizard[globalCurrentSlideNumber];
 
     //-------------------------------------------------------
 
-    bolOk = currentQuestion.isInputOk(answerContainer,currentSlide);
+    bolOk = currentQuestion.isInputOk(answerContainer, globalCurrentSlideNumber);
     //-------------------------------------------------------
 
-//alert("isInputOk===> " + currentQuestion.type + " | " + currentSlide +  " | " + bolOk);
+//alert("isInputOk===> " + currentQuestion.type + " | " + globalCurrentSlideNumber +  " | " + bolOk);
 
        return bolOk;
 
@@ -595,7 +675,7 @@ var answerContainer;
         bolOk = false;
         //-------------------------------------------------------
 
-            bolOk = currentQuestion.isInputOk(answerContainer, currentSlide);
+            bolOk = currentQuestion.isInputOk(answerContainer, globalCurrentSlideNumber);
         //-------------------------------------------------------
         if (bolOk) reponses++;
     });
@@ -679,8 +759,8 @@ var answerContainer;
     // for each question...
     quizard.forEach((clQuestion, index) => {
     //console.log(`getAllScores => ${index} = ${clQuestion.getScoreByProposition()*1}`);
-        if(index <= currentSlide) {
-          //alert ('getAllScores ===> ' +  index + " / " + currentSlide);
+        if(index <= globalCurrentSlideNumber) {
+          //alert ('getAllScores ===> ' +  index + " / " + globalCurrentSlideNumber);
           //result.repondu +=  clQuestion.getScore(answerContainers[index]);// ((points>0) ? points : 0;
           result.repondu  += (clQuestion.isInputOk( answerContainers[index]) ? 1 : 0);  
           //result.score  += clQuestion.points*1;  
@@ -714,13 +794,13 @@ var answerContainer;
         statsTotal.question_max = currentQuestion.scoreMaxiBP; 
         statsTotal.question_points = currentQuestion.getScoreByProposition(0); 
         }
-    
+  alert(`getStatistiques : ${statsTotal.question_points}`)  
     return statsTotal;
 }
 
 //----------------------------------------------------------
   function submitAnswers(){
-    currentQuestion = quizard[currentSlide];
+    currentQuestion = quizard[globalCurrentSlideNumber];
     currentQuestion.submitAnswers();
 //alert ("submitAnswers");
 //currentQuestion.showGoodAnswers(currentQuestion, quizDivAllSlides);
@@ -730,7 +810,7 @@ var answerContainer;
   function showResults (){
     // gather answer containers from our quiz
     var answerContainers = quizDivAllSlides.querySelectorAll('.answers');
-    //if(currentSlide==0)updateOptions();
+    //if(globalCurrentSlideNumber==0)updateOptions();
     // keep track of user's answers
 //     let numCorrect = 0;
 //     let numPoints = 0;
@@ -738,7 +818,7 @@ var answerContainer;
 
 //alert("showResults");
     var results = getAllScores();
-    var currentQuestion = quizard[currentSlide];
+    var currentQuestion = quizard[globalCurrentSlideNumber];
     if(currentQuestion.isQuestion){
         scoreCurrentSlide = "";
     }else{
@@ -789,15 +869,15 @@ var answerContainer;
 *
 * */
   function showGoodAnswers  (evt) {
-    currentQuestion = quizard[currentSlide];
+    currentQuestion = quizard[globalCurrentSlideNumber];
 //alert ("showAntiSeche => lMinMax = " + evt.target.id);
     currentQuestion.showGoodAnswers(currentQuestion, quizDivAllSlides);
     
-    if (!quizard[currentSlide].isAntiseche) {
-        quizard[currentSlide].isAntiseche = true;
+    if (!quizard[globalCurrentSlideNumber].isAntiseche) {
+        quizard[globalCurrentSlideNumber].isAntiseche = true;
     }
-    showSlide(currentSlide);
-    //// this.blob(myQuestions[currentSlide].question);
+    showSlide(globalCurrentSlideNumber);
+    //// this.blob(myQuestions[globalCurrentSlideNumber].question);
     //alert("showCurrentSlide");
     return true;
   }
@@ -806,16 +886,16 @@ var answerContainer;
 *
 * */
   function showBadAnswers  (evt) {
-    currentQuestion = quizard[currentSlide];
+    currentQuestion = quizard[globalCurrentSlideNumber];
 //alert ("showAntiSeche => lMinMax = " + evt.target.id);
     
     currentQuestion.showBadAnswers(currentQuestion, quizDivAllSlides);
     
-    if (!quizard[currentSlide].isAntiseche) {
-        quizard[currentSlide].isAntiseche = true;
+    if (!quizard[globalCurrentSlideNumber].isAntiseche) {
+        quizard[globalCurrentSlideNumber].isAntiseche = true;
     }
-    showSlide(currentSlide);
-    //// this.blob(myQuestions[currentSlide].question);
+    showSlide(globalCurrentSlideNumber);
+    //// this.blob(myQuestions[globalCurrentSlideNumber].question);
     //alert("showCurrentSlide");
     return true;
   }
@@ -824,21 +904,21 @@ var answerContainer;
 *
 * */
   function showTricheur  (evt) {
-    currentQuestion = quizard[currentSlide];
+    currentQuestion = quizard[globalCurrentSlideNumber];
 //alert ("showAntiSeche => lMinMax = " + evt.target.id);
     currentQuestion.showGoodAnswers(currentQuestion, quizDivAllSlides);
     
-    if (!quizard[currentSlide].isAntiseche) {
-        quizard[currentSlide].isAntiseche = true;
+    if (!quizard[globalCurrentSlideNumber].isAntiseche) {
+        quizard[globalCurrentSlideNumber].isAntiseche = true;
     }
     updateButton('quiz_btn_nextSlide', 1, null, 'showTricheur').click();
-    //// this.blob(myQuestions[currentSlide].question);
+    //// this.blob(myQuestions[globalCurrentSlideNumber].question);
     return true;
   }
 /* *********************************
 * evenment onClick du bouton btnGotoSlide
 * */
-  function gotoSlide (evt) {
+  function gotoSlide_old (evt) {
       var bolOk = false;
     var obGotoSlide = document.getElementById("quiz_goto_slide");
     var exp = obGotoSlide.value;
@@ -869,6 +949,87 @@ var answerContainer;
     //evt.stopPropagation();
     return false;
   }
+
+async function gotoSlide(evt) {
+    // Si c'est un événement de formulaire, on prévient le comportement par défaut
+    if (evt && typeof evt.preventDefault === 'function') {
+        evt.preventDefault();
+    }
+
+    var bolOk = false;
+    var obGotoSlide = document.getElementById("quiz_goto_slide");
+    var exp = obGotoSlide ? obGotoSlide.value : "";
+    
+    if (obGotoSlide) {
+        obGotoSlide.value = ""; // raz : c'est juste un transfert de valeur
+    }
+    
+    // Si le champ 'exp' est vide, on affiche notre <dialog> personnalisé
+    if (!exp) {  
+        // On attend la réponse de l'utilisateur grâce à 'await'
+        const result = await afficherPrompt(quiz_messages.numSlideToGo || "Entrez le numéro ou l'identifiant du slide :", {
+            'placeholder': 'N° ou identifiant du slide', 
+            'background': '#D0D0D0',
+            'textColor': 'blue' // (Attention: c'était 'color' dans votre essai, mais c'est 'textColor' dans les options)
+        }); 
+
+        console.log("Texte saisi :", result.text);
+        console.log("Bouton cliqué :", result.button);
+
+        // Si l'utilisateur a cliqué sur "Annuler" ou a fermé la fenêtre
+        if (result.button === 'cancel' || !result.text) {
+            exp = 0;
+            //return false;
+        }
+
+        // On récupère le texte saisi
+        exp = result.text;
+
+
+        // Vous pouvez aussi traiter le bouton cliqué ici si besoin :
+        if (result.button === 'gotoQuestion') {
+            // Traitement spécifique pour ce bouton si nécessaire
+            exp = '+' + exp;
+        }
+    }
+    //----------------------------------------------------------------------
+    if (!exp) { return false; }
+
+    var numSlide = parseInt(exp, 10);    
+    if ('+qQ*'.includes(exp[0])) {
+        numSlide = parseInt(exp.substring(1), 10);    
+        
+        for (var h = 0; h < quizard.length; h++) {
+            var currentQuestion = quizard[h].question;
+            if (quizard[h].questionNumber * 1 == numSlide * 1) {
+                bolOk = true;
+                showSlide(h); 
+                break;
+            }
+        }
+    } else if (Number.isInteger(numSlide) && !isNaN(numSlide)) {
+        showSlide(numSlide);
+        bolOk = true;
+    } else {
+        for (var h = 0; h < quizard.length; h++) {
+            var currentQuestion = quizard[h].question;
+            if (currentQuestion.identifiant1 == exp) {
+                bolOk = true;
+                showSlide(h); 
+                break;
+            }
+        }
+    }
+    
+    if (!bolOk) { 
+        showSlide(0); 
+    }
+    
+    return false;
+}
+
+
+
 /* *********************************
 * evenment onClick du bouton btnGotoSlide
 * */
@@ -882,11 +1043,11 @@ var answerContainer;
 *
 * */
 function reloadQuestion() {
-    var clPlugin = quizard[currentSlide];
+    var clPlugin = quizard[globalCurrentSlideNumber];
 
     clPlugin.reloadQuestion(reloadOrg);
-    showSlide(currentSlide);
-    //// this.blob(myQuestions[currentSlide].question);
+    showSlide(globalCurrentSlideNumber);
+    //// this.blob(myQuestions[globalCurrentSlideNumber].question);
 //setTimeout(sleep, 3000);   
     
     clPlugin.setFocus();
@@ -907,9 +1068,9 @@ function reloadQuestion() {
 
   function showSlide (n) {
     //alert("showSlide : " + n);
-    onTimesUp()  ;  
-    showSlide_new (n - currentSlide);
-    quizard[currentSlide].setFocus();
+    //onTimesUp()  ;  
+    showSlide_new (n - globalCurrentSlideNumber);
+    quizard[globalCurrentSlideNumber].setFocus();
     return true;
     
    }
@@ -920,17 +1081,17 @@ function reloadQuestion() {
 
   //console.log("===>showNextSlide");
     //alert("showNextSlide");
-    //if (currentSlide > 0 && quiz.showResultPopup) event_show_popup_result(currentSlide);
-    onTimesUp()  ;  
+    //if (globalCurrentSlideNumber > 0 && quiz.showResultPopup) event_show_popup_result(globalCurrentSlideNumber);
+    //onTimesUp()  ;  
     showSlide_new(+1);
-    quizard[currentSlide].setFocus();
+    quizard[globalCurrentSlideNumber].setFocus();
 
   }
 
   function showPreviousSlide () {
     //alert("showPreviousSlide");
     showSlide_new(-1);
-    quizard[currentSlide].setFocus();
+    quizard[globalCurrentSlideNumber].setFocus();
     
   }
 //--------------------------------------------------------------------
@@ -950,7 +1111,7 @@ function reloadQuestion() {
 * */
 
   function showSlide_new (offset=0) {
-    var oldSlide = currentSlide; //pour faciliter la lecture du code
+    var oldSlide = globalCurrentSlideNumber; //pour faciliter la lecture du code
     var oldClQuestion = quizard[oldSlide];
     var oldQuestion = quizard[oldSlide].question;        
     
@@ -972,8 +1133,8 @@ function reloadQuestion() {
     if (newSlide < 0) newSlide = 0;
     var isNewSlide = (oldSlide != newSlide);
     //actualisation du slide courant
-    currentSlide = newSlide;
-  
+    globalCurrentSlideNumber = newSlide; 
+    
     objAllSlides[oldSlide].classList.remove('quiz_div_plugin_begin');
     //objAllSlides[oldSlide].classList.remove('quiz_div_plugin_question' + quiz.showResultAllways);
     objAllSlides[oldSlide].classList.remove('quiz_div_plugin_question0');
@@ -989,14 +1150,15 @@ function reloadQuestion() {
     
     
         if (isNewSlide){
-          onTimesUp();
+          //onTimesUp();
           showFinalResults();
           clearInterval(idSlideTimer);
           statsTotal.slideTimer = 0;
-          idSlideTimer=0;
+          idSlideTimer = 0;
           quizard[newSlide].onEnter();
           quizard[newSlide].setFocus();
-
+          //updateButton (btnShowConsigne, ((quiz.consigneVisible) ? 1 : 3), null, 'showSlide_new');
+          updateButton (btnShowConsigne, ((quizard[newSlide].question.showConsigne) == 1 ? 1 : 3), null, 'showSlide_new');
         }
     //----------------------------------------------
     // pour faciliter la lecture du code    
@@ -1011,16 +1173,22 @@ function reloadQuestion() {
     bStopTimer=false;
 
     var newQuestion = quizard[newSlide].question;
-    var consigne = newQuestion['consigne'];
-    if(!consigne) consigne = quiz_consignes[newQuestion['type']];
-    //enableButton(btnShowConsigne, ((quiz.showConsigne && consigne) ? 0 : 3));    
-    updateButton (btnShowConsigne, ((quiz.showConsigne && consigne) ? 0 : 3), null, 'showSlide_new');
-    var obHelp = document.getElementById("quiz_consignes");
-    if(obHelp) {obHelp.innerHTML = consigne;}
+    if(quiz.consigneMode == 1){
+        //si le mode d'affichage de la consigne est "tooltip", afecte le contenu de la consigne au span enfant.
+        let consigne = newQuestion['consigne'];
+        //si la question n'a pas de consigne recupere la consigne du plugin
+        if(!consigne) consigne = quiz_consignes[newQuestion['type']];    
+        let obHelp = document.getElementById("quiz_consignes");
+        if(obHelp) {obHelp.innerHTML = consigne;}
+    }  
+    //alert('updateButton')
+  
    
     //est-que le quizTimer est activé et y-a-il un timer sur le slide;
 
-    if (newQuestion.timer > 0 && idSlideTimer == 0 && (quiz.useTimer || newQuestion.startTimer) && newQuestion.startTimer!= 2 && !bStopTimer){
+    if (newQuestion.timer > 0 && idSlideTimer == 0 && (quiz.useTimer || newQuestion.startTimer) 
+       && newQuestion.startTimer!= quiz_config.statTimerOff && !bStopTimer){
+       
     //alert("start slide timer : |" + newQuestion.timer + "|");
         statsTotal.slideTimer = newQuestion.timer;
         
@@ -1033,8 +1201,9 @@ function reloadQuestion() {
         startChronometre(newQuestion.timer);
 */        
         
-        
-        quizDivChronos.restart(newQuestion.timer);
+        if(isNewSlide){
+            quizDivChronos.stopAndGo(newQuestion.timer);
+        }
     }
     //----------------------------------------------
     //alert(`newSlide = ${newSlide}`)
@@ -1098,9 +1267,10 @@ var container = document.getElementById(objId);
         // c'est le premier slide - présentation du quiz
 //         enableButton(btnPreviousSlide, 0);
 //         enableButton(btnNextSlide, 0);
-        updateButton (btnPreviousSlide, 0, null, 'showSlide_pageBegin');
-        updateButton (btnNextSlide, 0, null, 'showSlide_pageBegin');
-        
+        //updateButton (btnPreviousSlide, 0, null, 'showSlide_pageBegin');
+        //updateButton (btnNextSlide, 0, null, 'showSlide_pageBegin');
+        updateButton (btnGotoSlidePageBegin, (quiz.showGoToSlide  ? 1 : 3), null, 'showSlide_question');        
+
        if ( quiz_rgp.isAnonymous){        
             //enableButton (btnStartQuiz, 0);
             updateButton (btnStartQuiz, 0, null, 'showSlide_pageBegin');
@@ -1132,7 +1302,8 @@ var container = document.getElementById(objId);
 //         enableButton(btnNextSlide, 0);
         updateButton (btnPreviousSlide, ((quiz.allowedPrevious && !quiz.useTimer) ? 1 : 0), null, 'showSlide_pageEnd');
         updateButton (btnNextSlide, 0, null, 'showSlide_pageEnd');
-
+        updateButton (btnGotoSlidePageBegin, (quiz.showGoToSlide  ? 1 : 3), null, 'showSlide_question');
+        
         showDivById('quiz_div_message', false);
         showDivById('quiz_div_start', (!quiz.submitBtnPosition));
         showDivById('quiz_btn_startQuiz', false);
@@ -1158,12 +1329,13 @@ var container = document.getElementById(objId);
         //alert("premiser slide");
         //c'est le 1er slide de question - démarage du chrono - le premier slide est le 0
         //au cas ou le bouton précédent est ctivé evite de ralancer le chrono
-        if (idQuizTimer == 0 ) startTimer();
+        if (idQuizTimer == 0 ) idQuizTimer = startTimer();
 
         
 
-        updateButton (btnPreviousSlide, ((quiz.allowedPrevious && quizard[currentSlide].question.timer == 0 && !quiz.useTimer) ? 1 : 0), null, 'showSlide_group');
-        updateButton (btnNextSlide, ((allowedGotoNextslide && currentSlide != objAllSlides.length-1) ? 1 : 0), null, 'showSlide_group');
+        //updateButton (btnPreviousSlide, ((quiz.allowedPrevious && quizard[globalCurrentSlideNumber].question.timer == 0 && !quiz.useTimer) ? 1 : 0), null, 'showSlide_group');
+        updateButton (btnPreviousSlide, ((quiz.allowedPrevious ) ? 1 : 0), null, 'showSlide_group');
+        updateButton (btnNextSlide, ((allowedGotoNextslide && globalCurrentSlideNumber != objAllSlides.length-1) ? 1 : 0), null, 'showSlide_group');
         
         updateButton (btnReloadAnswers, (quiz.showReloadAnswers ? 0 : 3), null, 'showSlide_group');
         updateButton (btnShowGoodAnswers, (quiz.showGoodAnswers ? 0 : 3), null, 'showSlide_group');
@@ -1187,10 +1359,11 @@ var container = document.getElementById(objId);
         //alert("premiser slide");
         //c'est le 1er slide de question - démarage du chrono - le premier slide est le 0
         //au cas ou le bouton précédent est activé evite de ralancer le chrono
-        if (idQuizTimer == 0 ) {startTimer();}
+        if (idQuizTimer == 0 ) {idQuizTimer = startTimer();}
 
-        updateButton (btnPreviousSlide, ((quiz.allowedPrevious && !quiz.useTimer && currentSlide != 0) ? 1 : 0), null, 'showSlide_question');
-        updateButton (btnNextSlide, ((allowedGotoNextslide && currentSlide != objAllSlides.length-1) ? 1 : 0), null, 'showSlide_question2');
+        //updateButton (btnPreviousSlide, ((quiz.allowedPrevious && !quiz.useTimer && globalCurrentSlideNumber != 0) ? 1 : 0), null, 'showSlide_question');
+        updateButton (btnPreviousSlide, ((quiz.allowedPrevious && globalCurrentSlideNumber != 0) ? 1 : 0), null, 'showSlide_question');
+        updateButton (btnNextSlide, ((allowedGotoNextslide && globalCurrentSlideNumber != objAllSlides.length-1) ? 1 : 0), null, 'showSlide_question2');
         //updateButton (btnNextSlide, allowedGotoNextslide, null, 'showSlide_question-' + getRandom(100));
 
         updateButton (btnReloadAnswers, (quiz.showReloadAnswers ? 1 : 3), null, 'showSlide_question');
@@ -1204,7 +1377,7 @@ var container = document.getElementById(objId);
         
         
         
-full_screen
+
         if(bStopTimer){stopTimer();}
 //alert("showSlide_question : " + newSlide);        
   }
@@ -1213,9 +1386,9 @@ full_screen
    *  TIMER : mise à jour du délai de la question et passage à la suivante si dépassé
    * ************************************************************/
   function updateSlideTimer (){
-     currentQuestion =  quizard[currentSlide];
+     currentQuestion =  quizard[globalCurrentSlideNumber];
 
-     var obSlideTimer = document.getElementById("question" + currentSlide + "-slideTimer");
+     var obSlideTimer = document.getElementById("question" + globalCurrentSlideNumber + "-slideTimer");
      //var obSlideTimer = document.getElementById("question" + currentQuestion.questionNumber + "-slideTimer");
      if(obSlideTimer) {obSlideTimer.innerHTML = statsTotal.slideTimer;}
 //      if(!obSlideTimer) alert("obSlideTimer pas trouvé");
@@ -1233,7 +1406,7 @@ full_screen
       //passage a la question suivante si le timer est a zéro
       if (statsTotal.slideTimer < 0){
          clearInterval(idSlideTimer);
-         onTimesUp();
+         //onTimesUp();
          idSlideTimer = 0;
          showNextSlide();
       }
@@ -1254,9 +1427,13 @@ full_screen
   function startTimer () {
     idQuizTimer = setInterval(updateQuizTimer, 1000);
     statsTotal.begin_timer = Date.now();
+    return idQuizTimer;
   }
+  
   function stopTimer () {
-    clearInterval(idQuizTimer);
+    if(idQuizTimer != 0){
+        clearInterval(idQuizTimer);
+    }
   }
 
 
@@ -1300,10 +1477,10 @@ full_screen
 *
 * */
 
-function event_show_popup_result(currentSlide) {
+function event_show_popup_result(slideNumber) {
 //alert("event_show_popup_result");
     
-     var currentQuestion = quizard[currentSlide];
+     var currentQuestion = quizard[slideNumber];
 
     if (!currentQuestion.isQuestion) {
         return false;
@@ -1406,7 +1583,7 @@ function event_show_popup_result(currentSlide) {
         alert(`showDivById : |${id}| n'existe pas`);
         return false;
     }
-    obDiv.style.display = (etat == 1) ? "block" : "none";
+    obDiv.style.display = (etat == 1) ? "inline-block" : "none";
     return true;
  }
 /* ***********************************************
@@ -1564,10 +1741,23 @@ const tEvents = [];
   const btnTricheur = document.getElementById('quiz_btn_show_tricheur');
   const btnShowBadAnswers = document.getElementById('quiz_btn_show_bad_answers');
   const btnGotoSlide = document.getElementById('quiz_btn_goto_slide');
+  const btnGotoSlidePageBegin = document.getElementById('quiz_btn_goto_slide_page_begin');
   const btnGotoSlideBegin = document.getElementById('quiz_btn_goto_plugin_begin');
   const btnShowModeNormal = document.getElementById('quiz_btn_mode_normal');  
   const quizDivHorloge = document.getElementById('quiz_div_horloge');
   
+    //---------------------------------------------------
+  const dialog = document.getElementById('customPrompt');
+  const input = document.getElementById('promptInput');
+  const openBtn = document.getElementById('openPromptBtn');
+  const cancelBtn = document.getElementById('cancelBtn');
+
+  cancelBtn.addEventListener('click', () => {
+      dialog.close('cancel'); // Ferme le dialog avec la valeur 'cancel'
+  });
+
+
+    
     //---------------------------------------------------
     // creation du component chronos et ajout de l'evenement de fin
     quizDivChronos = document.getElementById('quiz_chronos');
@@ -1583,19 +1773,19 @@ const tEvents = [];
 * ***************************************************** */
 quizDivChronos.addEventListener('times-up', (e) => {
   console.log("Le temps est écoulé ! Temps restant :", e.detail.timeLeft);
-  if(currentSlide >= (quizard.length-1)){
+  if(globalCurrentSlideNumber >= (quizard.length-1)){
         //const btnSubmit = document.getElementById('quiz_btn_submitAnswers');  
         //cas particulier du dernier slide    
         quiz_show_avertissement (quiz_messages.submitResults, 5, null, -1);
  }else{
-    let clCurrentSlide = quizard[currentSlide];
+    let clCurrentSlide = quizard[globalCurrentSlideNumber];
     let options = clCurrentSlide.question.options;
     if (options.msg_nextslide_duree > 0 && options.msg_nextslide_gotonext){
-        quiz_show_avertissement (options.msg_nextslide_looser, options.msg_nextslide_duree, options.msg_nextslide_bgLooser, true);
+        quiz_show_avertissement (options.msg_nextslide_looser, options.msg_nextslide_duree, {'background':options.msg_nextslide_bgLooser}, true);
     }else if(!clCurrentSlide.question.isQuestion){
         quiz_show_avertissement (quiz_messages.goToNextSlide2, 5, null, true);
     }else if (options.msg_nextslide_duree > 0){
-        quiz_show_avertissement (quiz_messages.goToNextSlide1, options.msg_nextslide_duree , options.msg_nextslide_bgLooser, true);
+        quiz_show_avertissement (quiz_messages.goToNextSlide1, options.msg_nextslide_duree , {'background':options.msg_nextslide_bgLooser}, true);
     }else{ 
         quiz_show_avertissement (quiz_messages.goToNextSlide1, 5, null, true);
     }
@@ -1606,7 +1796,7 @@ quizDivChronos.addEventListener('times-up', (e) => {
   //const resultsContainer = document.getElementById('results');
   const QuizDivAnswersBottom = document.getElementById('quiz_div_answers_bottom');
   const quizDivLog = document.getElementById('quiz_div_log');  
-  const btnShowConsigne = document.getElementById('quiz_btn_showConsigne');
+  const btnShowConsigne = document.getElementById('quiz_btn_show_consigne');
 
 //  btnContinue.addEventListener("click", event_hide_popup_result);
   btnSubmit.addEventListener('click', submitAnswers);
@@ -1619,6 +1809,7 @@ quizDivChronos.addEventListener('times-up', (e) => {
   btnShowBadAnswers.addEventListener('click', showBadAnswers);
   btnTricheur.addEventListener('click', showTricheur);
   btnGotoSlide.addEventListener('click', gotoSlide);
+  btnGotoSlidePageBegin.addEventListener('click', gotoSlide);
   btnShowModeNormal.addEventListener('click', basculerPleinEcran);
   btnGotoSlideBegin.addEventListener('click', gotoSlideBegin);
   
@@ -1631,7 +1822,6 @@ quizDivChronos.addEventListener('times-up', (e) => {
 
   // Pagination
   const objAllSlides = document.querySelectorAll(".quiz_div_plugin_main");
-  let currentSlide = 0;
   let idSlideTimer = 0;
   let idQuizTimer = 0;
   // Show the first slide
@@ -1656,7 +1846,8 @@ quizDivChronos.addEventListener('times-up', (e) => {
  * ********************************************************************/
  //alert('start');
     if (!quizIsStarted){
-        showSlide(currentSlide);
+        globalCurrentSlideNumber = 0;
+        showSlide(globalCurrentSlideNumber);
         quizIsStarted = true;
     }
   //startTimer();

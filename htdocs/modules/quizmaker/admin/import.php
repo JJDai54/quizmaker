@@ -25,7 +25,7 @@ use XoopsModules\Quizmaker AS FQUIZMAKER;
 use XoopsModules\Quizmaker\Constants;
 use XoopsModules\Quizmaker\Utility;
 require __DIR__ . '/header.php';
-//$clPerms->checkAndRedirect('global_ac', QUIZMAKER_PERMIT_IMPORTG,'QUIZMAKER_PERMIT_IMPORTG', "index.php", QUIZMAKER_ADMIN_PERM);
+//$clPerms->checkAndRedirect('global_ac', QUIZMAKER_PERMIT_IMPORTS,'QUIZMAKER_PERMIT_IMPORTS', "index.php", QUIZMAKER_ADMIN_PERM);
 //-----------------------------------------------------------
 //recherche des categories autorisées
 $clPerms->addPermissions($criteriaCatAllowed, 'import_quiz', 'cat_id');
@@ -154,7 +154,7 @@ global $typeImport, $clPerms, $eventOnChange;
       $inpTypeImport->addOption('clone', _AM_QUIZMAKER_TYPE_IMPORT_CLONE_QUIZ);
       $inpTypeImport->addOption('batch', _AM_QUIZMAKER_TYPE_IMPORT_BATCH);
 
-      if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_IMPORTG, true)){
+      if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_IMPORTS, true)){
         $inpTypeImport->addOption('quest', _AM_QUIZMAKER_TYPE_IMPORT_QUEST);
         $inpTypeImport->addOption('quest_sql', _AM_QUIZMAKER_TYPE_IMPORT_LOCAL);
         $inpTypeImport->addOption('plugin', _AM_QUIZMAKER_TYPE_IMPORT_PLUGIN);

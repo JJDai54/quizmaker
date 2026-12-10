@@ -8,7 +8,7 @@
     var lettre = ev.currentTarget.getAttribute('lettre');
     
     if(options.wordSelected.indexOf(lettre) >= 0){
-        promptArr = document.getElementById(clPlugin.getId('divPrompt')).querySelectorAll('img');
+        promptArr = document.getElementById(clPlugin.getId('divEnigme')).querySelectorAll('img');
         
         promptArr.forEach((objImg) => {
             if (objImg.getAttribute('lettre') == lettre) {

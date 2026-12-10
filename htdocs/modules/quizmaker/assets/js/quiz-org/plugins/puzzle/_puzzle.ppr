@@ -13,7 +13,6 @@ DontOpen=0
 AbsolutePath=0
 FileFormat=0
 ProjectFilesOnly=0
-HTServer=localhost
 Extensions=*.*
 [Project tree]
 _puzzle
@@ -51,34 +50,19 @@ _puzzle
 				img\buttons\pingouin-vertdegris.png
 				img\buttons\pingouin-violet.png
 			img\index.html
-		algo.js
+		_puzzle.ppr
 		index.html
-		lucioles.js
-		lucioles-events.js
-		lucioles-fnc.js
-		memory.js
-		memory-events.js
-		memory-fnc.js
-		puzzle.css
 		puzzle.js
-		puzzle-events.js
-		puzzle-fnc.js
-		taquin.js
-		taquin-events.js
-		taquin-fnc.js
+		PuzzleComponent.js
 [Open project files]
 0=puzzle.js
-1=puzzle-fnc.js
-2=puzzle-events.js
+1=PuzzleComponent.js
 [Selected Project Files]
 Main=
-Selected=puzzle-events.js
+Selected=puzzle.js
 [puzzle.js]
-TopLine=162
-Caret=17,185
-[puzzle-fnc.js]
-TopLine=98
-Caret=10,89
-[puzzle-events.js]
-TopLine=23
-Caret=23,75
+TopLine=65
+Caret=10,154
+[PuzzleComponent.js]
+TopLine=90
+Caret=11,106

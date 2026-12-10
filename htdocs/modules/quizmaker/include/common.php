@@ -123,7 +123,7 @@ if ($isHelper && $quizmakerHelper->getConfig('use_minified_files')){
 }else{
 }
 */
-//-------------- folders ------------------------------
+//-------------- / folders ------------------------------
 
 
 /***
@@ -185,11 +185,16 @@ define('QUIZMAKER_TYPE_FORM_ANSWER', 5);
 define('QUIZMAKER_ALL', '__ALL__');
 define('QUIZMAKER_ALL_ITEMS_KEY', '(*)');
 define('QUIZMAKER_ALL_ITEMS_LIB', '(*)');
-define('QUIZMAKER_TIMER_MAX', 240);
+define('QUIZMAKER_TIMER_MAX', 360);
 
 define('QUIZMAKER_PREFIX_OPTIONS_NAME', 'quest_options');
 define('QUIZMAKER_PREFIX_CAT', '_CO_QUIZMAKER_PLUGIN_CAT_');    
-define('QBR', '<br>');    
+define('QBR', '<br>');   
+ 
+define('QUIZMAKER_FORCE_START_TIMER_ON',       1);    
+define('QUIZMAKER_FORCE_START_TIMER_DEFAULT',  0);    
+define('QUIZMAKER_FORCE_START_TIMER_OFF',     -1);    
+    
     
 define('QUIZMAKER_BG_LIST_CAT', '#FFCC99');    
 define('QUIZMAKER_BG_LIST_QUIZ', '#CCFFFF');    
@@ -251,15 +256,17 @@ define('QUIZMAKER_PLUGIN_CAT_GAMES', $h++);
 
 
 $h=1;
-define('QUIZMAKER_PERMIT_CATMAN',  $h++);
-define('QUIZMAKER_PERMIT_IMPORTG', $h++);
-define('QUIZMAKER_PERMIT_IMPORTA', $h++);
+define('QUIZMAKER_PERMIT_CATEGORIES',  $h++);
+define('QUIZMAKER_PERMIT_IMPORTS', $h++);
+define('QUIZMAKER_PERMIT_XXXXX', $h++);
 define('QUIZMAKER_PERMIT_EXPORT',  $h++);
-define('QUIZMAKER_PERMIT_RESULT',  $h++);
+define('QUIZMAKER_PERMIT_PARTICIPATIONS',  $h++);
 define('QUIZMAKER_PERMIT_MINIFY',  $h++);
-define('QUIZMAKER_PERMIT_MESSAGEJS',   $h++);
-define('QUIZMAKER_PERMIT_CLONE',       $h++);
-define('QUIZMAKER_PERMIT_PERMISSIONS', $h++);
+define('QUIZMAKER_PERMIT_MESSAGES_JS',  $h++);
+define('QUIZMAKER_PERMIT_CLONE',        $h++);
+define('QUIZMAKER_PERMIT_PERMISSIONS',  $h++);
+define('QUIZMAKER_PERMIT_PROPOSITIONS', $h++);
+define('QUIZMAKER_PERMIT_PLAYERS', $h++);
 
 define('QUIZMAKER_NO_ICON', '-no_icon.png');
 

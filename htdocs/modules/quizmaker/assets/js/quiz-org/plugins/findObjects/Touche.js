@@ -12,7 +12,7 @@ w = 0;                          // largeur de l'image, a utiliser pour remettre 
 h = 0;                          // hauteur de l'image, a utiliser pour remettre à l'échelle 
 wRef = 0;                       // largeur de l'image de reference
 hRef = 0;                       // hauteur de l'image de référence
-tics = 0;                       // nom de fois ou la touche a été clicquée
+tics = 0;                       // nombre de fois ou la touche a été clicquée
 caption='';                     // Titre de la touche
 divTouche = [null,null,null];   //l'index 0 restera inutilise : liste des div pour l'image 1 et l'image 2
 
@@ -101,20 +101,20 @@ getRelativeSize(obSource = null){
  // alert('getRelativeSize = ' + coef)  
     
     //option d'arrondir au pixel plus pratique pour debuguer
-    var x = this.x*1*coef;
-    var y = this.y*1*coef;
-    var w = this.w * coef;
-    var h = this.h * coef;
-    var rw =  this.w * coef / 2;
-    var rh =  this.h * coef / 2;
-    
+    var x =  this.x*1*coef;
+    var y =  this.y*1*coef;
+    var w =  this.w * coef;
+    var h =  this.h * coef;
+    var rw = this.w * coef / 2;
+    var rh = this.h * coef / 2;
+    var bw = Math.round(((this.borderWidth * coef) + Number.EPSILON) * 100) / 100;
     var xyAbsolute = this.getAbsolutePosition(obSource);
     //console.log(`getRelativeSize->absolute : ${xyAbsolute.x} - ${xyAbsolute.y}`);
     var coX = x + xyAbsolute.x - rw;
     var coY = y + xyAbsolute.y - rh;
     
     //console.log(`getRelativeSize : x = ${x} - y = ${y}`);
-    return {'x': coX, 'y': coY, 'w' : w, 'h' : h, 'rw' : rw, 'rh' : rh};
+    return {'x': coX, 'y': coY, 'w' : w, 'h' : h, 'rw' : rw, 'rh' : rh, 'bw' : bw};
 }
 
 /* ***************************************
@@ -158,7 +158,8 @@ if(!divTouche){
     divTouche.style.height = Math.round(rps.h) + unitPx;
     divTouche.style.borderColor = this.borderColor;
     divTouche.style.borderRadius = this.borderRadius + unitPercent;
-    divTouche.style.borderWidth  = this.borderWidth  + unitPx;
+    //divTouche.style.borderWidth  = this.borderWidth  + unitPx;
+    divTouche.style.borderWidth  = rps.bw  + unitPx;
 }
 /* ***************************************
 
@@ -196,7 +197,9 @@ getNewDivTouche(obSource, numImage){
     
     newDiv.style.borderColor  = this.borderColor; 
     newDiv.style.borderRadius = this.borderRadius + unitPercent;
-    newDiv.style.borderWidth  = this.borderWidth  + unitPx;
+    //newDiv.style.borderWidth  = this.borderWidth  + unitPx;
+    newDiv.style.borderWidth  = rps.bw  + unitPx;
+    //newDiv.style.borderWidth  = 0.5  + unitPx;
     //console.log(`=>getNewDivTouche : id ${this.divToucheId1} - x = ${rps.x} - y = ${rps.y} - w ${this.w} - h = ${this.h}`);
     //newDiv.style.background = 'red'; 
     

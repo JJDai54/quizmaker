@@ -27,9 +27,9 @@ $moduleDirNameUpper = mb_strtoupper($moduleDirName);
 
 $modversion = [
 	'name'                => _MI_QUIZMAKER_NAME,
-	'version'             => 8.0,
-	'module_status'       => 'Beta 2',
-	'release_date'        => '2026/08/17',
+	'version'             => 8.1,
+	'module_status'       => 'Beta 1',
+	'release_date'        => '2026/12/09',
 	'description'         => _MI_QUIZMAKER_DESC,
 	'author'              => 'Jean-Jacques Delalandre',
 	'author_mail'         => 'jjdelalandre@orange.fr',
@@ -510,6 +510,16 @@ $modversion['config'][] = [
 	'default'     => 1,
 ];
 
+// help plugins
+$modversion['config'][] = [
+	'name'        => 'folder_to_save_html',
+	'title'       => '_MI_QUIZMAKER_FOLDER_TO_SAVE_HTML',
+	'description' => '_MI_QUIZMAKER_FOLDER_TO_SAVE_HTML_DESC',
+	'formtype'    => 'select',
+	'valuetype'   => 'int',
+	'default'     => 0,
+	'options'     => ['uploads/quizmaker/plugins' => 0, 'modules/quizmaker/plugins/???' => 1],
+];
 
 $modversion['config'][] = [
 	'name'        => 'clear_participations',

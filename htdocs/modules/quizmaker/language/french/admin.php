@@ -137,6 +137,7 @@ define('_AM_QUIZMAKER_GROUP_TO_DESC', "Optionel, permet d'ajouter les questions 
 define('_AM_QUIZMAKER_HELP', "Aide");
 define('_AM_QUIZMAKER_ICONE', "Icone");
 define('_AM_QUIZMAKER_IMAGE', "Image");
+define('_AM_QUIZMAKER_EDIT', "Editez");
 define('_AP_QUIZMAKER_BACKGROUND_MAIN', "Image de fond (texture)");
 define('_AM_QUIZMAKER_IMAGE_MAIN', "Image principale");
 define('_AM_QUIZMAKER_IMG_HEIGHT1', "Hauteur de l'image");
@@ -210,15 +211,19 @@ define('_AM_QUIZMAKER_PERMISSIONS_VIEW_QUIZ', "Autorisations de voir les quiz");
 define('_AM_QUIZMAKER_PERMISSIONS_CLEARCOOKIES_QUIZ', "Autorisations de supprimer les cookies");
 define('_AM_QUIZMAKER_PERMISSIONS_CLEARRESULTS_QUIZ', "Autorisations de supprimer les résultats");
 
-define('_AM_QUIZMAKER_PERMIT_MANAGE_CATS', "Gérer les catégories");
-define('_AM_QUIZMAKER_PERMIT_CLONE', "Cloner le module");
-define('_AM_QUIZMAKER_PERMIT_EXPORT', "Exporter");
-define('_AM_QUIZMAKER_PERMIT_IMPORTA', "Importations avancées");
-define('_AM_QUIZMAKER_PERMIT_IMPORTG', "Importer des quiz");
-define('_AM_QUIZMAKER_PERMIT_MESSAGEJS', "Gérer les messages JS");
-define('_AM_QUIZMAKER_PERMIT_MINIFY', "Minifier le JS");
-define('_AM_QUIZMAKER_PERMIT_PERMISSIONS', "Gérer les permissions");
-define('_AM_QUIZMAKER_PERMIT_RESULT', "Gérer les résultats");
+define('_AM_QUIZMAKER_PERMIT_XXXXX', "Onglet ?????");
+
+define('_AM_QUIZMAKER_PERMIT_CATEGORIES', "Onglet Catégories");
+define('_AM_QUIZMAKER_PERMIT_EXPORT', "Onglet Exporter");
+define('_AM_QUIZMAKER_PERMIT_IMPORTS', "Onglet Importer");
+define('_AM_QUIZMAKER_PERMIT_MESSAGES_JS', "Onglet Messages JS");
+define('_AM_QUIZMAKER_PERMIT_MINIFY', "Onglet Minifier le JS");
+define('_AM_QUIZMAKER_PERMIT_PLAYERS', "Onglet Joueurs");
+define('_AM_QUIZMAKER_PERMIT_PROPOSITIONS', "Onglet Propositions");
+define('_AM_QUIZMAKER_PERMIT_PERMISSIONS', "Onglet Permissions");
+define('_AM_QUIZMAKER_PERMIT_CLONE', "Onglet Cloner le module");
+define('_AM_QUIZMAKER_PERMIT_PARTICIPATIONS', "Onglet Participations");
+
 define('_AM_QUIZMAKER_PLAY', "Exécuter");
 define('_AM_QUIZMAKER_PLAY_QUIZ', "Exécuter le quiz");
 define('_AM_QUIZMAKER_PLUGIN', "Plugin");
@@ -269,8 +274,6 @@ define('_AM_QUIZMAKER_QUESTIONS', "Questions");
 define('_AM_QUIZMAKER_QUESTIONS_ADD', "Ajouter des questions");
 define('_AM_QUIZMAKER_QUESTIONS_COMMENT1', "Commentaires");
 define('_AM_QUIZMAKER_QUESTIONS_COMMENT1_DESC', "Les balises <b>{scoreMaxiQQ}</b> et <b>{timer}</b> seront remplacées par leurs valeurs respectives.");
-define('_AM_QUIZMAKER_QUESTIONS_CONSIGNE', "Consigne");
-define('_AM_QUIZMAKER_QUESTIONS_CONSIGNE_DESC', "Texte affiché quand le bouton \"Help\" est survolé.<br>Par défaut si le champ est laissé vide c'est la consigne définie dans les classe des plugins qui est reprise.");
 define('_AM_QUIZMAKER_QUESTIONS_CREATION', "Date de création");
 define('_AM_QUIZMAKER_QUESTIONS_EDIT', "Modifier les questions");
 define('_AM_QUIZMAKER_QUESTIONS_IDENTIFIANT', "Identifiant");
@@ -339,8 +342,6 @@ define('_AM_QUIZMAKER_QUIZ_SHOW_MODE_NORMAL', "Bouton \"Mode normal\"");
 define('_AM_QUIZMAKER_QUIZ_SHOW_MODE_NORMAL_DESC', "Bouton à bascule qui active ou désactive le mode plein ecran et masque.");
 define('_AM_QUIZMAKER_QUIZ_SHOW_BTN_RELOAD_ANSWERS', "Bouton \"Réinitialiser\"");
 define('_AM_QUIZMAKER_QUIZ_SHOW_BTN_RELOAD_ANSWERS_DESC', "Permet de réinitialiser la question courante.");
-define('_AM_QUIZMAKER_QUIZ_SHOW_CONSIGNE', "Bouton d'aide");
-define('_AM_QUIZMAKER_QUIZ_SHOW_CONSIGNE_DESC', "Affiche le bouton d'aide sous la forme d'un point d'interrotgation.<br>Reprend la consigne définie dans dans chaque plugin.");
 define('_AM_QUIZMAKER_QUIZ_SHOW_GOOD_ANSWERS', "Bouton \"Bonnes réponses\"");
 define('_AM_QUIZMAKER_QUIZ_SHOW_GOOD_ANSWERS_DESC', "Utiliser pour le développement.");
 define('_AM_QUIZMAKER_QUIZ_SHOW_GOTO_SLIDE', "Aller au slide");
@@ -405,9 +406,9 @@ define('_AM_QUIZMAKER_SIZE1', "Hauteur des images dans les groupes");
 define('_AM_QUIZMAKER_SPECIFIC_OPTIONS', "Options spécifiques");
 define('_AM_QUIZMAKER_START_TIMER', "Chronomètre");
 define('_AM_QUIZMAKER_START_TIMER_DESC', "<b>Oui</b> : Force le lancement du chronomètre pour ce slide.<br><b>Non</b> : Utilise le paramètre défini au niveau du quiz.");
-define('_AM_QUIZMAKER_START_TIMER_0', "Laisse le quiz gérer le chronomètre selon le paramèter défini dans le quiz");
-define('_AM_QUIZMAKER_START_TIMER_1', "Force le démérage du chronomètre si l'option du quiz est inactive");
-define('_AM_QUIZMAKER_START_TIMER_2', "Empêche le démarage du chronomètre si l'option du quiz est active");
+define('_AM_QUIZMAKER_START_TIMER_DEFAULT', "Laisse le quiz gérer le chronomètre selon le paramèter défini dans le quiz");
+define('_AM_QUIZMAKER_START_TIMER_ON', "Force le démérage du chronomètre si l'option du quiz est inactive");
+define('_AM_QUIZMAKER_START_TIMER_OFF', "Empêche le démarage du chronomètre si l'option du quiz est active");
 define('_AM_QUIZMAKER_STATISTICS', "Statistiques");
 define('_AM_QUIZMAKER_SUBMIT_AND_ADDNEW', "Soumettre et ajouter une nouvelle question");
 define('_AM_QUIZMAKER_SUBMIT_AND_RELOAD', "Soumettre et recharger la question");
@@ -558,7 +559,7 @@ define('_AM_QUIZMAKER_REFERENCE_ID', "Référence");
 define('_AM_QUIZMAKER_ACTIVE_DESACTIVE_DEBUG_MOD', "Active ou désactive le mode \"debug\"");
 define('_AM_QUIZMAKER_IMG_SIZE_MIN', "<span style='color:red;font-size:1.2em;'><b>Important</b> : La taille des images doit être de %s pixels minimum.</span>");
 define('_AM_QUIZMAKER_IP', "IP");
-define('_AM_QUIZMAKER_QUIZ_SHOW_HORLOGE', "Hologe");
+define('_AM_QUIZMAKER_QUIZ_SHOW_HORLOGE', "Horloge");
 define('_AM_QUIZMAKER_QUIZ_SHOW_HORLOGE_DESC', "Affiche l'horloge qui compte le temps global que met l'utilisateur");
 define('_AM_QUIZMAKER_TIMER_SIZE', "Chronomètre");
 define('_AM_QUIZMAKER_TIMER_SIZE_DESC', "Taille du chronomètre en pixels");
@@ -589,7 +590,7 @@ define('_AM_QUIZMAKER_README_STATUS2', "Le texte \"Texte d'information\" doit ê
 define('_AM_QUIZMAKER_USER', "Uilisateur");
 define('_AM_QUIZMAKER_COUNT', "nb");
 define('_AM_QUIZMAKER_QUIZ_REPOSITIONE_WINDOWS', "Repositionne le quiz");
-define('_AM_QUIZMAKER_QUIZ_HIDE_INTERFACE', "Masque l'interface de sorte que l'utilisateur ne peut pus cliquer sur les menus du site.");
+define('_AM_QUIZMAKER_QUIZ_HIDE_INTERFACE', "Masque l'interface de sorte que l'utilisateur ne peut plus cliquer sur les menus du site.");
 define('_AM_QUIZMAKER_QUIZ_HIDE_INTERFACE_DESC', "Le joueur peut ainsi se concentrer sur le quiz. A la fin du quiz le masque est supprimé et l'utilisateur peut de nouveau inter agir avec le site.");
 define('_AM_QUIZMAKER_QUIZ_FULL_SCREEN', "Passe le navigateur en mod plein écran.");
 define('_AM_QUIZMAKER_QUIZ_FULL_SCREEN_DESC', "A la fin du quiz le masque est supprimé et l'utilisateur peut de nouveau inter agir avec le site.");
@@ -657,6 +658,29 @@ define('_AM_QUIZMAKER_DETAIL', "Détail");
 //define('_AM_QUIZMAKER_SENDTO', "Envoyer vers");
 define('_AM_QUIZMAKER_QUESTION_SENDTO', "Envoyer vers");
 define('_AM_QUIZMAKER_QUIZ_UNKNOW', "Quiz [#%s] inconnu");
+
+define('_AM_QUIZMAKER_QUIZ_CONSIGNE_POSITION', "Position du bouton d'aide");
+define('_AM_QUIZMAKER_QUIZ_CONSIGNE_POSITION_DESC', "Défini la position du bouton d'aide représenté par un point d'interrogation.");
+define('_AM_QUIZMAKER_CONSIGNE', "Consigne");
+define('_AM_QUIZMAKER_CONSIGNE_TITLE', "Consigne du plugin %s");
+define('_AM_QUIZMAKER_FILE_SAVED', "Le fichier html |%s| a été enregistré avec succès :<br>%s");
+
+define('_AM_QUIZMAKER_QUIZ_CONSIGNE_MODE', "Affichage de la consigne");
+define('_AM_QUIZMAKER_QUIZ_CONSIGNE_MODE_DESC', "<b>Tooltip</b> : affiche un tooltip au clic sur le point d'interrogation.<br><b>Dialogue<b> : affiche une boite de dialogue modale pendant un certain temps");
+define('_AM_QUIZMAKER_QUIZ_CONSIGNE_MODE_NONE', "Pas de consigne");
+define('_AM_QUIZMAKER_QUIZ_CONSIGNE_MODE_TOOLTIP', "Tooltip");
+define('_AM_QUIZMAKER_QUIZ_CONSIGNE_MODE_MODAL', "Dialogue");
+
+define('_AM_QUIZMAKER_QUIZ_CONSIGNE_VISIBLE', "Bouton d'aide visible");
+
+define('_AM_QUIZMAKER_QUESTIONS_CONSIGNE', "Consigne");
+define('_AM_QUIZMAKER_QUESTIONS_CONSIGNE_DESC', "Texte affiché quand le bouton \"Help\" est survolé.<br>Par défaut si le champ est laissé vide c'est la consigne définie dans les classe des plugins qui est reprise.");
+define('_AM_QUIZMAKER_ALL_PLUGINS', "Tous les plugins");
+
+define ('_AM_QUIZMAKER_QUESTIONS_SHOW_CONSIGNE', "Afficher le bouton d'aide");  
+define ('_AM_QUIZMAKER_QUESTIONS_PREVIEW_CONSIGNE', "Durée d'affichage de l'aide");  
+define ('_AM_QUIZMAKER_QUESTIONS_CONSIGNE_AUTO_OPEN', "Affichage automatique de la consigne");  
+define ('_AM_QUIZMAKER_QUESTIONS_PREVIEW_CONSIGNE_DESC', "Laisser vide la consigne pour utiliser l'aide par défaut defini pour chaque plugin.<br>La position du bouton d'aide est defini au niveau du quiz.<br><b>durée = 0 </b>: un bouton de fermeture du dialogue.<br><b>durée > 0 </b>: affiche une jauge et ferme automatiquement le dialogue.<br>Affichage automatique = oui : affiche la consigne automatiquement à l'affichage de la question.");  
 
 
 ?>

@@ -38,48 +38,55 @@ if(!is_dir(XOOPS_ROOT_PATH . "/Frameworks/janus")){
 $clPerms = new JanusPermissions('quizmaker');
 
 $adminmenu[] = [
-	'title' => _MI_QUIZMAKER_ADMENU1,
+	'title' => _MI_QUIZMAKER_INDEX,
 	'link' => 'admin/index.php',
 	'icon' => $sysUrlIcon32.'/dashboard.png',
 ];
 
-if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_CATMAN)){
+if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_CATEGORIES)){
 $adminmenu[] = [
-	'title' => _MI_QUIZMAKER_ADMENU2,
+	'title' => _MI_QUIZMAKER_CATEGORIES,
 	'link' => 'admin/categories.php',
 	'icon' => 'assets/icons/32/block.png',
 ];
 }
 
 $adminmenu[] = [
-	'title' => _MI_QUIZMAKER_ADMENU3,
+	'title' => _MI_QUIZMAKER_QUIZ,
 	'link' => 'admin/quiz.php',
 	'icon' => 'assets/icons/32/album.png',
 ];
 $adminmenu[] = [
-	'title' => _MI_QUIZMAKER_ADMENU4,
+	'title' => _MI_QUIZMAKER_QUESTIONS,
 	'link' => 'admin/questions.php',
 	'icon' => 'assets/icons/32/faq.png',
 ];
 /*
 */
+
+if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_PROPOSITIONS)){
 $adminmenu[] = [
-	'title' => _MI_QUIZMAKER_ADMENU5,
+	'title' => _MI_QUIZMAKER_PROPOSITIONS,
 	'link' => 'admin/answers.php',
 	'icon' => 'assets/icons/32/index.png',
 ];
+}
 
+if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_PARTICIPATIONS)){
 $adminmenu[] = [
 	'title' => _MI_QUIZMAKER_PARTICIPATION,
 	'link' => 'admin/participation.php',
 	'icon' => 'assets/icons/32/calculator.png',
 ];
+}
 
+if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_PLAYERS)){
 $adminmenu[] = [
 	'title' => _MI_QUIZMAKER_PLAYERS,
 	'link' => 'admin/players.php',
 	'icon' => 'assets/icons/32/player.png',
 ];
+}
 
 $adminmenu[] = [
 	'title' => _MI_QUIZMAKER_RESSOURCES,
@@ -87,7 +94,7 @@ $adminmenu[] = [
 	'icon' => 'assets/icons/32/ressources.png',
 ];
 $adminmenu[] = [
-	'title' => _MI_QUIZMAKER_ADMENU6,
+	'title' => _MI_QUIZMAKER_PLUGINS,
 	'link' => 'admin/plugins.php',
 	'icon' => 'assets/icons/32/wizard.png',
 ];
@@ -100,7 +107,7 @@ $adminmenu[] = [
 ];
 }
 
-if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_IMPORTG)){
+if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_IMPORTS)){
 $adminmenu[] = [
 	'title' => _MI_QUIZMAKER_IMPORT,
 	'link' => 'admin/import.php?op=getform',
@@ -116,13 +123,6 @@ $adminmenu[] = [
   ];
 }
 
-// if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_RESULT)){
-// $adminmenu[] = [
-// 	'title' => _MI_QUIZMAKER_ADMENU8,
-// 	'link' => 'admin/results.php',
-// 	'icon' => 'assets/icons/32/calculator.png',
-// ];
-
 /* provisoirement mis dans un champ de categorie
 $adminmenu[] = [
 	'title' => _MI_QUIZMAKER_README,
@@ -133,15 +133,16 @@ $adminmenu[] = [
 
 if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_PERMISSIONS, true)){
 $adminmenu[] = [
-	'title' => _MI_QUIZMAKER_ADMENU9,
+	'title' => _MI_QUIZMAKER_PERMISSIONS,
 	'link' => 'admin/permissions.php',
 	'icon' => $sysUrlIcon32.'/permissions.png',
 ];
 }
 
-if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_MESSAGEJS)){
+
+if($clPerms->getPermissions('global_ac', QUIZMAKER_PERMIT_MESSAGES_JS)){
 $adminmenu[] = [
-	'title' => _MI_QUIZMAKER_ADMENU11,
+	'title' => _MI_QUIZMAKER_MESSAGES_JS,
 	'link' => 'admin/messages.php',
 	'icon' => $sysUrlIcon32.'/translations.png',
 ];
@@ -156,13 +157,13 @@ $adminmenu[] = [
 }
 
 $adminmenu[] = [
-	'title' => _MI_QUIZMAKER_ADMENU12,
+	'title' => _MI_QUIZMAKER_MODELES_OPTIONS,
 	'link' => 'admin/options.php',
 	'icon' => 'assets/icons/32/index.png',
 ];
 
 $adminmenu[] = [
-	'title' => _MI_QUIZMAKER_ADMENU10,
+	'title' => _MI_QUIZMAKER_FEEDBACK,
 	'link' => 'admin/feedback.php',
 	'icon' => $sysUrlIcon32.'/mail_foward.png',
 ];

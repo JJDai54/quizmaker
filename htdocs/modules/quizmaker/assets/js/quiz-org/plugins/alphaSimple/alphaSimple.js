@@ -475,7 +475,7 @@ var sep = clQuestion.sep;
     if(gotoNexSlide){
         var msg = (clQuestion.getScoreByProposition() == clQuestion.scoreMaxiBP) ? options.msg_nextslide_winner : options.msg_nextslide_looser;
         msg = fo_sprint(msg);
-        quiz_show_avertissement (msg, options.msg_nextslide_duree, options.msg_nextslide_background);
+        quiz_show_avertissement (msg, options.msg_nextslide_duree, {'background':options.msg_nextslide_background});
     }  
     ev.stopPropagation();
 

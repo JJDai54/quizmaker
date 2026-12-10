@@ -336,6 +336,7 @@ public function getFormGroup(&$trayAllAns, &$options, &$answers, $titleGroup, $f
  	public function saveAnswers($answers, $questId, $quizId)
  	{
         global $utility, $answersHandler, $pluginsHandler, $quizHandler, $xoopsDB;
+        
 //echoArray($answers,'saveAnswers');exit;           
 //echoArray('gp','saveAnswers');exit;        
         $pathImg = $quizHandler->getFolderJS($quizId, 1, 'images');  

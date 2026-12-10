@@ -9,7 +9,7 @@ function getPlugin_pageEnd(question, slideNumber){
   *                     pageEnd
   * *****************************************************************/
 
-class pageEnd extends Plugin_Prototype{
+class pageEnd extends clsPage{
 name = "pageEnd";
 
 //---------------------------------------------------
@@ -26,31 +26,10 @@ getInnerHTML(bShuffle = true){
 var currentQuestion=this.question;
 var name = this.getName();
 
-    var img = this.getImage();
-    //alert((this.isLettrine) ? 'c est une lettrine' : 'pas de lettrine');
-    const htmlArr = [];
-    if(!this.isLettrine) {htmlArr.push(img);}
-    
-    for(var k in currentQuestion.answers){
-      var id = this.getId(k);
-      if(currentQuestion.answers[k].proposition == '') continue;
-      //console.log("IDS ===>" + currentQuestion.questId + "-" + currentQuestion.parentId);
-      if(k==0 && this.isLettrine) {
-        currentQuestion.answers[k].proposition = img + currentQuestion.answers[k].proposition;
-      }
-     
-      //Les div seront remplis dans le update
-      htmlArr.push(`<div id="${id}" name="${name}" class="quiz-shadowbox "  style='width:90%;' disabled></div>`);
-        
-    }
-    htmlArr.push(this.getFormSubmitAnswers());
-    
-    if(quiz.submitBtnPosition){
-        htmlArr.push(this.getHtmlSubmitBtn());
-    }
+    let html = super.getInnerHTML() + this.getFormSubmitAnswers() + this.getHtmlSubmitBtn();
+    return html;
 
-    htmlArr.push(qbr);
-    return htmlArr.join("\n");
+    return html;
 
   }
 //---------------------------------------------------
@@ -60,11 +39,15 @@ isInputOk (answerContainer){
 
 //---------------------------------------------------
 getHtmlSubmitBtn(){
-    var style=`margin-top:50px;font-size:1.5em;height:40px;padding: 0px 24px 0px 24px;`;
-    var onclick = `submitAnswers();`;
-    var caption = (quiz.libEnd)   ? quiz.libEnd   : quiz_messages.btnSubmit;
-        
-    var html = `<input type='button' value='${caption}' style='${style}'' onclick='${onclick}'>`;
+    let html = '';
+    if(quiz.submitBtnPosition){
+
+        let style=`margin-top:50px;font-size:1.5em;height:40px;padding: 0px 24px 0px 24px;`;
+        let onclick = `submitAnswers();`;
+        let caption = (quiz.libEnd)   ? quiz.libEnd   : quiz_messages.btnSubmit;
+
+        html = `<input type='button' value='${caption}' style='${style}'' onclick='${onclick}'>`;
+    }
     return html;
 }
 
@@ -112,22 +95,8 @@ submitAnswers(){
     submitAnswers();
 }
 
-/* *********************************************
-Mise à jour de l'affichage des scores pour cette page intermédiaire
-************************************************ */
-onEnter() {
-    var currentQuestion=this.question;  
 
-    for(var k in currentQuestion.answers){
-      var id = this.getId(k);
-      if(currentQuestion.answers[k].proposition == '') continue;
-      //console.log("IDS ===>" + currentQuestion.questId + "-" + currentQuestion.parentId);
-        var exp = replaceBalisesByValues(currentQuestion.answers[k].proposition, this.slideNumber);
-        document.getElementById(id).innerHTML = exp;
-    }
-  }
-
-} // ----- fin de la class ------
+} // ================== FIN DE LA CLASS ============================
 
 //---------------------------------------------------
 function submitAnswers(){

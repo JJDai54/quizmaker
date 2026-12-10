@@ -24,8 +24,15 @@ namespace XoopsModules\Quizmaker;
 
 /**
 * Returns folder with prefix de categorie si il est defini
-* @$root   string : u = url sinon "p" ou defaut path physique
-* @$folder string : u = upload  =sinon "m" ou defautl = module
+* @$root   string : "u" = url     
+*                 : "p" [defautl]  = path physique      
+*                 
+* @$folder string : "u"  = upload  
+*                 : "ph" = plugin php 
+*                 : "a"  = assets 
+*                 : "pj" = plugin javascript 
+*                 : "m" [defautl] = module  
+*                 
 * @return string folder
 * 
 * FQUIZMAKER\getFolderJS($ret = 'p', $folder = "m" , $subfolder='', $addEndSlash = false)
@@ -33,12 +40,13 @@ namespace XoopsModules\Quizmaker;
 
 function getFolder($root = 'p', $folder = "m" , $subfolder='', $addEndSlash = false)
 {
-
-    
-    if (strtolower($folder) == "u"){
-        $ret = "/uploads/" . QUIZMAKER_DIRNAME;
-    }else{
-        $ret = "/modules/" . QUIZMAKER_DIRNAME;
+    switch($folder){
+        case "u":  $ret = "/uploads/" . QUIZMAKER_DIRNAME;; break;
+        case "ph": $ret = "/modules/" . QUIZMAKER_DIRNAME . '/plugins'; ; break;
+        case "a":  $ret = "/modules/" . QUIZMAKER_DIRNAME . '/assets'; break;
+        case "pj": $ret = "/modules/" . QUIZMAKER_DIRNAME . '/assets/js/quiz-org/plugins'; break;
+        case "m": 
+        default : $ret = "/modules/" . QUIZMAKER_DIRNAME; break;
     }
     
     if($subfolder){
@@ -88,6 +96,12 @@ function quizmaker_utf8_encode($exp)
     return mb_convert_encoding($exp, 'UTF-8', mb_detect_encoding($exp));//mb_list_encodings
  }
  
+function quizmaker_convert_utf8_CSV($exp)
+ {
+        $exp = html_entity_decode($exp, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $exp = mb_convert_encoding($exp, 'ISO-8859-1', 'UTF-8'); 
+        return $exp;
+ }
 
 /**
  * function add selected cats to block

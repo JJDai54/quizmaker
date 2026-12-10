@@ -1,5 +1,6 @@
 <!-- Header -->
 <{include file='db:quizmaker_admin_header.tpl' }>
+<{$topButton}>
 
 <form name='quizmaker_select_filter' id='quizmaker_select_filter' action='plugins.php' method='post' onsubmit='return xoopsFormValidate_form();' enctype=''>
 <input type="hidden" name="op" value="list" />
@@ -16,7 +17,7 @@
 
 
 <{if $plugin_list}>
-	<table id='quiz_plugin_list' name='quiz_plugin_list' class='table table-bordered'>
+	<table id='quiz_plugin_list' name='quiz_plugin_list' class='table table-bordered data-table'>
 		<thead>
 			<tr class='head'>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_ID}></th>
@@ -27,6 +28,7 @@
 				<th class="center"><{$smarty.const._EDIT}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_PLAY}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_HELP}></th>
+				<th class="center"><{$smarty.const._AM_QUIZMAKER_EDIT}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_IMAGE}></th>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_ID}></th>
 
@@ -79,6 +81,15 @@
                     </a>
                 </td>   
                     
+				<td class='center width10'>	 
+                    <a href='plugins.php?op=edit_file&html_file=help&plugin=<{$Plugin.type}>&catPlugins=<{$catPlugins}>' >
+          				<img src="<{$modUrlIcon32}>/help.png" alt="" title='<{$smarty.const._AM_QUIZMAKER_HELP}>' />
+                    </a>
+                    <a href='plugins.php?op=edit_file&html_file=consigne&plugin=<{$Plugin.type}>&catPlugins=<{$catPlugins}>' >
+          				<img src="<{$modUrlIcon32}>/consigne.png" alt="" title='<{$smarty.const._AM_QUIZMAKER_CONSIGNE}>' />
+                    </a>
+                </td>   
+   
                 <td class='left width5'>
 <{* 
                     <div class='highslide-gallery'>
@@ -112,13 +123,13 @@ quizmaker_scrollWin();
 </script>
 
 <{* 
+*}> 
 <{if $form}>
 	<{$form}>
 <{/if}>
 <{if $error}>
 	<div class="errorMsg"><strong><{$error}></strong></div>
 <{/if}>
-*}> 
 
 <!-- Footer -->
 <{include file='db:quizmaker_admin_footer.tpl' }>

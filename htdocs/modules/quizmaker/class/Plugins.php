@@ -33,7 +33,7 @@ class Plugins
 {
 var $version = '1.0';
 var $release = '2025-05-12';
-var $author  = 'JJDai - (jjdelaalandre@orange.fr)';
+var $author  = 'JJDai - (jjdelalandre@orange.fr)';
 /*
 Mode d'intégration dans le formulaire question
 0 : integration dans le gormulaire question avec $form->addElement($clPlugin->getForm(...));
@@ -74,7 +74,7 @@ var $isQuestion = 0; // valeur par default
 var $canDelete = 1; // valeur par default
 var $category = ''; // valeur par default
 var $categoryLib = ''; // valeur par default
-var $typeForm = ''; // Type de slide : page intro, page groupe ou question
+var $typeForm = ''; // Type de slide : pageBegin, pageEnd, question, ...
 var $typeForm_lib = ''; // libelle du type de slide
 var $isParent = false;  
 var $consigne  = ''; // Consigne qui apparait dans l'icone du point d'iterogation de chaque slide
@@ -82,6 +82,7 @@ var $multiPoints = false;
 var $numbering = -1;
 var $optionsDefaults = array('test'=>'JJD');
 var $optionsMsg = null;
+var $initiale = '';  // LettreType pour affichage shortLink dans l'onglet question
 
 //si true, ne sera plus dans les listes de sélection pour une création, 
 //mais permet de garder la compatibilité avec des slides créés avec ce type de question.
@@ -116,12 +117,12 @@ const noClass = "00-none";
         $this->category = $cat;
         
         switch($pluginName){
-        case 'pageBegin' : $this->typeForm = QUIZMAKER_TYPE_FORM_BEGIN;      $this->isParent = true;  $this->isQuestion = 0; $this->canDelete = false; $this->typeForm_lib = _CO_QUIZMAKER_FORM_INTRO;    break;
-        case 'pageEnd'   : $this->typeForm = QUIZMAKER_TYPE_FORM_END;        $this->isParent = false; $this->isQuestion = 0; $this->canDelete = false; $this->typeForm_lib = _CO_QUIZMAKER_FORM_RESULT;   break;
-        case 'pageGroup' : $this->typeForm = QUIZMAKER_TYPE_FORM_GROUP;      $this->isParent = true;  $this->isQuestion = 0; $this->canDelete = true;  $this->typeForm_lib = _CO_QUIZMAKER_FORM_GROUP;    break;
-        case 'pageInfo'  : $this->typeForm = QUIZMAKER_TYPE_FORM_INFO;       $this->isParent = false; $this->isQuestion = 0; $this->canDelete = true;  $this->typeForm_lib = _CO_QUIZMAKER_FORM_INFO;     break;
-        case 'pageAnswer': $this->typeForm = QUIZMAKER_TYPE_FORM_ANSWER;     $this->isParent = false; $this->isQuestion = 0; $this->canDelete = true;  $this->typeForm_lib = _CO_QUIZMAKER_FORM_ANSWER;   break;
-        default          : $this->typeForm = QUIZMAKER_TYPE_FORM_QUESTION;   $this->isParent = false; $this->isQuestion = 1; $this->canDelete = true;  $this->typeForm_lib = _CO_QUIZMAKER_FORM_QUESTION; break;
+        case 'pageBegin' : $this->initiale = 'B'; $this->typeForm = QUIZMAKER_TYPE_FORM_BEGIN;      $this->isParent = true;  $this->isQuestion = 0; $this->canDelete = false; $this->typeForm_lib = _CO_QUIZMAKER_FORM_INTRO;    break;
+        case 'pageEnd'   : $this->initiale = 'E'; $this->typeForm = QUIZMAKER_TYPE_FORM_END;        $this->isParent = false; $this->isQuestion = 0; $this->canDelete = false; $this->typeForm_lib = _CO_QUIZMAKER_FORM_RESULT;   break;
+        case 'pageGroup' : $this->initiale = 'G'; $this->typeForm = QUIZMAKER_TYPE_FORM_GROUP;      $this->isParent = true;  $this->isQuestion = 0; $this->canDelete = true;  $this->typeForm_lib = _CO_QUIZMAKER_FORM_GROUP;    break;
+        case 'pageInfo'  : $this->initiale = 'I'; $this->typeForm = QUIZMAKER_TYPE_FORM_INFO;       $this->isParent = false; $this->isQuestion = 0; $this->canDelete = true;  $this->typeForm_lib = _CO_QUIZMAKER_FORM_INFO;     break;
+        case 'pageAnswer': $this->initiale = 'R'; $this->typeForm = QUIZMAKER_TYPE_FORM_ANSWER;     $this->isParent = false; $this->isQuestion = 0; $this->canDelete = true;  $this->typeForm_lib = _CO_QUIZMAKER_FORM_ANSWER;   break;
+        default          : $this->initiale = 'Q'; $this->typeForm = QUIZMAKER_TYPE_FORM_QUESTION;   $this->isParent = false; $this->isQuestion = 1; $this->canDelete = true;  $this->typeForm_lib = _CO_QUIZMAKER_FORM_QUESTION; break;
         }
 //exit("this->isQuestion = {$this->isQuestion}");
 //exit("->isQuestion = {$this->isQuestion} - ->typeForm = {$this->typeForm} - ->typeForm_lib = {$this->typeForm_lib}");
@@ -345,7 +346,7 @@ const noClass = "00-none";
         $ret['categoryLib'] = $this->categoryLib;
         $ret['short_type']  = $this->type; //substr($this->type, strlen($this->category)) ;
         $ret['description'] = $this->description;
-        $ret['consigne']    = $this->getConsigne();
+        $ret['consigne']    = $this->getHtmlLanguage('consigne', false);
         $ret['isQuestion']  = $this->isQuestion;
         $ret['canDelete']   = $this->canDelete;
         $ret['modeles']     = $this->pathArr['snapshoot_url'];
@@ -618,22 +619,6 @@ global $xoopDB;
  	{global $utility, $answersHandler, $pluginsHandler;
    
     }
-/* ********************************************
-*  help for app javascript type_slide
-*********************************************** */
- 	public function getConsigne()
- 	{
-        //conteneur pour l'aide et les images
-        if(file_exists($this->pathArr['consigne_path'])){
-          $consigne = quizmaker_utf8_encode(\JANUS\FSO\loadtextFile($this->pathArr['consigne_path']));
-          
-          //echo "<hr>{$this->pathArr['consigne_path']}<{$consigne}><hr>";
-        }else{
-          $consigne = constant($this->prefix . strToUpper($this->pluginName) . '_CONSIGNE');
-        }           
-
-    return $consigne;
-    }
     
 /* ********************************************
 *
@@ -643,9 +628,9 @@ global $xoopDB;
         //conteneur pour l'aide et les images
         $trayHelp = new \XoopsFormElementTray  ('', $delimeter = '');          
         //-------------------------------------------
-           
-        $help = \JANUS\FSO\loadtextFile($this->pathArr['help_path']);
-        $help = quizmaker_utf8_encode($help);
+        $help = $this->getHtmlLanguage('help', true);  
+        //$help = \JANUS\FSO\loadtextFile($this->pathArr['help_path']);
+        //$help = quizmaker_utf8_encode($help);
         $inpHelp = new \XoopsFormLabel  ('', $help);
         //ajout du texte dans le conteneur
         $trayHelp->addElement($inpHelp);
@@ -1147,5 +1132,112 @@ public function getXoopsFormImage($imgName,
                                       $div);
     }
 
+/* ********************************************
+*  consigne of plugin
+*********************************************** */
+public function getHtmlLanguage($name, $dossierModule = false){
+    global $quizmakerHelper, $quizUtility;
+    $language = $GLOBALS['xoopsConfig']['language'];
+      
+    //regarde si le fichier a déjà ete modifier dans le dossier uploads/quizmaker/plugind  
+    //true pour les consignes, la version originale sera préservée
+    if(!$dossierModule){
+        $f = QUIZMAKER_PATH_UPLOAD . "/plugins/{$this->pluginName}-{$name}-{$language}.html";
+//echoExp('upload : ' . $f, $$f);    
+    }
+      
+     //si il n'existe pas regarde dans le dossier de langue du plugin 
+     if(!isset($f) && !file_exists($f)){
+        //$f = QUIZMAKER_PATH_PLUGINS_PHP . "/{$this->pluginName}/language/{$language}/consigne.html";
+        $f = $this->pathArr['language'] . "/{$name}.html" ;
+//echoExp('module : ' . $f, $$f);    
+    } 
+//    exit("name = {$name}<br>dossierModule = {$dossierModule}<br>language = {$language}<br>f = {$f}" );
+    //si le fichier existe il est charg
+    //sinon en dernier recours on recupere la constante du plugin "_LG_PLUGIN_@@@@@_CONSIGNE" 
+      if(isset($f) && file_exists($f)){
+        $HtmlContent = quizmaker_utf8_encode(\JANUS\FSO\loadtextFile($f));      
+      }else{
+        $constName = $this->prefix . strToUpper($this->pluginName) . '_' . strToUpper($name);
+        if(defined($constName)){
+            $HtmlContent = constant($constName);
+        }else{
+            $HtmlContent = "";
+        }
+      }           
+
+  return $HtmlContent;
+}
+
+/* *************************************************
+*
+    
+* ************************************************** */
+public function saveHtmlLanguage($name, $content, $dossierModule = false){
+    global $quizmakerHelper, $quizUtility;
+//		$quizmakerHelper = \XoopsModules\Quizmaker\Helper::getInstance();
+    //$language = $quizmakerHelper->getConfig('language');
+    $language = $GLOBALS['xoopsConfig']['language'];
+    
+    if($dossierModule){
+        $f = $this->pathArr['language'] . "/{$name}.html" ;
+    }else{
+        $f = QUIZMAKER_PATH_UPLOAD . "/plugins/{$this->pluginName}-{$name}-{$language}.html";
+    }
+    
+    \JANUS\FSO\saveTexte2File($f, $content);   
+    return $f; 
+    
+}
+
+/* *************************************************
+*
+    
+* ************************************************** */
+public function getFormHtmlFile($htmlLanguage, $folderInt){
+    global $quizmakerHelper, $quizUtility;
+    
+    $html = $this->getHtmlLanguage($htmlLanguage, $folderInt);
+ ////////////////////////////////////////////
+		if (false === $action) {
+			$action = $_SERVER['REQUEST_URI'];
+		}
+		$isAdmin = $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
+		// Title
+		$title = sprintf(_AM_QUIZMAKER_CONSIGNE_TITLE, $this->pluginName);
+		xoops_load('XoopsFormLoader');
+		$form = new \XoopsFormJanus($title, 'form', $action, 'post', true);
+		$form->setExtra('enctype="multipart/form-data"');
+        
+        
+        $inpPugin = new \XoopsFormHidden('plugin', $this->pluginName);
+		$form->addElement($inpPugin);
+ ////////////////////////////////////////////
+        $labPugin = new \XoopsFormLabel('plugin', $this->pluginName);
+		$form->addElement($labPugin);
+ 
+
+
+        
+		// Form Editor DhtmlTextArea catDescription
+        $name = 'html_content';
+		$editorConfigs = [];
+		$editor = $quizmakerHelper->getConfig('quizmaker_editor');
+		$editorConfigs['name'] = $name;
+		$editorConfigs['value'] = $html;
+		$editorConfigs['rows'] = 5;
+		$editorConfigs['cols'] = 40;
+		$editorConfigs['width'] = '100%';
+		$editorConfigs['height'] = '400px';
+		$editorConfigs['editor'] = $editor;
+		$form->addElement(new \XoopsFormEditor( _AM_QUIZMAKER_DESCRIPTION, $name, $editorConfigs) );
+
+		// To Save
+		$form->addHidden('op', 'save_file');
+		$form->addHidden('html_file', $htmlLanguage);
+		$form->addXtrayElement(new \XoopsFormButtonTray('', _SUBMIT, 'submit', '', false));
+		return $form;
+
+} 
 
 } //**************** fin de la class *********************************

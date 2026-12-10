@@ -39,8 +39,7 @@ if($addNewImg) $op = 'add_new_img';
 $folder = Request::getCmd('folder', 'coches');
 //-----------------------------------------------------------
 //recherche des categories autorisées
-//$clPerms->addPermissions($criteriaCatAllowed, 'global_ac', QUIZMAKER_PERMIT_CATMAN);
-$clPerms->checkAndRedirect('global_ac', QUIZMAKER_PERMIT_CATMAN,'QUIZMAKER_PERMIT_CATMAN', "index.php", QUIZMAKER_ADMIN_PERM);
+$clPerms->checkAndRedirect('global_ac', QUIZMAKER_PERMIT_CATEGORIES,'QUIZMAKER_PERMIT_CATEGORIES', "index.php", QUIZMAKER_ADMIN_PERM);
 
 
 //echoArray($catArr,'',true);

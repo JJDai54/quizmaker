@@ -43,7 +43,7 @@ class Plugin_pageInfo extends XoopsModules\Quizmaker\Plugins
         parent::__construct("pageInfo", 0, "page");
         $this->setVersion('1.2', '2025-04-20', 'JJDai (jjd@orange.fr)');
 
-        $this->optionsDefaults = [];
+        $this->optionsDefaults = ['disposition'    => 'disposition-01'];
         $this->hasImageMain = true;
         $this->hasZoom = true;
 
@@ -71,8 +71,11 @@ class Plugin_pageInfo extends XoopsModules\Quizmaker\Plugins
       $trayOptions = $this->getNewXFTableOptions($caption);     
   
       //--------------------------------------------------------------------   
-
-      $trayOptions ->addElementOption(new XoopsFormLabel('', _AM_QUIZMAKER_NO_OPTIONS));     
+      //$trayOptions ->addElementOption(new XoopsFormLabel('', _AM_QUIZMAKER_NO_OPTIONS));     
+      //-----------------------------------------------------
+      
+      // disposition 
+      include (QUIZMAKER_PATH_PLUGINS_INCLUDE . "/options_disposition.php");
      
       //--------------------------------------------------------------------           
       
@@ -121,8 +124,8 @@ class Plugin_pageInfo extends XoopsModules\Quizmaker\Plugins
         //--------------------------------------------------------        
        //echo "===>nb request : " . count($answers) . "<br>";
        foreach ($answers as $key=>$v){
-            //if($v['proposition'] === '')continue;
-            
+            if($v['proposition'] === '')continue;
+
             //echo "===>proposition = {$v['proposition']} - points = {$v['points']}<br>";
 			$ansObj = $answersHandler->create();
     		$ansObj->setVar('answer_quest_id', $questId);

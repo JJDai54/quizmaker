@@ -29,32 +29,17 @@ use XoopsModules\Quizmaker\Constants;
 switch($op) {
 	case 'list':
 	default:
-        if ($quizId > 0){
-          $criteria = new \CriteriaCompo();
-          $criteria->add(new \Criteria('cookie_quiz_id',$quizId, "="));
-          $countEnr = $cookiesHandler->getCountCookies($criteria);
-          $cookiesAll = $cookiesHandler->getAllCookies($criteria, $start, $limit, 'cookie_email, cookie_id');
-//echo "quizId = {$quizId}<br>";    
-        }else{
-          $countEnr = 0;
-          $cookiesAll = null;
-        }
+
+        $allRst = $cookiesHandler->getResults($quizId, $catId);    
+        $countEnr = count($allRst);
+        //echoArray($allRst);
 
         ///-------------------------------------------------------
-		//$GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('cookies.php'));
-        
-		//$countEnr = $cookiesHandler->getCountCookies();
-		//$cookiesAll = $cookiesHandler->getAllCookies($start, $limit);
     	$GLOBALS['xoopsTpl']->assign('countEnr', $countEnr);
-// 		$GLOBALS['xoopsTpl']->assign('quizmaker_url', QUIZMAKER_URL_MODULE);
-// 		$GLOBALS['xoopsTpl']->assign('quizmaker_upload_url', QUIZMAKER_URL_UPLOAD);
 		// Table view cookies
 		if ($countEnr > 0) {
-			foreach(array_keys($cookiesAll) as $i) {
-				$Cookies = $cookiesAll[$i]->getValuesCookies();
-				$GLOBALS['xoopsTpl']->append('cookies_list', $Cookies);
-				unset($Cookies);
-			}
+			$GLOBALS['xoopsTpl']->assign('cookies_list', $allRst);            
+
 			// Display Navigation
 			if ($countEnr > $limit) {
 				include_once XOOPS_ROOT_PATH . '/class/pagenav.php';
@@ -111,7 +96,7 @@ switch($op) {
 
 	case 'export_csv':
 
-        $fullName = $cookiesHandler->exportCookiesToCSV($quizId);
+        $fullName = $cookiesHandler->exportCookiesToCSV($quizId, $catId);
 		if ($fullName) {
             redirect_header("download_file.php?fullName={$fullName}",0,"");
         }else{
@@ -142,7 +127,7 @@ switch($op) {
 			if (!$GLOBALS['xoopsSecurity']->check()) {
 				redirect_header($redirectURL, 3, implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
 			}
-			if ($cookiesHandler->delete($cookiesObj)) {
+			if ($cookiesHandler->delete($cookiesObj, true)) {
 				redirect_header($redirectURL, 3, _AM_QUIZMAKER_FORM_DELETE_OK);
 			} else {
 				$GLOBALS['xoopsTpl']->assign('error', $cookiesObj->getHtmlErrors());

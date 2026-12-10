@@ -25,7 +25,8 @@
     <{/foreach}>
     
     <script src="<{$urlApp}>/js/<{$prototype}>"></script>
-    
+    <script src="<{$urlApp}>/js/clsPage.js"></script>
+        
     <!-- Insertion des CSS des plugins zzzzz-->
     <{foreach item=css from=$allPluginsCSS name=tplcssName}>
         <link rel="stylesheet" href="<{$urlPlugins}>/<{$css}>" type="text/css" />

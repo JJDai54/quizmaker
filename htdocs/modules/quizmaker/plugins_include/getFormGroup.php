@@ -4,9 +4,11 @@
             //chargement préliminaire des éléments nécéssaires et initialistion du tableau $tbl
             include(QUIZMAKER_PATH_MODULE . "/include/plugin_getFormGroup.php");
             //-------------------------------------------------
-*/
+*/            
+
     $tVal = array();
     if(!isset($weight)) $weight = 0;
+    $points = 0;
     $weight += 10;
     
     if (isset($ans)){
@@ -81,6 +83,10 @@
         $tbl->addXoopsFormHidden($this->getName($i,'id'), $answerId);
         $tbl->addXoopsFormHidden($this->getName($i,'chrono'), $i+1, $col, $k, '');
         $tbl->addElement($delProposition, $col, $k, '');
+      }else if(isset($this->trayGlobal)){
+      
+          $inpId = new \XoopsFormHidden($this->getName($i,'id'), $answerId);
+          $this->trayGlobal->addElement($inpId);
       }
       //-------------------------------------------------
 ?>

@@ -97,21 +97,23 @@ class Plugin_memory extends XoopsModules\Quizmaker\Plugins
       if(!$isSelectOk) return $trayOptions;
 
       // =======================================================
-      $name = 'variant';
-      $variant = $tValues[$name];
-      $inpClasse = new \XoopsFormSelect(_AM_QUIZMAKER_VARIANT, "{$optionName}[{$name}]", $variant);
-      if (!$variant || $variant == $this::noClass) $inpClasse->addOption($this::noClass, _AP_QUIZMAKER_VARIANT_SELECT);
-      $inpClasse->addOption('grille', _AM_QUIZMAKER_IMG_GRID);
-      $inpClasse->addOption('liste', _AM_QUIZMAKER_IMG_LIST);
+//       $name = 'variant';
+//       $variant = $tValues[$name];
+//       $inpClasse = new \XoopsFormSelect(_AM_QUIZMAKER_VARIANT, "{$optionName}[{$name}]", $variant);
+//       if (!$variant || $variant == $this::noClass) $inpClasse->addOption($this::noClass, _AP_QUIZMAKER_VARIANT_SELECT);
+//       $inpClasse->addOption('grille', _AM_QUIZMAKER_IMG_GRID);
+//       $inpClasse->addOption('liste', _AM_QUIZMAKER_IMG_LIST);
+// 
+//       if($variant == $this::noClass){ 
+//             $inpClasse->setExtra('style="background:#FFCCCC;color:red"');
+//             $trayOptions->addElementOption($inpClasse, true);     
+//             return $trayOptions;
+//       }else{
+//             $inpClasse->setExtra('style="background:lime;"');
+//             $trayOptions->addElementOption($inpClasse, true);     
+//       }
 
-      if($variant == $this::noClass){ 
-            $inpClasse->setExtra('style="background:#FFCCCC;color:red"');
-            $trayOptions->addElementOption($inpClasse, true);     
-            return $trayOptions;
-      }else{
-            $inpClasse->setExtra('style="background:lime;"');
-            $trayOptions->addElementOption($inpClasse, true);     
-      }
+    $variant = $tValues['variant'];
       //-------------------------------------------
       if ($variant == 'grille'){
           $trayImgGrid = new \XoopsFormElementTray(_AP_QUIZMAKER_IMG_GRID, '&nbsp;');

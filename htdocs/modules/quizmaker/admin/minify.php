@@ -273,6 +273,7 @@ $pathDest   = QUIZMAKER_PATH_QUIZ_MIN;
         }                    
         $xoopsTpl->assign('actions_list', $actions_list);
     	$xoopsTpl->assign('modPathNotes', $modUrlIcon16 . "/notes");
+        $GLOBALS['xoopsTpl']->assign('topButton', $topButton);
 
 
 

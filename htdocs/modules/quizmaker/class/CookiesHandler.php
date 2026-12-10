@@ -200,18 +200,45 @@ class CookiesHandler extends \XoopsPersistableObjectHandler
 //         return $arr['valueMax'];
 //     }
 
-public function exportCookiesToCSV($quizId){
-// Sélectionner les données de la table
+public function getResults($quizId, $catId = 0){
+global $quizHandler;
+    if($quizId > 0){
+        $criteria = new \CriteriaCompo();
+        $criteria->add(new \Criteria('cookie_quiz_id',$quizId, "="));
+    }else if($catId > 0){
+        //$crt = new \Criteria('quiz_cat_id',$quizId, "=");
+        $allQuizCat = $quizHandler->getListKeyName($catId);
+        $quizIds = implode(',', array_keys($allQuizCat));
 
-    $criteria = new \CriteriaCompo();
-    $criteria->add(new \Criteria('cookie_quiz_id',$quizId, "="));
-    $result = $this->getAllCookiesArr($criteria);    
-    $resultsCount = count($result);
-    if ($quizId == 0){
-        $resultsCount = 0;
+        $criteria = new \CriteriaCompo();
+        $criteria->add(new \Criteria('cookie_quiz_id',"({$quizIds})", "IN"));
+    }else{
+        $criteria = null;
+    
+    }
+
+    $allRst = $this->getAllCookies($criteria);   
+    $newArray = array();
+    foreach(array_keys($allRst) as $i) {
+        $newArray[] = $allRst[$i]->getValuesCookies();
+    }
+    return $newArray;
+}
+
+public function exportCookiesToCSV($quizId, $catId = 0){
+global $quizHandler;
+// Sélectionner les données de la table
+    $allRst = $this->getResults($quizId, $catId);
+    //echoArray($allRst);
+    $counrEnr = count($allRst);
+    if ($counrEnr == 0){
         return null;
     }
-//echoArray($result);exit;
+    
+    $criteria = ($catId > 0) ? new \Criteria("quiz_cat_id", $catId) : null;
+    $allQuiz = $quizHandler->getAll($criteria,['quiz_id','quiz_name','quiz_subject'], false);
+
+
     $delimiter = ";";
     $filename = "cookies_quiz_{$quizId}-" . date('Y-m-d') . ".csv";
     $fullName = QUIZMAKER_PATH_UPLOAD_EXPORT . "/" . $filename;
@@ -219,18 +246,26 @@ public function exportCookiesToCSV($quizId){
     $f = fopen($fullName, 'w');
     
     // Définir les entêtes du fichier CSV
-    $fields = array('id','cat_id','quiz_id','uid','uname','readme','email','ip',
+    $fields = array('participation','cookie_id','quiz_id','quiz_name','quiz_subject','uid','uname','readme','email','ip',
                     'attempts','dead_line','creation','update');
 
-    //echoArray($result);
+    //echoArray($allRst);
     fputcsv($f, $fields, $delimiter);
     
     // Boucler à travers les enregistrements et les écrire dans le fichier CSV
-    foreach($result AS $key=>$arr){
+    foreach($allRst AS $key=>$arr){
+        $quizId = $arr['cookie_quiz_id'];
+        $quizName    = quizmaker_convert_utf8_CSV($allQuiz[$quizId]['quiz_name']);
+        $quizSubject = quizmaker_convert_utf8_CSV($allQuiz[$quizId]['quiz_subject']);
+    
         $lineData = array();
+        $lineData[] = 'cookie';
         $lineData[] = $arr['cookie_id'];
-        $lineData[] = $arr['cookie_cat_id'];
-        $lineData[] = $arr['cookie_quiz_id'];
+        //$lineData[] = $arr['cookie_cat_id'];
+        $lineData[] = $quizId;
+        $lineData[] = $quizName; 
+        $lineData[] = $quizSubject; 
+        
         $lineData[] = $arr['cookie_uid'];
         $lineData[] = $arr['cookie_uname'];
         $lineData[] = $arr['cookie_readme'];

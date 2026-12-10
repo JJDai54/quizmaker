@@ -255,6 +255,13 @@ function event_hide_popup_result() {
     return true;
 }
 
+/*******************************************************************
+*                     
+* *****************************************************************/
+function consigneModeModal() {
+  quizard[globalCurrentSlideNumber].showConsigne();
+}
+
 
 
 

@@ -1,9 +1,10 @@
 <!-- Header -->
 <{include file='db:quizmaker_admin_header.tpl' }>
+<{$topButton}>
 
 <{if $actions_list}>
 <form name="form" id="form_minify" action="minify.php?op=list" method="post" enctype="multipart/form-data">
-	<table class='table table-bordered'>
+	<table class='table table-bordered data-table'>
 		<thead>
 			<tr class='head'>
 				<th class="center"><{$smarty.const._AM_QUIZMAKER_CODE}></th>
